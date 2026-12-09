@@ -25,24 +25,31 @@ const ACTORS = {
     kpis: (rows) => [['Antennes', rows.length], ['DUT émis', rows.reduce((n, r) => n + r.duts, 0)], ['À relire', rows.reduce((n, r) => n + r.aRelire, 0)], ['Contrôles', rows.reduce((n, r) => n + r.controles, 0)]],
     columns: [['rang', '#'], ['name', 'Antenne', (r) => `<strong>${esc(r.name)}</strong><small>${esc(r.city)} · ${esc(r.zone)}</small>`], ['chef', 'Chef d’antenne'], ['duts', 'DUT', null, 'num'], ['dutsMois', '30 j', null, 'num'], ['partenaires', 'Partenaires', null, 'num'], ['aRelire', 'À relire', null, 'num'], ['delaiRelectureH', 'Délai relecture', (r) => hours(r.delaiRelectureH), 'num'], ['controles', 'Contrôles', null, 'num'], ['refus', 'Refus', (r) => (r.refus ? `<span class="sup-neg">${r.refus}</span>` : '0'), 'num']],
     defaultSort: 'rang',
+    // Activité = flux (DUT, relectures, contrôles) ; les partenaires rattachés sont un stock, ils ne comptent pas.
+    active: (r) => r.duts + r.aRelire + r.controles > 0, idle: ['antenne', 'antennes'],
   },
   partenaires: {
     label: 'Partenaires', icon: 'layers', overview: S.partnersOverview, profile: S.partnerProfile, intro: 'Les émetteurs de DUT : volumes, numéros consommés, taux de rejet, anomalies.',
     kpis: (rows) => [['Partenaires', rows.length], ['DUT émis', rows.reduce((n, r) => n + r.duts, 0)], ['Numéros consommés', rows.reduce((n, r) => n + r.numerosConsommes, 0)], ['Plages en attente', rows.reduce((n, r) => n + r.plagesEnAttente, 0)]],
     columns: [['name', 'Partenaire', (r) => `<strong>${esc(r.name)}</strong><small>${esc(r.antenne)}</small>`], ['duts', 'DUT', null, 'num'], ['dutsMois', '30 j', null, 'num'], ['valides', 'Validés', null, 'num'], ['rejetes', 'Rejetés', null, 'num'], ['tauxRejet', 'Taux de rejet', (r) => `<span class="${r.tauxRejet >= 20 ? 'sup-neg' : ''}">${r.tauxRejet} %</span>`, 'num'], ['suspendus', 'Susp. / retirés', null, 'num'], ['numerosConsommes', 'Numéros utilisés', null, 'num'], ['numerosDisponibles', 'Disponibles', null, 'num'], ['dernierDut', 'Dernier DUT', (r) => dateOr(r.dernierDut)]],
     defaultSort: 'duts',
+    // Numéros disponibles et plages en attente sont des stocks : seuls DUT émis et numéros consommés comptent.
+    active: (r) => r.duts + r.numerosConsommes > 0, idle: ['partenaire', 'partenaires'],
   },
   controleurs: {
     label: 'Agents de contrôle', icon: 'shield', overview: S.controllersOverview, profile: S.controllerProfile, intro: 'Les agents de terrain : scans, verdicts, dérogations, poste habituel.',
     kpis: (rows) => [['Agents', rows.length], ['Scans', rows.reduce((n, r) => n + r.scans, 0)], ['Refus', rows.reduce((n, r) => n + r.verdicts.ROUGE, 0)], ['Dérogations', rows.reduce((n, r) => n + r.derogations, 0)]],
     columns: [['name', 'Agent', (r) => `<strong>${esc(r.name)}</strong><small>${esc(r.email)}</small>`], ['posteHabituel', 'Poste habituel', (r) => esc(r.posteHabituel || '—')], ['scans', 'Scans', null, 'num'], ['scansSemaine', '7 j', null, 'num'], ['verdicts', 'Vert / Orange / Rouge', (r) => `<span class="sup-verdicts"><b class="v">${r.verdicts.VERT}</b><b class="o">${r.verdicts.ORANGE}</b><b class="r">${r.verdicts.ROUGE}</b></span>`], ['horsLigne', 'Hors ligne', null, 'num'], ['derogations', 'Dérogations', null, 'num'], ['dernierScan', 'Dernier scan', (r) => (r.dernierScan ? formatDateTime(r.dernierScan) : '—')]],
     defaultSort: 'scans',
+    active: (r) => r.scans > 0, idle: ['agent', 'agents'],
   },
   transporteurs: {
     label: 'Transporteurs', icon: 'truck', overview: S.transportersOverview, profile: S.transporterProfile, intro: 'Les transporteurs et leurs véhicules : DUT transportés, contrôles subis, incidents.',
     kpis: (rows) => [['Transporteurs', rows.length], ['DUT transportés', rows.reduce((n, r) => n + r.duts, 0)], ['Véhicules', rows.reduce((n, r) => n + r.vehicules, 0)], ['Voyages impossibles', rows.reduce((n, r) => n + r.voyagesImpossibles, 0)]],
     columns: [['name', 'Transporteur', (r) => `<strong>${esc(r.name)}</strong><small>${esc(r.registre)}</small>`], ['vehicules', 'Véhicules', null, 'num'], ['duts', 'DUT', null, 'num'], ['valides', 'Validés', null, 'num'], ['controles', 'Contrôles', null, 'num'], ['refus', 'Refus', (r) => (r.refus ? `<span class="sup-neg">${r.refus}</span>` : '0'), 'num'], ['voyagesImpossibles', 'Voyages impossibles', (r) => (r.voyagesImpossibles ? `<span class="sup-neg">${r.voyagesImpossibles}</span>` : '0'), 'num'], ['dernierDut', 'Dernier DUT', (r) => dateOr(r.dernierDut)]],
     defaultSort: 'duts',
+    // Les véhicules sont un stock : seuls DUT transportés et contrôles subis comptent.
+    active: (r) => r.duts + r.controles > 0, idle: ['transporteur', 'transporteurs'],
   },
 };
 
@@ -78,13 +85,16 @@ function renderOverview(container, actor) {
     <div class="kpi-grid sup-kpis">${cfg.kpis(rows).map(([l, v], i) => `<div class="kpi-card sup-kpi-card"><div class="kpi-label">${esc(l)}<span class="kpi-icon" style="background:var(--sq-${['navy', 'blue', 'amber', 'green'][i % 4]}-bg);color:var(--sq-${['navy', 'blue', 'amber', 'green'][i % 4]}-fg)">${icon(ACTOR_INTRO[actor][0], { size: 13 })}</span></div><div class="kpi-value">${num(v)}</div></div>`).join('')}</div>
     <section class="card sup-table-card">
       <div class="sup-table-head"><div><h2>Classement</h2><p>Trié par ${esc(cfg.columns.find(([k]) => k === cfg.defaultSort)?.[1] || '')} · cliquez sur un en-tête pour changer le tri.</p></div><div class="sup-table-tools"><label class="search-input ant-search">${icon('search', { size: 16 })}<input type="search" id="sup-query" placeholder="Rechercher…" autocomplete="off"></label><span class="sup-count" id="sup-count"></span></div></div>
-      <div class="table-wrap"><table class="data-table sup-table"><thead><tr>${cfg.columns.map(([k, l, , cls]) => `<th scope="col" class="${cls || ''}" data-sort="${k}"><button type="button" class="sup-sort">${esc(l)} <span class="sup-arrow"></span></button></th>`).join('')}<th></th></tr></thead><tbody id="sup-rows"></tbody></table></div>
+      <div class="table-wrap"><table class="data-table sup-table"><thead><tr>${cfg.columns.map(([k, l, , cls]) => `<th scope="col" class="${cls || ''}" data-sort="${k}"><button type="button" class="sup-sort">${esc(l)} <span class="sup-arrow"></span></button></th>`).join('')}<th></th></tr></thead><tbody id="sup-rows"></tbody><tbody id="sup-idle" class="sup-idle-rows" hidden></tbody></table></div>
     </section>
     <section class="sup-compare" id="sup-compare"></section>`;
   const tbody = container.querySelector('#sup-rows');
+  const idleBody = container.querySelector('#sup-idle');
+  // Groupe replié par défaut, sauf si aucune ligne n'est active : un tableau vide n'aurait aucun sens.
+  let idleOpen = !rows.some(cfg.active);
   const cell = (k, fmt, cls, r, idx) => {
     if (k === 'name') return `<td><div class="sup-who"><span class="sup-avatar" style="--i:${idx % 8}">${esc(initials(r.name))}</span><div>${fmt ? fmt(r) : `<strong>${esc(r.name)}</strong>`}</div></div></td>`;
-    if (k === 'rang') return `<td class="num"><span class="sup-rank ${r.rang <= 3 ? 'is-top' : ''}">${r.rang}</span></td>`;
+    if (k === 'rang') return `<td class="num"><span class="sup-rank ${r.rang <= 3 && cfg.active(r) ? 'is-top' : ''}">${r.rang}</span></td>`;
     if (cls === 'num' && typeof r[k] === 'number' && maxOf[k] > 0 && !fmt) return `<td class="num"><div class="sup-cell"><b>${num(r[k])}</b><i style="width:${Math.round((r[k] / maxOf[k]) * 100)}%"></i></div></td>`;
     return `<td class="${cls || ''}">${fmt ? fmt(r) : esc(r[k] ?? '—')}</td>`;
   };
@@ -95,14 +105,29 @@ function renderOverview(container, actor) {
     container.querySelector('#sup-count').textContent = `${shown.length} / ${rows.length}`;
     container.querySelectorAll('th[data-sort]').forEach((th) => th.classList.toggle('is-sorted', th.dataset.sort === sortKey));
     container.querySelectorAll('th[data-sort] .sup-arrow').forEach((a) => { a.textContent = a.closest('th').dataset.sort === sortKey ? (sortDir > 0 ? '↑' : '↓') : ''; });
-    tbody.innerHTML = shown.length ? shown.map((r, idx) => `<tr data-id="${esc(r.id)}" tabindex="0">${cfg.columns.map(([k, , fmt, cls]) => cell(k, fmt, cls, r, rows.indexOf(r))).join('')}<td class="text-right"><span class="sup-open">${icon('chevronRight', { size: 15 })}</span></td></tr>`).join('') : `<tr><td class="table-empty" colspan="${cfg.columns.length + 1}">Aucun résultat</td></tr>`;
+    const rowHtml = (r) => `<tr data-id="${esc(r.id)}" tabindex="0">${cfg.columns.map(([k, , fmt, cls]) => cell(k, fmt, cls, r, rows.indexOf(r))).join('')}<td class="text-right"><span class="sup-open">${icon('chevronRight', { size: 15 })}</span></td></tr>`;
+    // Lignes actives en tête ; les entités sans activité restent accessibles sous une ligne repliable.
+    // Une recherche les montre directement : une entité cherchée ne doit jamais rester cachée.
+    const grouped = !q;
+    const active = grouped ? shown.filter(cfg.active) : shown;
+    const idle = grouped ? shown.filter((r) => !cfg.active(r)) : [];
+    const toggle = idle.length ? `<tr class="sup-idle-group"><td colspan="${cfg.columns.length + 1}"><button type="button" class="sup-idle-toggle" aria-expanded="${idleOpen}" aria-controls="sup-idle">${icon('chevronRight', { size: 15 })}<span>${idle.length} ${plural(idle.length, ...cfg.idle)} sans activité enregistrée</span></button></td></tr>` : '';
+    tbody.innerHTML = shown.length ? `${active.map(rowHtml).join('')}${toggle}` : `<tr><td class="table-empty" colspan="${cfg.columns.length + 1}">Aucun résultat</td></tr>`;
+    idleBody.innerHTML = idle.map(rowHtml).join('');
+    idleBody.hidden = !(idle.length && idleOpen);
   };
   draw();
+  // Bascule sans redessiner : le focus reste sur le bouton.
+  container.querySelector('.sup-table').addEventListener('click', (e) => {
+    const btn = e.target.closest('.sup-idle-toggle'); if (!btn) return;
+    idleOpen = !idleOpen; btn.setAttribute('aria-expanded', String(idleOpen)); idleBody.hidden = !idleOpen;
+  });
   container.querySelector('#sup-query').addEventListener('input', (e) => { query = e.target.value; draw(); });
   container.querySelectorAll('th[data-sort]').forEach((th) => th.addEventListener('click', () => { const k = th.dataset.sort; if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = k === 'rang' || k === 'name' ? 1 : -1; } draw(); }));
   const open = (tr) => navigate(`/oic/supervision/${actor}/${tr.dataset.id}`);
-  tbody.addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr) open(tr); });
-  tbody.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-id]'); if (tr) open(tr); } });
+  const table = container.querySelector('.sup-table');
+  table.addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr) open(tr); });
+  table.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-id]'); if (tr) open(tr); } });
   container.querySelector('#sup-export').addEventListener('click', () => download(`supervision-${actor}-${new Date().toISOString().slice(0, 10)}.csv`, S.toCsv(rows.map((r) => ({ ...r, verdicts: r.verdicts ? `${r.verdicts.VERT}/${r.verdicts.ORANGE}/${r.verdicts.ROUGE}` : undefined })))));
   // Comparateur intégré : pré-rempli avec les cinq premiers de l'indicateur principal.
   const top5 = [...rows].sort((a, b) => (b[main] || 0) - (a[main] || 0)).slice(0, 5).map((r) => r.id);

@@ -40,16 +40,16 @@ export function render(container) {
   const drawTable = () => {
     const att = new Map(attainmentByAntenna().map((a) => [a.antennaId, a]));
     const q = state.query.trim().toLowerCase();
-    const rows = perf.rows.filter((r) => (state.showInactive || r.actif) && (!q || `${r.name} ${r.sub}`.toLowerCase().includes(q)));
+    // Antennes actives en tête ; celles sans DUT sur la période restent accessibles sous une ligne repliable
+    // (ouverture mémorisée dans showInactive). Une recherche les montre directement.
+    const rows = perf.rows.filter((r) => !q || `${r.name} ${r.sub}`.toLowerCase().includes(q));
+    const activeRows = q ? rows : rows.filter((r) => r.actif);
+    const idleRows = q ? [] : rows.filter((r) => !r.actif);
+    // Replié par défaut, sauf si aucune antenne n'est active : un tableau vide n'aurait aucun sens.
+    const idleOpen = state.showInactive || !perf.actives;
     const max = Object.fromEntries(['dutCrees', 'dutValides', 'scans'].map((k) => [k, Math.max(1, ...perf.rows.map((r) => r.values[k]))]));
     const bar = (r, k) => `<div class="sup-cell"><b>${num(r.values[k])}</b><i style="width:${Math.round((r.values[k] / max[k]) * 100)}%"></i></div>`;
-    const inactive = perf.rows.length - perf.actives;
-    container.querySelector('#da-table').innerHTML = `<section class="card sup-table-card">
-      <div class="sup-table-head"><div><h2>Classement des antennes</h2><p>Trié par « ${esc(indicator(perf.rankBy).label)} » (${indicator(perf.rankBy).better === 'low' ? 'le plus bas en tête' : 'le plus haut en tête'}) · ${perf.actives} ${plural(perf.actives, 'antenne active', 'antennes actives')} sur ${perf.rows.length}.</p></div>
-        <div class="sup-table-tools"><label class="search-input ant-search">${icon('search', { size: 16 })}<input type="search" id="da-query" placeholder="Rechercher une antenne…" autocomplete="off" value="${esc(state.query)}"></label>
-        ${inactive ? `<button type="button" class="btn btn-ghost btn-sm" id="da-inactive">${state.showInactive ? 'Masquer' : 'Afficher'} les ${inactive} sans activité</button>` : ''}</div></div>
-      <div class="table-wrap"><table class="data-table sup-table"><thead><tr><th class="num">#</th><th>Antenne</th><th class="num">DUT édités</th><th class="num">Validés</th><th class="num">Rejetés</th><th class="num">Taux de rejet</th><th class="num">Délai de validation</th><th class="num">Contrôles</th><th class="num">Objectifs</th></tr></thead>
-      <tbody>${rows.length ? rows.map((r) => { const a = att.get(r.id); return `<tr>
+    const rowHtml = (r) => { const a = att.get(r.id); return `<tr>
         <td class="num"><span class="sup-rank ${r.rang <= 3 && r.actif ? 'is-top' : ''}">${r.rang}</span></td>
         <td><strong>${esc(r.name)}</strong><small>${esc(r.sub || '')}${r.actif ? '' : ' · aucune activité'}</small></td>
         <td class="num">${bar(r, 'dutCrees')}</td>
@@ -58,9 +58,22 @@ export function render(container) {
         <td class="num">${r.actif ? pct(r.values.tauxRejet) : '—'}</td>
         <td class="num">${hours(r.values.delaiValidationH)}${r.actif && r.values.delaiValidationH ? `<small>${pct(r.values.validesSous24h)} sous 24 h</small>` : ''}</td>
         <td class="num">${bar(r, 'scans')}</td>
-        <td class="num">${a ? `<b>${pct(a.taux)}</b><small>${a.atteints} / ${a.objectifs} ${plural(a.atteints, 'atteint', 'atteints')}</small>` : '<small>—</small>'}</td></tr>`; }).join('') : '<tr><td class="table-empty" colspan="9">Aucune antenne ne correspond.</td></tr>'}</tbody></table></div></section>`;
+        <td class="num">${a ? `<b>${pct(a.taux)}</b><small>${a.atteints} / ${a.objectifs} ${plural(a.atteints, 'atteint', 'atteints')}</small>` : '<small>—</small>'}</td></tr>`; };
+    const idleToggle = idleRows.length ? `<tr class="sup-idle-group"><td colspan="9"><button type="button" class="sup-idle-toggle" id="da-inactive" aria-expanded="${idleOpen}" aria-controls="da-idle">${icon('chevronRight', { size: 15 })}<span>${idleRows.length} ${plural(idleRows.length, 'antenne', 'antennes')} sans activité sur la période</span></button></td></tr>` : '';
+    container.querySelector('#da-table').innerHTML = `<section class="card sup-table-card">
+      <div class="sup-table-head"><div><h2>Classement des antennes</h2><p>Trié par « ${esc(indicator(perf.rankBy).label)} » (${indicator(perf.rankBy).better === 'low' ? 'le plus bas en tête' : 'le plus haut en tête'}) · ${perf.actives} ${plural(perf.actives, 'antenne active', 'antennes actives')} sur ${perf.rows.length}.</p></div>
+        <div class="sup-table-tools"><label class="search-input ant-search">${icon('search', { size: 16 })}<input type="search" id="da-query" placeholder="Rechercher une antenne…" autocomplete="off" value="${esc(state.query)}"></label></div></div>
+      <div class="table-wrap"><table class="data-table sup-table"><thead><tr><th class="num">#</th><th>Antenne</th><th class="num">DUT édités</th><th class="num">Validés</th><th class="num">Rejetés</th><th class="num">Taux de rejet</th><th class="num">Délai de validation</th><th class="num">Contrôles</th><th class="num">Objectifs</th></tr></thead>
+      <tbody>${rows.length ? `${activeRows.map(rowHtml).join('')}${idleToggle}` : '<tr><td class="table-empty" colspan="9">Aucune antenne ne correspond.</td></tr>'}</tbody>
+      <tbody id="da-idle" class="sup-idle-rows"${idleRows.length && idleOpen ? '' : ' hidden'}>${idleRows.map(rowHtml).join('')}</tbody></table></div></section>`;
     container.querySelector('#da-query').addEventListener('input', (e) => { state.query = e.target.value; const pos = e.target.selectionStart; drawTable(); const input = container.querySelector('#da-query'); input.focus(); input.setSelectionRange(pos, pos); });
-    container.querySelector('#da-inactive')?.addEventListener('click', () => { state.showInactive = !state.showInactive; save(); drawTable(); });
+    // Bascule sans redessiner : le focus reste sur le bouton.
+    container.querySelector('#da-inactive')?.addEventListener('click', (e) => {
+      const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
+      state.showInactive = open; save();
+      e.currentTarget.setAttribute('aria-expanded', String(open));
+      container.querySelector('#da-idle').hidden = !open;
+    });
   };
 
   const draw = () => {

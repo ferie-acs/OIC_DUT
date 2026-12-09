@@ -287,3 +287,13 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .chart-single span{font-size:15px;font-weight:650;color:var(--text);overflow-wrap:anywhere}
 .chart-single small{font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
 .chart-single.is-empty{font-size:13px;color:var(--text-muted)}
+/* Classements : les entités sans activité sont regroupées sous une ligne repliable, après les lignes actives. */
+.sup-table tr.sup-idle-group>td{padding:0;background:var(--surface-2)}
+.sup-table tr.sup-idle-group:hover>td{background:var(--surface-2)}
+.sup-idle-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:10px 16px;border:0;background:none;font:inherit;font-size:13px;font-weight:650;color:var(--text-secondary);text-align:left;cursor:pointer}
+.sup-idle-toggle:hover{color:var(--text)}
+.sup-idle-toggle:focus-visible{outline:2px solid var(--navy-2);outline-offset:-2px}
+.sup-idle-toggle svg{flex:none;transition:transform .2s ease}
+.sup-idle-toggle[aria-expanded="true"] svg{transform:rotate(90deg)}
+.sup-idle-rows td{color:var(--text-muted)}
+@media(prefers-reduced-motion:reduce){.sup-idle-toggle svg{transition:none}}
