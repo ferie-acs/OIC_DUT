@@ -65,7 +65,7 @@ function messages(body) {
       <select class="select" id="m-kind" aria-label="Nature"><option value="">Toutes les natures</option>${Object.entries(MESSAGE_KINDS).map(([k, l]) => `<option value="${k}" ${k === mFilter.kind ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
     <p class="text-muted">${rows.length} message(s).</p>
     <div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Canal</th><th>Destinataire</th><th>Objet et contenu</th><th>Origine</th></tr></thead><tbody>
-    ${rows.map((m) => `<tr><td>${formatDateTime(m.createdAt)}</td><td><span class="badge ${m.channel === 'SMS' ? 'badge-navy' : 'badge-accent'}">${esc(m.channelLabel)}</span></td><td>${esc(m.to)}</td><td><strong>${esc(m.subject)}</strong><br><small>${esc(m.kindLabel)} — ${esc((m.channel === 'SMS' ? m.body : m.body.split('\n').slice(1).join(' ')).slice(0, 220))}</small></td><td>${esc(m.origin)}<br><small>${esc(m.sentBy)}</small></td></tr>`).join('') || '<tr><td colspan="5">Aucun message.</td></tr>'}
+    ${rows.map((m) => `<tr><td>${formatDateTime(m.createdAt)}</td><td><span class="badge ${m.channel === 'SMS' ? 'badge-navy' : 'badge-neutral'}">${esc(m.channelLabel)}</span></td><td>${esc(m.to)}</td><td><strong>${esc(m.subject)}</strong><br><small>${esc(m.kindLabel)} — ${esc((m.channel === 'SMS' ? m.body : m.body.split('\n').slice(1).join(' ')).slice(0, 220))}</small></td><td>${esc(m.origin)}<br><small>${esc(m.sentBy)}</small></td></tr>`).join('') || '<tr><td colspan="5">Aucun message.</td></tr>'}
     </tbody></table></div></section>`;
   const redraw = () => messages(body);
   body.querySelector('#m-query').addEventListener('change', (e) => { mFilter.query = e.target.value; redraw(); });

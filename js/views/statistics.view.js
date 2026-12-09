@@ -3,7 +3,10 @@ import { icon } from '../core/icons.js';
 import { iconForLabel } from '../core/card-icons.js';
 import { escapeHtml as esc, formatDate, formatDateTime, formatNumber } from '../core/utils.js';
 import { DUT_STATUS_LABELS } from '../core/constants.js';
-import { barChart, lineChart, doughnutChart } from '../core/chartjs.js';
+import { barChart, lineChart, doughnutChart, cssColor } from '../core/chartjs.js';
+
+// Un statut garde la même couleur que son badge, sur tous les graphiques.
+const STATUS_TONES = { EN_EDITION: '--text-muted', TERMINE: '--navy-2', VALIDE: '--success', SUSPENDU: '--warning', REJETE: '--error', RETIRE: '--error' };
 import { computeStatistics, filterOptions } from '../services/statistics.service.js';
 import { toCsv } from '../services/supervision.service.js';
 
@@ -77,7 +80,7 @@ const SECTIONS = {
       <div class="sup-grid st-two">${card('Par antenne', pairs(d.parAntenne))}${card('Par partenaire', pairs(d.parPartenaire))}</div>`; },
     charts: (s) => { const d = s.documentaire; charts.push(
       barChart('st-c1', d.parMois.map((m) => m.mois), [], { highlight: false, stacked: [{ label: 'Créés', values: d.parMois.map((m) => m.crees), color: '#0E56A4' }, { label: 'Validés', values: d.parMois.map((m) => m.valides), color: '#0C8B41' }, { label: 'Rejetés', values: d.parMois.map((m) => m.rejetes), color: '#E11D2E' }] }),
-      doughnutChart('st-c2', Object.keys(d.parStatut).map((k) => DUT_STATUS_LABELS[k] || k), Object.values(d.parStatut)),
+      doughnutChart('st-c2', Object.keys(d.parStatut).map((k) => DUT_STATUS_LABELS[k] || k), Object.values(d.parStatut), { colors: Object.keys(d.parStatut).map((k) => cssColor(STATUS_TONES[k] || '--text-muted')) }),
       barChart('st-c3', d.motifsRejet.map((x) => x.label), d.motifsRejet.map((x) => x.value), { horizontal: true }),
       doughnutChart('st-c4', Object.keys(d.parTypeTransport).map((k) => TYPE_LABELS[k]), Object.values(d.parTypeTransport)),
       doughnutChart('st-c5', Object.keys(d.parCompte).map((k) => COMPTE_LABELS[k]), Object.values(d.parCompte)),
@@ -116,7 +119,7 @@ const SECTIONS = {
       ${card('Carte des contrôles', `<div id="st-map" class="st-map"></div><p class="text-muted" style="font-size:12px;margin-top:8px">${n(c.points.length)} contrôle(s) géolocalisé(s) · vert = autorisé, orange = partiel, rouge = refus</p>`)}`; },
     charts: (s) => { const c = s.controle; charts.push(
       lineChart('st-s1', c.parJour.map((x) => x.label.slice(5)), c.parJour.map((x) => x.value)),
-      doughnutChart('st-s2', ['Vert', 'Orange', 'Rouge', 'Non opposable'], [c.parVerdict.VERT, c.parVerdict.ORANGE, c.parVerdict.ROUGE, c.parVerdict.INCONNU]),
+      doughnutChart('st-s2', ['Vert', 'Orange', 'Rouge', 'Non opposable'], [c.parVerdict.VERT, c.parVerdict.ORANGE, c.parVerdict.ROUGE, c.parVerdict.INCONNU], { colors: ['--success', '--warning', '--error', '--text-muted'].map(cssColor) }),
       barChart('st-s3', c.motifsRefus.map((x) => x.label), c.motifsRefus.map((x) => x.value), { horizontal: true }),
       barChart('st-s4', c.parPoste.map((x) => x.label), c.parPoste.map((x) => x.value), { horizontal: true }),
       barChart('st-s5', c.parAgent.map((x) => x.label), c.parAgent.map((x) => x.value), { horizontal: true }),

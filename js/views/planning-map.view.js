@@ -5,7 +5,9 @@ const CI_CENTER = [7.54, -5.55];
 const durationOf = (a, b) => { const h = Math.round((Date.parse(b) - Date.parse(a)) / 36e5); if (!Number.isFinite(h) || h <= 0) return ''; const d = Math.floor(h / 24), r = h % 24; return d ? (r ? `${d} j ${r} h` : `${d} j`) : `${h} h`; };
 const when = (iso) => iso ? new Date(iso).toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
 const TRUCK_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6" fill="#fff"/><circle cx="17" cy="18" r="1.6" fill="#fff"/></svg>';
-const COLORS = { blue: '#0E56A4', green: '#0C8B41', gray: '#8A93A0', orange: '#F17D0C' };
+// Même code que les barres du planning (css/shell-b2f.css) : prévu en bleu clair, en route en bleu, livré en vert, bloqué en rouge.
+// Les clés gardent leur nom d'origine (classes CSS existantes) ; seule la couleur suit désormais le sens.
+const COLORS = { blue: '#93B7DD', green: '#0E56A4', gray: '#0C8B41', orange: '#E11D2E' };
 
 /** Un trajet dessinable : les deux villes sont connues. */
 function tripOf(row, color) {

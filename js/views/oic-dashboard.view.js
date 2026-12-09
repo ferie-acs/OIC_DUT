@@ -3,7 +3,7 @@ import { escapeHtml, formatDateTime, formatNumber } from '../core/utils.js';
 import * as dashboardService from '../services/dashboard.service.js';
 import { animateCountUps, staggerIn } from '../core/motion.js?v=oic-blue';
 
-const PALETTE = ['#0E56A4', '#F17D0C', '#0C8B41', '#3B7FC4', '#F59E0B', '#E11D2E', '#6FA0CE', '#0B3D6F'];
+import { PALETTE, cssColor } from '../core/chartjs.js';
 const charts = [];
 
 function paletteShades(count) {
@@ -131,10 +131,10 @@ function barChart(canvasId, labels, values, { horizontal = false, unit = '', top
   const data = pairs.map((p) => p[1]); const names = pairs.map((p) => p[0]);
   const maxIndex = data.indexOf(Math.max(...data));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const valueAxis = { beginAtZero: true, grid: { color: '#EEF1F6', drawTicks: false }, border: { display: false, dash: [4, 4] }, ticks: { font: FONT, color: '#7A8AA0', precision: 0, maxTicksLimit: 5, padding: 6, callback: (v) => unit === 't' ? `${v} t` : v } };
+  const valueAxis = { beginAtZero: true, grid: { color: cssColor('--border-hairline'), drawTicks: false }, border: { display: false, dash: [4, 4] }, ticks: { font: FONT, color: cssColor('--text-muted'), precision: 0, maxTicksLimit: 5, padding: 6, callback: (v) => unit === 't' ? `${v} t` : v } };
   // Étiquettes : tronquées à 14 caractères ; en vertical, inclinées dès qu'elles risquent de se chevaucher.
   const crowded = !horizontal && names.length > 4;
-  const labelAxis = { grid: { display: false }, border: { display: false }, ticks: { font: FONT, color: '#52657C', autoSkip: false, maxRotation: crowded ? 38 : 0, minRotation: crowded ? 38 : 0, callback(v) { const l = this.getLabelForValue(v); return l.length > 14 ? `${l.slice(0, 13)}…` : l; } } };
+  const labelAxis = { grid: { display: false }, border: { display: false }, ticks: { font: FONT, color: cssColor('--text-secondary'), autoSkip: false, maxRotation: crowded ? 38 : 0, minRotation: crowded ? 38 : 0, callback(v) { const l = this.getLabelForValue(v); return l.length > 14 ? `${l.slice(0, 13)}…` : l; } } };
   return new window.Chart(ctx, {
     type: 'bar',
     data: { labels: names, datasets: [{ data, backgroundColor: barColors(ctx, data.length, maxIndex, horizontal), hoverBackgroundColor: '#0B3D6F', borderRadius: horizontal ? { topRight: 8, bottomRight: 8 } : { topLeft: 8, topRight: 8 }, borderSkipped: false, barPercentage: 0.62, categoryPercentage: 0.7, maxBarThickness: 34 }] },
@@ -165,13 +165,13 @@ function doughnutChart(canvasId, labels, data) {
   const total = data.reduce((a, b) => a + (Number(b) || 0), 0) || 1;
   return new window.Chart(ctx, {
     type: 'doughnut',
-    data: { labels, datasets: [{ data, backgroundColor: paletteShades(labels.length), borderColor: '#fff', borderWidth: 3, hoverOffset: 6 }] },
+    data: { labels, datasets: [{ data, backgroundColor: paletteShades(labels.length), borderColor: cssColor('--surface'), borderWidth: 3, hoverOffset: 6 }] },
     options: {
       maintainAspectRatio: false, responsive: true, cutout: '68%',
       animation: reduced ? false : { duration: 700, easing: 'easeOutQuart' },
       layout: { padding: 4 },
       plugins: {
-        legend: { position: 'right', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'circle', padding: 10, font: FONT, color: '#52657C' } },
+        legend: { position: 'right', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'circle', padding: 10, font: FONT, color: cssColor('--text-secondary') } },
         tooltip: { ...TOOLTIP, callbacks: { label: (c) => `${formatNumber(c.parsed, 1)} t · ${Math.round((c.parsed / total) * 100)} %` } },
       },
     },

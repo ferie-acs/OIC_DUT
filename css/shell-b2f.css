@@ -203,3 +203,35 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 :root[data-theme="dark"] .kpi-trend-card>.card-watermark.is-art{opacity:.2}
 @media(max-width:700px){.kpi-trend-card>.card-watermark{width:56px;height:56px;top:46px;right:8px}}
 
+/* ===== Cohérence des couleurs (audit UX du 9 décembre 2026) =====
+   Bleu OIC : structure et données. Orange : action uniquement. Vert, rouge, ambre : sens (validé, bloqué, à surveiller).
+   Un même état garde la même couleur partout ; aucune teinte ne dépend d'un rang ou d'un index. */
+/* Planning : prévu en bleu clair, en route en bleu, livré en vert, suspendu / retiré / rejeté en rouge. Couleurs pleines. */
+.plan-bar.blue,.plan-dot.blue{background:#93B7DD;color:#0B3D6F;box-shadow:none}
+.plan-bar.green,.plan-dot.green{background:var(--navy-2);box-shadow:none}
+.plan-bar.gray,.plan-dot.gray{background:var(--success);color:#fff;border:0;box-shadow:none}
+.plan-bar.orange,.plan-dot.orange{background:var(--error);box-shadow:none}
+.badge.stage-LOADED,.badge.stage-DEPARTED,.badge.stage-ARRIVED{background:var(--navy-soft);color:var(--navy-2)}
+/* Mode sombre : plus de fonds pastel ni de crème codés en dur. */
+.cmp-score.is-leader{background:var(--surface)!important;border-color:var(--navy-ink)!important}
+.control-result-badge.valid{background:var(--success-soft)}
+.control-result-badge.withdrawn{background:var(--error-soft)}
+.control-result-badge.orange{background:var(--warning-soft)}
+.control-result-badge.unknown{background:var(--surface-sunken)}
+.settings-danger{border-color:var(--error-soft);background:var(--surface)}
+:root[data-theme="dark"] .chart-head h3{color:var(--text)}
+/* Teintes décoratives retirées : avatars et rangs en bleu, icône de ligne par défaut, barres sans dégradé vers l'orange. */
+.sup-avatar[style]{--c:var(--navy-2)}
+.sup-rank.is-top{background:var(--navy-2)}
+.ac-row[data-cat="TRANSPORT"] .ac-row-icon{background:var(--navy-soft);color:var(--navy-2)}
+.st-bar i{background:var(--navy-2)}
+/* Pastille de secours (icône sans illustration) : bleu uniquement. */
+.tone-orange,.tone-green,.tone-teal,.tone-rose,.tone-amber{--tone-bg:var(--sq-blue-bg);--tone-fg:var(--sq-blue-fg)}
+.control-result-badge.valid{border-color:color-mix(in srgb,var(--success) 30%,var(--border))}
+.control-result-badge.withdrawn{border-color:color-mix(in srgb,var(--error) 30%,var(--border))}
+.control-result-badge.orange{border-color:color-mix(in srgb,var(--warning) 35%,var(--border))}
+/* Filigrane des compteurs : discret, il ne doit pas gêner la lecture du libellé. */
+.plan-summary>div>.card-watermark.is-art,.ac-metric>.card-watermark.is-art{opacity:.1;transform:none}
+:root[data-theme="dark"] :is(.plan-summary>div,.ac-metric)>.card-watermark.is-art{opacity:.16}
+/* Tuiles des statistiques : plus de teinte par tuile (rose, vert, pêche), une seule nuance de bleu. */
+.kpi-card.st-kpi{--kpi-tone:var(--navy-2)!important}

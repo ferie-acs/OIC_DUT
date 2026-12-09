@@ -133,7 +133,7 @@ function renderProfile(container, actor, id) {
   if (actor === 'antennes') {
     const a = p.antenna, st = p.stats;
     shell(container, actor, a.name, `${esc(a.city)} · zone ${esc(a.zone)} · rang <strong>${st.rang} / ${st.reseau}</strong> sur le réseau`,
-      `<span class="badge badge-navy">${esc(a.zone)}</span>${/SIEGE/i.test(a.name) ? '<span class="badge badge-accent">Siège</span>' : ''}`,
+      `<span class="badge badge-navy">${esc(a.zone)}</span>${/SIEGE/i.test(a.name) ? '<span class="badge badge-navy">Siège</span>' : ''}`,
       `<div class="kpi-grid sup-kpis">
         ${kpiCard('DUT du périmètre', num(st.duts.total), 'navy', `${num(st.duts.mois)} sur 30 j`)}
         ${kpiCard('Validés', num(st.duts.parStatut.VALIDE), 'green', `${num(st.duts.parStatut.REJETE)} rejetés`)}

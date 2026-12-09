@@ -22,7 +22,7 @@ export function mountInsights(container) {
       <div class="ops-heading"><div><h2>Pilotage opérationnel</h2><p>Données de démonstration · indicateurs calculés sur vos dossiers</p></div>
         <div class="ops-tools"><select aria-label="Période des indicateurs"><option value="30" ${days===30?'selected':''}>30 derniers jours</option><option value="90" ${days===90?'selected':''}>90 derniers jours</option><option value="0" ${days===0?'selected':''}>Tout l’historique</option></select><a class="btn btn-secondary btn-sm" download="DUT-synthese-${new Date().toISOString().slice(0,10)}.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(insightsCsv(s,days))}">${icon('download', {size:15})} Exporter</a></div></div>
       <div class="ops-grid">
-        <article class="card"><div class="card-header"><h3>Évolution des documents</h3><span class="badge badge-accent">${n(s.total)} dossiers</span></div>
+        <article class="card"><div class="card-header"><h3>Évolution des documents</h3><span class="badge badge-navy">${n(s.total)} dossiers</span></div>
           <div class="ops-metric"><strong>${n(s.tonnes,1)} <small>t</small></strong><span>sur les DUT actuellement validés</span></div>
           <div class="line-chart-wrap">${lineChartSvg(s.months,{label:'DUT créés par mois'})}</div>
           <div class="volume-labels">${s.months.map(m=>`<span>${e(m.label)}</span>`).join('')}</div><p class="ops-footnote">Créations sur les six derniers mois, dans la période sélectionnée. Les brouillons sont inclus.</p>

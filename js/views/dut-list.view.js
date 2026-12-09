@@ -118,7 +118,7 @@ function missionsInboxHtml() {
   const list = pendingMissions();
   if (!list.length) return '';
   return `<section class="card b2f-inbox" aria-label="Missions de la Bourse de fret">
-    <header class="dd-card-head">${icon('truck', { size: 18 })}<h3>Missions de la Bourse de fret</h3><span class="badge badge-accent">${list.length}</span></header>
+    <header class="dd-card-head">${icon('truck', { size: 18 })}<h3>Missions de la Bourse de fret</h3><span class="badge badge-navy">${list.length}</span></header>
     <p class="b2f-inbox-sub">Ces transports ont été conclus dans la Bourse de fret. Créez leur DUT : il sera prérempli, et le suivi du transport y arrivera automatiquement.</p>
     ${list.map((m) => `<div class="b2f-inbox-row">
       <div><strong>${escapeHtml(m.reference)} · ${escapeHtml(m.donnees.corridor || 'Trajet à préciser')}</strong>
