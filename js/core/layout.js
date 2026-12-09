@@ -1,7 +1,7 @@
 import { settings } from '../services/settings.service.js';
 import { readObject, writeObject } from './storage.js';
 import { searchDocuments, documentUrl, computeInsights, visibleDuts } from '../services/insights.service.js';
-import { icon } from './icons.js';
+import { icon, hasIcon } from './icons.js';
 import { initials, escapeHtml } from './utils.js';
 import { logout } from './auth.js';
 import { navigate } from './router.js';
@@ -94,7 +94,56 @@ NAV_SECTIONS_BY_ROLE.ANTENNA_AGENT.push({ label: 'Guichet', items: [
 ] });
 NAV_SECTIONS_BY_ROLE.OIC_ADMIN.push({ label: 'Archives', items: [{ path: '/oic/archives', label: 'Archives des antennes', icon: 'archive' }] });
 
+// Repère visuel de chaque groupe du menu : icône Lucide et teinte de pastille (voir css/shell-b2f.css, classes .tone-*).
+const GROUP_META = {
+  'Pilotage': ['compass', 'blue'], 'Documents': ['file', 'orange'], 'Ressources': ['layers', 'green'], 'Réseau': ['map', 'teal'],
+  'Mon entreprise': ['building2', 'navy'], 'Assistance': ['lifeBuoy', 'rose'], 'Découvrir': ['guide', 'amber'], 'Mon compte': ['user', 'blue'],
+  'Caisse': ['wallet', 'green'], 'Guichet': ['monitor', 'orange'], 'Terrain': ['megaphone', 'amber'], 'Objectifs': ['target', 'orange'],
+  'Ressources humaines': ['users', 'teal'], 'Gouvernance': ['landmark', 'navy'], 'Exploitation': ['wrench', 'amber'], 'Recettes': ['coins', 'green'],
+  'Supervision': ['eye', 'teal'], 'Administration': ['settings', 'navy'], 'Acteurs': ['handshake', 'orange'], 'Archives': ['archive', 'navy'],
+  'Pilotage de la Direction': ['trendingUp', 'rose'],
+};
+const DEFAULT_GROUP_META = ['layers', 'blue'];
+function groupMeta(label) {
+  const [iconName, tone] = GROUP_META[label] || DEFAULT_GROUP_META;
+  return { iconName: hasIcon(iconName) ? iconName : DEFAULT_GROUP_META[0], tone };
+}
+
+// Conseil « À retenir » du bas de la barre latérale, propre au métier de chaque rôle.
+const SIDEBAR_TIPS = {
+  PARTNER_ADMIN: 'Un DUT n’est valable sur la route qu’une fois validé par l’antenne. Soumettez le dossier complet avant le départ du camion.',
+  PARTNER_EDITOR: 'Un DUT n’est valable sur la route qu’une fois validé par l’antenne. Soumettez le dossier complet avant le départ du camion.',
+  ANTENNA_AGENT: 'Un rejet porte toujours un motif : le partenaire s’en sert pour corriger son dossier et le soumettre à nouveau.',
+  TRANSPORTEUR: 'Déclarez le départ et la livraison au fil du trajet : le suivi du DUT se met à jour pour tous les acteurs.',
+  OIC_ADMIN: 'Chaque action sur un DUT est inscrite au journal, qui ne se modifie jamais : c’est lui qui fait foi en cas de litige.',
+  DIRECTION: 'Les indicateurs sont calculés à partir des données enregistrées par les antennes et les partenaires, sans ressaisie.',
+  CASHIER: 'Rapprochez les encaissements et les ventes de références en fin de journée : tout écart apparaît dans le rapprochement.',
+};
+const DEFAULT_SIDEBAR_TIP = 'Du document à la route, chaque étape de votre DUT est enregistrée.';
+
 const EXPANDED_SECTIONS_KEY = 'dut_nav_expanded';
+let headingObserver;
+
+/**
+ * En-tête de page commun : sur-titre, puis titre précédé de l'icône de la page dans une pastille.
+ * Les vues se redessinent elles-mêmes (filtres, onglets, rendu asynchrone) : un observateur réapplique l'habillage.
+ */
+function watchPageHeading(main, { iconName, tone, overline }) {
+  headingObserver?.disconnect();
+  const apply = () => {
+    const title = main.querySelector('h1');
+    if (!title || title.querySelector(':scope > .page-title-icon') || title.closest('.card, .empty-state')) return;
+    title.classList.add('page-title');
+    title.insertAdjacentHTML('afterbegin', `<span class="page-title-icon tone-${tone}" aria-hidden="true">${icon(iconName, { size: 20 })}</span>`);
+    const head = title.parentElement;
+    head.classList.add('page-heading');
+    if (overline && !head.querySelector(':scope > .overline, :scope > .sup-back')) title.insertAdjacentHTML('beforebegin', `<span class="overline">${escapeHtml(overline)}</span>`);
+  };
+  apply();
+  if (!('MutationObserver' in window)) return;
+  headingObserver = new MutationObserver(apply);
+  headingObserver.observe(main, { childList: true, subtree: true });
+}
 
 /** Sections du menu dépliées par l'utilisateur (libellés). Par défaut tout est replié, sauf la section de la page ouverte. */
 function readExpandedSections() {
@@ -149,50 +198,59 @@ export function renderAppShell(user, currentPath, breadcrumbItems = []) {
   );
   for (const label of ['Découvrir', 'Mon compte']) { const i = sections.findIndex((x) => x.label === label); if (i >= 0) sections.push(...sections.splice(i, 1)); }
   const expandedSections = readExpandedSections();
+  sections.forEach(section => { section.meta = groupMeta(section.label); section.active = section.items.some(item => item.path && isActive(item.path, currentPath)); });
+  const activeSection = sections.find(section => section.active);
+  const activeItem = activeSection?.items.find(item => item.path && isActive(item.path, currentPath));
+  const homePath = sections.flatMap(section => section.items).find(item => item.path)?.path || '/';
+  const roleLabel = ROLE_LABELS[user.role] || user.role;
   document.title=settings().platformName;
   root.innerHTML = `
     <div class="app-shell">
       <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
       <aside class="sidebar" id="sidebar">
-        <nav class="app-rail" aria-label="Accès rapides">
-          <span class="rail-logo"><img src="assets/images/oic-officiel.jpeg" alt="OIC — Office Ivoirien des Chargeurs"></span>
-          ${sections.flatMap(section => section.items).filter(item => item.path).map(item=>`<a class="rail-link ${isActive(item.path,currentPath)?'active':''}" href="#${item.path}" aria-label="${item.label}" title="${item.label}">${icon(item.icon,{size:22})}</a>`).join('')}
-          <span class="rail-bottom rail-link" title="Document Unique de Transport">${icon('shield',{size:23})}</span>
+        <nav class="app-rail" aria-label="Groupes du menu">
+          <a class="rail-logo" href="#${homePath}" aria-label="${escapeHtml(settings().platformName)} — accueil" title="${escapeHtml(settings().platformName)}">${icon('fileCheck', { size: 20 })}</a>
+          ${sections.map(section => {
+            const target = section.items.find(item => item.path);
+            return target ? `<a class="rail-link ${section.active ? 'active' : ''}" href="#${target.path}" aria-label="${escapeHtml(section.label)}" title="${escapeHtml(section.label)}"${section.active ? ' aria-current="true"' : ''}>${icon(section.meta.iconName, { size: 20 })}</a>` : '';
+          }).join('')}
         </nav>
         <div class="sidebar-brand">
-          <img src="assets/images/oic-officiel.jpeg" alt="OIC" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <img src="assets/images/oic-officiel.jpeg" alt="OIC — Office Ivoirien des Chargeurs" width="80" height="50" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="brand-fallback" style="display:none">OIC</div>
           <div class="sidebar-brand-text">
             <strong>${escapeHtml(settings().platformName)}</strong>
             <span>Office Ivoirien des Chargeurs</span>
           </div>
+          <span class="brand-tag">${escapeHtml(roleLabel)}</span>
         </div>
         <nav class="sidebar-nav">
           ${sections.map((section, index) => {
-            const hasActive = section.items.some(item => item.path && isActive(item.path, currentPath));
-            const collapsed = !hasActive && !expandedSections.includes(section.label);
+            const collapsed = !section.active && !expandedSections.includes(section.label);
             return `
             <div class="sidebar-section ${collapsed ? 'is-collapsed' : ''}">
               <button type="button" class="sidebar-section-label" data-section="${escapeHtml(section.label)}" aria-expanded="${String(!collapsed)}" aria-controls="nav-section-${index}">
-                <span>${section.label}</span>${icon('chevronDown', { size: 14 })}
+                <span class="group-icon tone-${section.meta.tone}" aria-hidden="true">${icon(section.meta.iconName, { size: 16 })}</span>
+                <span class="group-name">${escapeHtml(section.label)}</span>
+                <span class="group-toggle" aria-hidden="true">${icon('plus', { size: 14, cls: 'when-collapsed' })}${icon('minus', { size: 14, cls: 'when-expanded' })}</span>
               </button>
               <div class="sidebar-section-items" id="nav-section-${index}">
               ${section.items.map((item) => (
                 item.action
                   ? `<a class="nav-link" href="#" data-nav-action="${item.action}">${icon(item.icon, { size: 16 })}<span>${item.label}</span></a>`
-                  : `<a class="nav-link ${isActive(item.path, currentPath) ? 'active' : ''}" href="#${item.path}">${icon(item.icon, { size: 16 })}<span>${item.label}</span></a>`
+                  : `<a class="nav-link ${isActive(item.path, currentPath) ? 'active' : ''}" href="#${item.path}"${isActive(item.path, currentPath) ? ' aria-current="page"' : ''}>${icon(item.icon, { size: 16 })}<span>${item.label}</span></a>`
               )).join('')}
               </div>
             </div>
           `;
           }).join('')}
         </nav>
-        <div class="sidebar-note">${icon('shield', {size:22})}<strong>Un transport traçable</strong><p>Du document à la route, chaque étape de votre DUT est enregistrée.</p><span class="badge badge-accent" style="margin-top:12px">Espace de démonstration</span></div>
+        <aside class="sidebar-note" aria-label="À retenir">${icon('lightbulb', { size: 16 })}<strong>À retenir</strong><p>${escapeHtml(SIDEBAR_TIPS[user.role] || DEFAULT_SIDEBAR_TIP)}</p></aside>
         <div class="sidebar-footer">
           <span class="avatar-round">${initials(user.name)}</span>
           <div class="sidebar-user">
             <strong>${escapeHtml(user.name)}</strong>
-            <span>${ROLE_LABELS[user.role] || user.role}</span>
+            <span>${escapeHtml(roleLabel)}</span>
           </div>
           <button type="button" class="icon-btn-ghost" id="btn-logout" aria-label="Se déconnecter" title="Se déconnecter">
             ${icon('logout', { size: 17 })}
@@ -200,15 +258,15 @@ export function renderAppShell(user, currentPath, breadcrumbItems = []) {
         </div>
       </aside>
       <header class="topbar">
-        <div class="row" style="gap:var(--s2)">
-          <button type="button" class="icon-btn-ghost" id="btn-menu" aria-label="Ouvrir le menu" style="color:var(--text-secondary);display:none">${icon('menu', { size: 20 })}</button>
-          <nav class="breadcrumb" id="breadcrumb"></nav>
+        <div class="topbar-left">
+          <button type="button" class="icon-btn-ghost" id="btn-menu" aria-label="Ouvrir le menu" style="display:none">${icon('menu', { size: 20 })}</button>
+          <div class="header-search">${icon('search',{size:17})}<input id="global-search" type="search" aria-label="Rechercher un DUT, un véhicule ou un trajet" placeholder="Rechercher un DUT…" autocomplete="off"><kbd>/</kbd><div class="search-results" id="search-results" role="region" aria-live="polite" aria-label="Résultats de recherche"></div></div>
+          <nav class="breadcrumb" id="breadcrumb" aria-label="Fil d’Ariane"></nav>
         </div>
-        <div class="header-search">${icon('search',{size:17})}<input id="global-search" aria-label="Rechercher un DUT, véhicule ou trajet" placeholder="Rechercher un DUT, véhicule…" autocomplete="off"><kbd>/</kbd><div class="search-results" id="search-results" role="region" aria-live="polite" aria-label="Résultats de recherche"></div></div>
         <div class="topbar-right">
           <button type="button" class="icon-btn-ghost" id="theme-toggle" aria-label="Changer le thème" title="Thème clair / sombre">${icon('sun',{size:21})}</button>
           <div style="position:relative"><button type="button" class="icon-btn-ghost" id="priority-toggle" aria-label="Voir les priorités" aria-expanded="false" title="Priorités">${icon('bell',{size:21})}</button><div id="priority-results" class="search-results" style="left:auto;right:0" hidden></div></div>
-          <div class="topbar-profile"><div><strong>${escapeHtml(user.name)}</strong><small>${ROLE_LABELS[user.role] || user.role}</small></div><span class="avatar-round">${initials(user.name)}</span></div>
+          <div class="topbar-profile"><div><strong>${escapeHtml(user.name)}</strong><small>${escapeHtml(roleLabel)}</small></div><span class="avatar-round">${initials(user.name)}</span></div>
         </div>
       </header>
       <main class="main-content" id="main-content"></main>
@@ -288,7 +346,13 @@ export function renderAppShell(user, currentPath, breadcrumbItems = []) {
   backdrop.addEventListener('click', () => toggleSidebar(false));
   if (window.matchMedia('(max-width: 960px)').matches) menuBtn.style.display = 'flex';
 
-  return root.querySelector('#main-content');
+  const main = root.querySelector('#main-content');
+  watchPageHeading(main, {
+    iconName: activeItem && hasIcon(activeItem.icon) ? activeItem.icon : (activeSection?.meta.iconName || 'file'),
+    tone: activeSection?.meta.tone || 'blue',
+    overline: breadcrumbItems.slice(0, -1).join(' · ') || activeSection?.label || '',
+  });
+  return main;
 }
 
 export function renderBreadcrumb(items) {

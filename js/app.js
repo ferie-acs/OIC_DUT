@@ -1,20 +1,20 @@
 import { syncAntennaDirectory } from './services/antenna-directory.service.js';
 import * as adminView from './views/admin.view.js?v=settings2';
-import * as planningView from './views/planning.view.js?v=finder2';
-import * as actionCenterView from './views/action-center.view.js?v=charte';
+import * as planningView from './views/planning.view.js?v=finder3';
+import * as actionCenterView from './views/action-center.view.js?v=shell-b2f';
 import { decorateKpis } from './views/kpi-trends.view.js';
 import { registerRoute, startRouter, getCurrentPath, setNotFoundHandler, navigate } from './core/router.js';
 import { mountInsights } from './views/insights.view.js?v=corridors';
 import { icon } from './core/icons.js';
 import { getCurrentUser } from './core/auth.js';
-import { renderAppShell, renderLoginShell, renderControlShell } from './core/layout.js?v=supervision3';
+import { renderAppShell, renderLoginShell, renderControlShell } from './core/layout.js?v=shell-b2f';
 import { isSeeded, seedDemoData, ensureSignedDemoData, refreshExpiredDemoSignatures } from './seed.js';
 import { registerServiceWorker, mountInstallButton } from './core/pwa.js';
 import { watchCards } from './core/card-icons.js';
 import './core/searchable-select.js'; // Lot d0 : recherche intégrée à toutes les listes de choix (observateur global)
 
 import * as loginView from './views/login.view.js?v=oic-blue';
-import * as partnerDashboardView from './views/partner-dashboard.view.js?v=oic-blue';
+import * as partnerDashboardView from './views/partner-dashboard.view.js?v=shell-b2f';
 import * as operationsView from './views/operations.view.js';
 import * as referentialsView from './views/referentials.view.js';
 import * as antennasMapView from './views/antennas-map.view.js?v=fiche';

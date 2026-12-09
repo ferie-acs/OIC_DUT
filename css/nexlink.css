@@ -50,7 +50,6 @@ body{font-size:14px}h1{font-size:27px;letter-spacing:-.65px}h3{font-size:16px}.o
 
 @media(min-width:701px) and (max-width:1450px){.kpi-grid:has(>.kpi-card:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 :root[data-theme="dark"] .btn-primary{color:#102E4A}
-:root[data-theme="dark"] .sidebar-note{background:linear-gradient(120deg,var(--surface-2),var(--navy-soft))}
 
 .kpi-card .badge{white-space:normal;line-height:1.4}
 .input,.select,.textarea,.stepper-num input{background:var(--surface);color:var(--text)}
