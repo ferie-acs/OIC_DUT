@@ -49,7 +49,7 @@ export function renderQrInto(container, signed, size = 176) {
   });
   const note = document.createElement('p');
   note.className = 'qr-demo-note';
-  note.textContent = 'QR signé — clé de démonstration. En production : coffre matériel.';
+  note.textContent = 'QR signé avec une clé de test. En production : coffre matériel.';
   container.appendChild(note);
 }
 
