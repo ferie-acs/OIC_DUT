@@ -579,7 +579,7 @@ td>.plate.plate-sm+small{display:block;margin:4px 0 0}
   .dd-actions:has(>.btn-primary:first-child)>.btn:last-child:nth-child(even),.dd-actions:not(:has(>.btn-primary:first-child))>.btn:last-child:nth-child(odd){grid-column:1/-1}
 }
 
-/* ===== Plaque d'immatriculation : caractères toujours noirs =====
+/* ===== Responsivité : plaque d'immatriculation, caractères toujours noirs (toutes largeurs) =====
    Dans le planning, la couleur du texte voisin (bleu du libellé, gris de l'annuaire, clair en thème sombre) gagnait
    sur la plaque : caractères gris ou blancs sur fond blanc, illisibles en sombre. La plaque reste l'objet réel. */
 .plate.plate,:root[data-theme="dark"] .plate.plate{color:#1D1D1B}
