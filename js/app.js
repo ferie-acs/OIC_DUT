@@ -7,7 +7,7 @@ import { registerRoute, startRouter, getCurrentPath, setNotFoundHandler, navigat
 import { mountInsights } from './views/insights.view.js?v=corridors';
 import { icon } from './core/icons.js';
 import { getCurrentUser } from './core/auth.js';
-import { renderAppShell, renderLoginShell, renderControlShell } from './core/layout.js?v=shell-b2f';
+import { renderAppShell, renderLoginShell, renderControlShell } from './core/layout.js?v=shell-b2f-5';
 import { isSeeded, seedDemoData, ensureSignedDemoData, refreshExpiredDemoSignatures } from './seed.js';
 import { registerServiceWorker, mountInstallButton } from './core/pwa.js';
 import { watchCards } from './core/card-icons.js';

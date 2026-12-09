@@ -2,6 +2,7 @@ import { settings } from '../services/settings.service.js';
 import { readObject, writeObject } from './storage.js';
 import { searchDocuments, documentUrl, computeInsights, visibleDuts } from '../services/insights.service.js';
 import { icon, hasIcon } from './icons.js';
+import { hasArt, artImg } from './icon-art.js';
 import { initials, escapeHtml } from './utils.js';
 import { logout } from './auth.js';
 import { navigate } from './router.js';
@@ -104,10 +105,24 @@ const GROUP_META = {
   'Pilotage de la Direction': ['trendingUp', 'rose'],
 };
 const DEFAULT_GROUP_META = ['layers', 'blue'];
+// Illustration en volume de chaque groupe, dans le style de la Bourse de Fret (assets/icons/nav/<nom>.png).
+// Un groupe sans illustration garde sa pastille et son icône au trait.
+const GROUP_ART = {
+  'Pilotage': 'pilotage', 'Documents': 'documents', 'Ressources': 'ressources', 'Réseau': 'reseau',
+  'Mon entreprise': 'entreprise', 'Assistance': 'assistance', 'Découvrir': 'decouvrir', 'Mon compte': 'compte',
+  'Caisse': 'caisse', 'Guichet': 'guichet', 'Terrain': 'terrain', 'Objectifs': 'objectifs',
+  'Ressources humaines': 'rh', 'Gouvernance': 'gouvernance', 'Exploitation': 'exploitation', 'Recettes': 'recettes',
+  'Supervision': 'supervision', 'Administration': 'administration', 'Acteurs': 'acteurs', 'Archives': 'archives',
+  'Pilotage de la Direction': 'direction',
+};
 function groupMeta(label) {
   const [iconName, tone] = GROUP_META[label] || DEFAULT_GROUP_META;
-  return { iconName: hasIcon(iconName) ? iconName : DEFAULT_GROUP_META[0], tone };
+  return { iconName: hasIcon(iconName) ? iconName : DEFAULT_GROUP_META[0], tone, art: GROUP_ART[label] || '' };
 }
+/** Icône d'une entrée de sous-menu : illustration en volume si elle existe, sinon icône au trait. */
+const itemIcon = name => hasArt(name) ? artImg(name, 'nav-art', 22) : icon(name, { size: 16 });
+/** Illustration décorative d'un groupe : le libellé voisin porte le sens, d'où le texte alternatif vide. */
+const groupArt = (art, cls, size) => `<img class="${cls}" src="assets/icons/nav/${art}.png" alt="" width="${size}" height="${size}" decoding="async">`;
 
 // Conseil « À retenir » du bas de la barre latérale, propre au métier de chaque rôle.
 const SIDEBAR_TIPS = {
@@ -128,13 +143,15 @@ let headingObserver;
  * En-tête de page commun : sur-titre, puis titre précédé de l'icône de la page dans une pastille.
  * Les vues se redessinent elles-mêmes (filtres, onglets, rendu asynchrone) : un observateur réapplique l'habillage.
  */
-function watchPageHeading(main, { iconName, tone, overline }) {
+function watchPageHeading(main, { iconName, tone, overline, art }) {
   headingObserver?.disconnect();
   const apply = () => {
     const title = main.querySelector('h1');
     if (!title || title.querySelector(':scope > .page-title-icon') || title.closest('.card, .empty-state')) return;
     title.classList.add('page-title');
-    title.insertAdjacentHTML('afterbegin', `<span class="page-title-icon tone-${tone}" aria-hidden="true">${icon(iconName, { size: 20 })}</span>`);
+    title.insertAdjacentHTML('afterbegin', art
+      ? `<span class="page-title-icon is-art" aria-hidden="true">${groupArt(art, 'page-title-art', 34)}</span>`
+      : `<span class="page-title-icon tone-${tone}" aria-hidden="true">${icon(iconName, { size: 20 })}</span>`);
     const head = title.parentElement;
     head.classList.add('page-heading');
     if (overline && !head.querySelector(':scope > .overline, :scope > .sup-back')) title.insertAdjacentHTML('beforebegin', `<span class="overline">${escapeHtml(overline)}</span>`);
@@ -209,10 +226,10 @@ export function renderAppShell(user, currentPath, breadcrumbItems = []) {
       <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
       <aside class="sidebar" id="sidebar">
         <nav class="app-rail" aria-label="Groupes du menu">
-          <a class="rail-logo" href="#${homePath}" aria-label="${escapeHtml(settings().platformName)} — accueil" title="${escapeHtml(settings().platformName)}">${icon('fileCheck', { size: 20 })}</a>
+          <a class="rail-logo" href="#${homePath}" aria-label="${escapeHtml(settings().platformName)} — accueil" title="${escapeHtml(settings().platformName)}">${groupArt('documents', 'rail-art', 26)}</a>
           ${sections.map(section => {
             const target = section.items.find(item => item.path);
-            return target ? `<a class="rail-link ${section.active ? 'active' : ''}" href="#${target.path}" aria-label="${escapeHtml(section.label)}" title="${escapeHtml(section.label)}"${section.active ? ' aria-current="true"' : ''}>${icon(section.meta.iconName, { size: 20 })}</a>` : '';
+            return target ? `<a class="rail-link ${section.active ? 'active' : ''}" href="#${target.path}" aria-label="${escapeHtml(section.label)}" title="${escapeHtml(section.label)}"${section.active ? ' aria-current="true"' : ''}>${section.meta.art ? groupArt(section.meta.art, 'rail-art', 26) : icon(section.meta.iconName, { size: 20 })}</a>` : '';
           }).join('')}
         </nav>
         <div class="sidebar-brand">
@@ -230,15 +247,15 @@ export function renderAppShell(user, currentPath, breadcrumbItems = []) {
             return `
             <div class="sidebar-section ${collapsed ? 'is-collapsed' : ''}">
               <button type="button" class="sidebar-section-label" data-section="${escapeHtml(section.label)}" aria-expanded="${String(!collapsed)}" aria-controls="nav-section-${index}">
-                <span class="group-icon tone-${section.meta.tone}" aria-hidden="true">${icon(section.meta.iconName, { size: 16 })}</span>
+                ${section.meta.art ? groupArt(section.meta.art, 'group-art', 28) : `<span class="group-icon tone-${section.meta.tone}" aria-hidden="true">${icon(section.meta.iconName, { size: 16 })}</span>`}
                 <span class="group-name">${escapeHtml(section.label)}</span>
                 <span class="group-toggle" aria-hidden="true">${icon('plus', { size: 14, cls: 'when-collapsed' })}${icon('minus', { size: 14, cls: 'when-expanded' })}</span>
               </button>
               <div class="sidebar-section-items" id="nav-section-${index}">
               ${section.items.map((item) => (
                 item.action
-                  ? `<a class="nav-link" href="#" data-nav-action="${item.action}">${icon(item.icon, { size: 16 })}<span>${item.label}</span></a>`
-                  : `<a class="nav-link ${isActive(item.path, currentPath) ? 'active' : ''}" href="#${item.path}"${isActive(item.path, currentPath) ? ' aria-current="page"' : ''}>${icon(item.icon, { size: 16 })}<span>${item.label}</span></a>`
+                  ? `<a class="nav-link" href="#" data-nav-action="${item.action}">${itemIcon(item.icon)}<span>${item.label}</span></a>`
+                  : `<a class="nav-link ${isActive(item.path, currentPath) ? 'active' : ''}" href="#${item.path}"${isActive(item.path, currentPath) ? ' aria-current="page"' : ''}>${itemIcon(item.icon)}<span>${item.label}</span></a>`
               )).join('')}
               </div>
             </div>
@@ -350,6 +367,7 @@ export function renderAppShell(user, currentPath, breadcrumbItems = []) {
   watchPageHeading(main, {
     iconName: activeItem && hasIcon(activeItem.icon) ? activeItem.icon : (activeSection?.meta.iconName || 'file'),
     tone: activeSection?.meta.tone || 'blue',
+    art: activeSection?.meta.art || '',
     overline: breadcrumbItems.slice(0, -1).join(' · ') || activeSection?.label || '',
   });
   return main;
