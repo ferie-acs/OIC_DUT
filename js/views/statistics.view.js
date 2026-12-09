@@ -14,6 +14,8 @@ const TABS = [['documentaire', 'Documentaire', 'file'], ['logistique', 'Logistiq
 const TYPE_LABELS = { NATIONAL: 'National', VERS_INTERNATIONAL: 'Vers l’international', VERS_NATIONAL: 'Vers le national' };
 const COMPTE_LABELS = { PROPRE: 'Compte propre', AUTRUI: 'Pour autrui', SOUS_TRAITANCE: 'Sous-traitance' };
 const STAGE_LABELS = { PLANNED: 'À préparer', LOADED: 'Chargé', DEPARTED: 'En route', ARRIVED: 'Arrivé', DELIVERED: 'Livré' };
+// Axes de 24 heures : un libellé toutes les 3 heures (0 h, 3 h, 6 h…), sans inclinaison.
+const HOUR_TICK_STEP = 3;
 const n = (v, d = 0) => (v == null || Number.isNaN(v) ? '—' : formatNumber(v, d));
 const h = (v) => (v == null ? '—' : v < 48 ? `${n(v, 1)} h` : `${n(v / 24, 1)} j`);
 const pc = (v) => (v == null ? '—' : `${n(v, 1)} %`);
@@ -80,11 +82,11 @@ const SECTIONS = {
       <div class="sup-grid st-two">${card('Par antenne', pairs(d.parAntenne))}${card('Par partenaire', pairs(d.parPartenaire))}</div>`; },
     charts: (s) => { const d = s.documentaire; charts.push(
       barChart('st-c1', d.parMois.map((m) => m.mois), [], { highlight: false, stacked: [{ label: 'Créés', values: d.parMois.map((m) => m.crees), color: '#0E56A4' }, { label: 'Validés', values: d.parMois.map((m) => m.valides), color: '#0C8B41' }, { label: 'Rejetés', values: d.parMois.map((m) => m.rejetes), color: '#E11D2E' }] }),
-      doughnutChart('st-c2', Object.keys(d.parStatut).map((k) => DUT_STATUS_LABELS[k] || k), Object.values(d.parStatut), { colors: Object.keys(d.parStatut).map((k) => cssColor(STATUS_TONES[k] || '--text-muted')) }),
+      doughnutChart('st-c2', Object.keys(d.parStatut).map((k) => DUT_STATUS_LABELS[k] || k), Object.values(d.parStatut), { noun: ['DUT', 'DUT'], colors: Object.keys(d.parStatut).map((k) => cssColor(STATUS_TONES[k] || '--text-muted')) }),
       barChart('st-c3', d.motifsRejet.map((x) => x.label), d.motifsRejet.map((x) => x.value), { horizontal: true }),
-      doughnutChart('st-c4', Object.keys(d.parTypeTransport).map((k) => TYPE_LABELS[k]), Object.values(d.parTypeTransport)),
-      doughnutChart('st-c5', Object.keys(d.parCompte).map((k) => COMPTE_LABELS[k]), Object.values(d.parCompte)),
-      barChart('st-c6', d.parHeureCreation.map((_, i) => `${i} h`), d.parHeureCreation, { highlight: true })); },
+      doughnutChart('st-c4', Object.keys(d.parTypeTransport).map((k) => TYPE_LABELS[k]), Object.values(d.parTypeTransport), { noun: ['DUT', 'DUT'] }),
+      doughnutChart('st-c5', Object.keys(d.parCompte).map((k) => COMPTE_LABELS[k]), Object.values(d.parCompte), { noun: ['DUT', 'DUT'] }),
+      barChart('st-c6', d.parHeureCreation.map((_, i) => `${i} h`), d.parHeureCreation, { highlight: true, tickEvery: HOUR_TICK_STEP })); },
     csv: (s) => s.documentaire.parMois,
   },
   logistique: {
@@ -119,11 +121,11 @@ const SECTIONS = {
       ${card('Carte des contrôles', `<div id="st-map" class="st-map"></div><p class="text-muted" style="font-size:12px;margin-top:8px">${n(c.points.length)} ${plural(c.points.length, 'contrôle géolocalisé', 'contrôles géolocalisés')} · vert = autorisé, orange = partiel, rouge = refus</p>`)}`; },
     charts: (s) => { const c = s.controle; charts.push(
       lineChart('st-s1', c.parJour.map((x) => x.label.slice(5)), c.parJour.map((x) => x.value)),
-      doughnutChart('st-s2', ['Vert', 'Orange', 'Rouge', 'Non opposable'], [c.parVerdict.VERT, c.parVerdict.ORANGE, c.parVerdict.ROUGE, c.parVerdict.INCONNU], { colors: ['--success', '--warning', '--error', '--text-muted'].map(cssColor) }),
+      doughnutChart('st-s2', ['Vert', 'Orange', 'Rouge', 'Non opposable'], [c.parVerdict.VERT, c.parVerdict.ORANGE, c.parVerdict.ROUGE, c.parVerdict.INCONNU], { noun: ['scan', 'scans'], colors: ['--success', '--warning', '--error', '--text-muted'].map(cssColor) }),
       barChart('st-s3', c.motifsRefus.map((x) => x.label), c.motifsRefus.map((x) => x.value), { horizontal: true }),
       barChart('st-s4', c.parPoste.map((x) => x.label), c.parPoste.map((x) => x.value), { horizontal: true }),
       barChart('st-s5', c.parAgent.map((x) => x.label), c.parAgent.map((x) => x.value), { horizontal: true }),
-      barChart('st-s6', c.parHeure.map((_, i) => `${i} h`), c.parHeure));
+      barChart('st-s6', c.parHeure.map((_, i) => `${i} h`), c.parHeure, { tickEvery: HOUR_TICK_STEP }));
       const el = document.getElementById('st-map');
       if (el && window.L) {
         const map = window.L.map(el, { scrollWheelZoom: false, attributionControl: false }).setView([7.54, -5.55], 6.5);
@@ -163,10 +165,10 @@ const SECTIONS = {
       ${card('Actions sensibles récentes', table([['Date', (e) => formatDateTime(e.date)], ['Action', (e) => `<strong>${esc(e.label || e.action)}</strong>`], ['DUT', (e) => esc(e.dutNumber || '—')], ['Par', (e) => `${esc(e.userLabel || '—')} <small class="text-muted">${esc(e.role || '')}</small>`], ['Note', (e) => esc(e.note || '')]], u.sensibles, 'Aucune action sensible sur la période'))}`; },
     charts: (s) => { const u = s.usage; charts.push(
       lineChart('st-u1', u.connexionsParJour.map((x) => x.label.slice(5)), u.connexionsParJour.map((x) => x.value)),
-      doughnutChart('st-u2', u.connexionsParRole.map((x) => x.label), u.connexionsParRole.map((x) => x.value)),
+      doughnutChart('st-u2', u.connexionsParRole.map((x) => x.label), u.connexionsParRole.map((x) => x.value), { noun: ['connexion', 'connexions'] }),
       barChart('st-u3', u.actionsParUtilisateur.map((x) => x.label), u.actionsParUtilisateur.map((x) => x.value), { horizontal: true }),
       barChart('st-u4', u.actionsParType.map((x) => x.label), u.actionsParType.map((x) => x.value), { horizontal: true }),
-      barChart('st-u5', u.parHeure.map((_, i) => `${i} h`), u.parHeure),
+      barChart('st-u5', u.parHeure.map((_, i) => `${i} h`), u.parHeure, { tickEvery: HOUR_TICK_STEP }),
       barChart('st-u6', u.impressions.motifs.map((x) => x.label), u.impressions.motifs.map((x) => x.value), { horizontal: true })); },
     csv: (s) => s.usage.sensibles.map((e) => ({ date: e.date, action: e.label || e.action, dut: e.dutNumber || '', par: e.userLabel || '', note: e.note || '' })),
   },

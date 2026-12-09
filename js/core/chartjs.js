@@ -1,6 +1,6 @@
 // Graphiques Chart.js de la charte : barres classées en dégradé bleu logo (la plus forte en bleu marine),
 // courbes, anneaux. Rend null si Chart.js n'est pas chargé. Chaque fonction rend l'instance à détruire.
-import { formatNumber } from './utils.js';
+import { formatNumber, plural } from './utils.js';
 
 const FONT = { family: "'Instrument Sans', sans-serif", size: 11.5, weight: '500' };
 const TOOLTIP = { backgroundColor: '#0B3D6F', titleColor: '#BBD3EC', bodyColor: '#fff', padding: 10, cornerRadius: 8, displayColors: false, titleFont: { family: FONT.family, size: 11, weight: '600' }, bodyFont: { family: FONT.family, size: 12.5, weight: '600' } };
@@ -60,19 +60,20 @@ function gradient(horizontal, maxIndex, highlight) {
  * Barres. Options ajoutées pour la Direction générale (sans effet sur les écrans existants) : `colors` (une couleur
  * par barre), `grouped` (séries côte à côte au lieu d'empilées), `target` ({ value, label } : repère de cible),
  * `max` (borne de l'axe des valeurs), `values` (valeur écrite au bout des barres), `titles` (titres des info-bulles),
- * `rotate` (forcer ou non l'inclinaison des libellés de l'axe), `labelMax` (longueur des libellés avant coupure).
+ * `rotate` (forcer ou non l'inclinaison des libellés de l'axe), `labelMax` (longueur des libellés avant coupure),
+ * `tickEvery` (un libellé d'axe sur N, sans inclinaison : axes de 24 heures ; toutes les barres restent tracées).
  */
-export function barChart(canvas, labels, values, { horizontal = false, unit = '', top = 0, highlight = true, stacked = null, colors = null, grouped = false, target = null, max = null, values: showValues = false, titles = null, rotate = null, labelMax = 14 } = {}) {
+export function barChart(canvas, labels, values, { horizontal = false, unit = '', top = 0, highlight = true, stacked = null, colors = null, grouped = false, target = null, max = null, values: showValues = false, titles = null, rotate = null, labelMax = 14, tickEvery = 0 } = {}) {
   const ctx = typeof canvas === 'string' ? document.getElementById(canvas) : canvas;
   if (!ctx || !window.Chart) return null;
   let pairs = labels.map((l, i) => [l, Number(values[i]) || 0]);
   if (top) pairs = pairs.sort((a, b) => b[1] - a[1]).slice(0, top);
   const data = pairs.map((p) => p[1]); const names = pairs.map((p) => String(p[0]));
   const maxIndex = data.indexOf(Math.max(...data));
-  const crowded = rotate ?? (!horizontal && names.length > 4);
+  const crowded = tickEvery ? false : rotate ?? (!horizontal && names.length > 4);
   const valueAxis = { beginAtZero: true, ...(max != null ? { max } : {}), grid: { color: cssColor('--border-hairline'), drawTicks: false }, border: { display: false, dash: [4, 4] }, ticks: { font: FONT, color: cssColor('--text-muted'), precision: 0, maxTicksLimit: 5, padding: 6, callback: (v) => tick(v, unit) } };
   const stack = !!stacked && !grouped;
-  const labelAxis = { grid: { display: false }, border: { display: false }, ticks: { font: FONT, color: cssColor('--text-secondary'), autoSkip: false, maxRotation: crowded ? 38 : 0, minRotation: crowded ? 38 : 0, callback(v) { const l = this.getLabelForValue(v); return l.length > labelMax ? `${l.slice(0, labelMax - 1)}…` : l; } } };
+  const labelAxis = { grid: { display: false }, border: { display: false }, ticks: { font: FONT, color: cssColor('--text-secondary'), autoSkip: false, maxRotation: crowded ? 38 : 0, minRotation: crowded ? 38 : 0, callback(v, i) { if (tickEvery && i % tickEvery) return ''; const l = this.getLabelForValue(v); return l.length > labelMax ? `${l.slice(0, labelMax - 1)}…` : l; } } };
   const datasets = stacked
     ? stacked.map((s, i) => ({ label: s.label, data: names.map((n) => Number(s.values[labels.indexOf(n)]) || 0), backgroundColor: s.color || PALETTE[i], borderRadius: grouped ? (horizontal ? { topRight: 4, bottomRight: 4 } : { topLeft: 4, topRight: 4 }) : 6, borderSkipped: false, maxBarThickness: grouped ? 22 : 30, ...(grouped ? { barPercentage: 0.9, categoryPercentage: 0.7 } : {}) }))
     : [{ data, backgroundColor: colors ? names.map((n) => colors[labels.indexOf(n)] || PALETTE[0]) : gradient(horizontal, maxIndex, highlight), hoverBackgroundColor: colors ? undefined : '#0B3D6F', borderRadius: horizontal ? { topRight: 8, bottomRight: 8 } : { topLeft: 8, topRight: 8 }, borderSkipped: false, barPercentage: 0.62, categoryPercentage: 0.7, maxBarThickness: 34 }];
@@ -99,10 +100,38 @@ export function lineChart(canvas, labels, series, { unit = '', titles = null } =
   });
 }
 
-/** `colors` : une couleur par part quand les parts ont un sens (statut, verdict) ; sinon la palette de catégories. */
-export function doughnutChart(canvas, labels, values, { unit = '', colors = null } = {}) {
+/**
+ * Répartition sans répartition : aucune part, ou une seule part non nulle. Un anneau plein ne dit rien ;
+ * on écrit la phrase à la place du graphique (« 100 % National — 86 DUT »). Rend true si le canevas a été remplacé.
+ * `noun` : [singulier, pluriel] de ce que comptent les valeurs (ex. ['connexion', 'connexions']) ; à défaut, `unit`.
+ * Le texte passe par textContent : les libellés peuvent être des noms saisis (partenaires, marchandises).
+ */
+export function singleShare(canvas, labels, values, { unit = '', noun = null, empty = 'Aucune donnée sur la période' } = {}) {
   const ctx = typeof canvas === 'string' ? document.getElementById(canvas) : canvas;
-  if (!ctx || !window.Chart) return null;
+  if (!ctx) return false;
+  const parts = labels.map((label, i) => [String(label ?? ''), Number(values[i]) || 0]).filter(([, v]) => v > 0);
+  if (parts.length > 1) return false;
+  const box = document.createElement('p');
+  box.className = 'chart-single';
+  if (!parts.length) {
+    box.classList.add('is-empty');
+    box.textContent = empty;
+  } else {
+    const [label, value] = parts[0];
+    const amount = noun ? `${formatNumber(value, Number.isInteger(value) ? 0 : 1)} ${plural(value, ...noun)}` : fmt(value, unit);
+    const share = document.createElement('strong'); share.textContent = '100 %';
+    const name = document.createElement('span'); name.textContent = label;
+    const total = document.createElement('small'); total.textContent = amount;
+    box.append(share, name, total);
+  }
+  ctx.replaceWith(box);
+  return true;
+}
+
+/** `colors` : une couleur par part quand les parts ont un sens (statut, verdict) ; sinon la palette de catégories. */
+export function doughnutChart(canvas, labels, values, { unit = '', colors = null, noun = null } = {}) {
+  const ctx = typeof canvas === 'string' ? document.getElementById(canvas) : canvas;
+  if (!ctx || singleShare(ctx, labels, values, { unit, noun }) || !window.Chart) return null;
   const total = values.reduce((a, b) => a + (Number(b) || 0), 0) || 1;
   return new window.Chart(ctx, {
     type: 'doughnut', data: { labels, datasets: [{ data: values, backgroundColor: labels.map((_, i) => colors?.[i] || PALETTE[i % PALETTE.length]), borderColor: cssColor('--surface'), borderWidth: 3, hoverOffset: 6 }] },

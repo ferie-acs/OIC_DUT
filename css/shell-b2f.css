@@ -281,3 +281,9 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .toast-region{pointer-events:none;max-width:min(400px,calc(100vw - 2 * var(--s4)))}
 .toast{pointer-events:auto;min-width:0;max-width:100%}
 @media(max-width:700px){.toast-region{max-width:none}}
+/* Répartition à une seule part : une phrase chiffrée à la place d'un anneau plein. */
+.chart-single{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;text-align:center}
+.chart-single strong{font-size:clamp(30px,3vw,40px);font-weight:750;letter-spacing:-1px;line-height:1.1;color:var(--figure,var(--navy));font-variant-numeric:tabular-nums}
+.chart-single span{font-size:15px;font-weight:650;color:var(--text);overflow-wrap:anywhere}
+.chart-single small{font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.chart-single.is-empty{font-size:13px;color:var(--text-muted)}

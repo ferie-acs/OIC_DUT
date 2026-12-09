@@ -3,7 +3,7 @@ import { escapeHtml, formatDateTime, formatNumber } from '../core/utils.js';
 import * as dashboardService from '../services/dashboard.service.js';
 import { animateCountUps, staggerIn } from '../core/motion.js?v=oic-blue';
 
-import { PALETTE, cssColor } from '../core/chartjs.js';
+import { PALETTE, cssColor, singleShare } from '../core/chartjs.js';
 const charts = [];
 
 function paletteShades(count) {
@@ -13,7 +13,7 @@ function paletteShades(count) {
 }
 
 export function render(container) {
-  charts.forEach((c) => c.destroy());
+  charts.forEach((c) => c?.destroy());
   charts.length = 0;
 
   const s = dashboardService.oicStats();
@@ -160,7 +160,8 @@ function sortedMonthLabels(byMonth) {
 
 function doughnutChart(canvasId, labels, data) {
   const ctx = document.getElementById(canvasId);
-  if (!ctx) return null;
+  // Une seule marchandise (ou aucune) : la phrase remplace l'anneau plein.
+  if (!ctx || singleShare(ctx, labels, data, { unit: 't' })) return null;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const total = data.reduce((a, b) => a + (Number(b) || 0), 0) || 1;
   return new window.Chart(ctx, {
