@@ -30,6 +30,7 @@ assert.equal(applyStageScale(viewportOf(1920), win), (900 * 0.72) / 1080, 'sans 
 assert.equal(applyStageScale(viewportOf(1920), win, 400), 500 / 1080, 'réserve de 400 px : la scène prend les 500 px restants');
 assert.equal(applyStageScale(viewportOf(1920), win, 100), (900 * 0.72) / 1080, 'petite réserve : le plafond de 72 % reste la règle');
 assert.equal(applyStageScale(viewportOf(600), win, 400), 600 / 1920, 'scène limitée par la largeur : la réserve n’y change rien');
-assert.ok(applyStageScale(viewportOf(1920), win, 5000) > 0, 'réserve plus haute que la fenêtre : échelle plancher, jamais nulle');
+assert.equal(applyStageScale(viewportOf(1920), win, 5000), (900 * 0.4) / 1080, 'réserve plus haute que la fenêtre : la scène garde 40 % de la hauteur');
+assert.equal(applyStageScale(viewportOf(390), { innerHeight: 664 }, 661), 390 / 1920, 'téléphone bas : la scène reste limitée par la largeur, pas réduite à une vignette');
 
 console.log(`Lot 4 : Découvrir ne demande que les voix présentes (${voicedSceneIds(manifest).size} piste(s) au manifeste), scène ajustée au titre de page.`);

@@ -23,6 +23,8 @@ import { escapeHtml } from '../core/utils.js';
 const MIN_SCALE = 0.05;
 /** Part de la hauteur de fenêtre laissée à la scène ; le reste va aux contrôles. */
 const VIEWPORT_HEIGHT_RATIO = 0.72;
+/** Part minimale de la fenêtre gardée par la scène, même quand titre et contrôles ne tiennent pas. */
+const MIN_STAGE_HEIGHT_RATIO = 0.4;
 /** Espace entre la scène et les contrôles (gap de .explainer), repris sous les contrôles. */
 const CONTROLS_GAP_PX = 16;
 /** Au-delà de ce décalage, on recale la piste de voix sur l'horloge. */
@@ -52,7 +54,8 @@ export function applyStageScale(viewport, win, reserved = 0) {
   let available = storyboard.height;
   if (height > 0) {
     available = height * VIEWPORT_HEIGHT_RATIO;
-    if (Number(reserved) > 0) available = Math.max(Math.min(available, height - Number(reserved)), 1);
+    // Plancher : sur une fenêtre basse (téléphone), la scène garde une part lisible et l'on défile.
+    if (Number(reserved) > 0) available = Math.max(Math.min(available, height - Number(reserved)), height * MIN_STAGE_HEIGHT_RATIO);
   }
   const scale = computeStageScale(viewport.clientWidth, available);
   viewport.style.setProperty('--stage-scale', String(scale));
