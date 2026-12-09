@@ -81,9 +81,9 @@ export function render(container) {
         <div class="card">
           <h3 style="margin-bottom:10px">Raccourcis</h3>
           <div class="stack gap-2">
-            <a href="#/partner/dut" class="btn btn-secondary btn-block">${icon('list', { size: 15 })} Mes DUT</a>
-            <a href="#/partner/referentials" class="btn btn-secondary btn-block">${icon('users', { size: 15 })} Référentiels</a>
-            <a href="#/partner/antennas" class="btn btn-secondary btn-block">${icon('map', { size: 15 })} Carte des antennes</a>
+            <a href="#/partner/dut" class="btn btn-secondary btn-block shortcut-link">${icon('list', { size: 15 })} Mes DUT</a>
+            <a href="#/partner/referentials" class="btn btn-secondary btn-block shortcut-link">${icon('users', { size: 15 })} Référentiels</a>
+            <a href="#/partner/antennas" class="btn btn-secondary btn-block shortcut-link">${icon('map', { size: 15 })} Carte des antennes</a>
           </div>
         </div>
       </div>

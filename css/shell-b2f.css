@@ -235,3 +235,6 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 :root[data-theme="dark"] :is(.plan-summary>div,.ac-metric)>.card-watermark.is-art{opacity:.16}
 /* Tuiles des statistiques : plus de teinte par tuile (rose, vert, pêche), une seule nuance de bleu. */
 .kpi-card.st-kpi{--kpi-tone:var(--navy-2)!important}
+/* Lignes de liste (activité, priorités, centre d'actions) et raccourcis : illustration en volume, sans pastille. */
+.is-art:is(.activity-icon,.priority-icon,.ac-row-icon){flex:none;display:block;width:28px!important;height:28px!important;padding:0!important;background:none!important;border-radius:0!important}
+.shortcut-link.is-art>.card-art{width:20px;height:20px;flex:none}

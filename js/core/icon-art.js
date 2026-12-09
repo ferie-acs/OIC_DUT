@@ -4,7 +4,11 @@
 const ART = new Set([
   'alertCircle', 'alertTriangle', 'anchor', 'archive', 'arrowLeftRight', 'ban', 'banknote', 'barChart', 'bell', 'building', 'building2', 'calendar', 'checkCircle', 'clipboardList', 'clock', 'coins', 'dashboard', 'edit', 'factory', 'file', 'flag', 'gauge', 'handshake', 'inbox', 'info', 'keyRound', 'layers', 'list', 'mail', 'map', 'mapPin', 'megaphone', 'messageSquare', 'monitor', 'package', 'plus', 'power', 'receipt', 'scale', 'scan', 'shield', 'target', 'trainFront', 'trash', 'trendingUp', 'truck', 'undo2', 'upload', 'user', 'userCheck', 'userX', 'users', 'wallet', 'warehouse', 'wrench', 'xCircle',
 ]);
-const ART_HOSTS = '.kpi-icon, .st-kpi-icon, .ac-icon, .plan-summary-icon, .dg-kpi-icon, .stat-icon, .card-watermark';
+// Icônes sans illustration propre : elles empruntent celle du même sens (soumettre = dépôt, document = fichier…).
+const ALIAS = { arrowRight: 'upload', send: 'upload', fileText: 'file', fileCheck: 'checkCircle', check: 'checkCircle', checkCircle2: 'checkCircle', x: 'xCircle', trash2: 'trash', pencil: 'edit', mapPinned: 'mapPin', alertOctagon: 'alertTriangle', history: 'clock', timer: 'clock', hourglass: 'clock', creditCard: 'wallet', lock: 'keyRound', settings: 'wrench', route: 'map', navigation: 'map', pause: 'ban', eye: 'scan', search: 'scan', qrCode: 'scan', download: 'inbox', refresh: 'undo2', rotateCcw: 'undo2' };
+const artName = name => (ART.has(name) ? name : ALIAS[name] && ART.has(ALIAS[name]) ? ALIAS[name] : null);
+// Pastilles de cartes, filigranes, lignes de liste (activité, priorités, centre d'actions) et boutons de raccourci.
+const ART_HOSTS = '.kpi-icon, .st-kpi-icon, .ac-icon, .plan-summary-icon, .dg-kpi-icon, .stat-icon, .card-watermark, .activity-icon, .priority-icon, .ac-row-icon, .shortcut-link';
 
 export const hasArt = name => ART.has(name);
 export const artSrc = name => `assets/icons/nav/items/${name}.png`;
@@ -19,9 +23,10 @@ export function upgradeCardIcons(root = document) {
   root.querySelectorAll(ART_HOSTS).forEach(host => {
     if (host.classList.contains('is-art')) return;
     const svg = host.querySelector(':scope > svg[data-icon]');
-    if (!svg || !hasArt(svg.dataset.icon)) return;
+    const name = svg && artName(svg.dataset.icon);
+    if (!name) return;
     const img = document.createElement('img');
-    img.src = artSrc(svg.dataset.icon); img.alt = ''; img.decoding = 'async'; img.className = 'card-art';
+    img.src = artSrc(name); img.alt = ''; img.decoding = 'async'; img.className = 'card-art';
     svg.replaceWith(img);
     host.classList.add('is-art');
   });
