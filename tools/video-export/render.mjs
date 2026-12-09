@@ -26,11 +26,12 @@ const OUT_DIR = resolvePath(REPO_ROOT, 'output/video');
 const TEASER_PIVOT = { chapterId: 'ch3', sceneId: '3.4' };
 
 function parseArgs(argv) {
-  const args = { chapter: null, all: false, port: 8080, subtitles: true, still: null };
+  const args = { chapter: null, all: false, port: 8080, subtitles: true, still: null, resume: false };
   for (let i = 2; i < argv.length; i += 1) {
     const flag = argv[i];
     if (flag === '--all') args.all = true;
     else if (flag === '--no-subtitles') args.subtitles = false;
+    else if (flag === '--resume') args.resume = true;
     else if (flag === '--chapter') { args.chapter = argv[i + 1]; i += 1; }
     else if (flag === '--still') { args.still = Number(argv[i + 1]); i += 1; }
     else if (flag === '--port') { args.port = Number(argv[i + 1]); i += 1; }
@@ -140,7 +141,7 @@ async function renderChapter(browser, chapterId, port, subtitles) {
   const duration = await page.evaluate('window.__explainer.duration');
   const cues = await page.evaluate('window.__explainer.cues');
   const frames = Math.ceil((duration / 1000) * FPS);
-  const stage = page.locator('.scene-stage');
+  const clip = { x: 0, y: 0, width: WIDTH, height: HEIGHT };
 
   mkdirSync(OUT_DIR, { recursive: true });
   const audioPath = resolvePath(OUT_DIR, `${chapterId}.audio.m4a`);
@@ -163,7 +164,7 @@ async function renderChapter(browser, chapterId, port, subtitles) {
 
   for (let frame = 0; frame < frames; frame += 1) {
     await page.evaluate((ms) => window.__explainer.seek(ms), (frame / FPS) * 1000);
-    const shot = await stage.screenshot({ type: 'png' });
+    const shot = await page.screenshot({ type: 'png', clip, animations: 'disabled' });
     if (!ffmpeg.stdin.write(shot)) {
       await new Promise((done) => ffmpeg.stdin.once('drain', done));
     }
@@ -234,7 +235,7 @@ async function main() {
       await page.evaluate((ms) => window.__explainer.seek(ms), args.still);
       mkdirSync(OUT_DIR, { recursive: true });
       const target = resolvePath(OUT_DIR, `still-${args.chapter}-${args.still}.png`);
-      await page.locator('.scene-stage').screenshot({ path: target });
+      await page.screenshot({ path: target, clip: { x: 0, y: 0, width: WIDTH, height: HEIGHT } });
       await page.close();
       console.log(target);
       return;
@@ -245,7 +246,15 @@ async function main() {
     } else {
       const ids = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
       const parts = [];
-      for (const id of ids) parts.push(await renderChapter(browser, id, args.port, args.subtitles));
+      for (const id of ids) {
+        const existing = resolvePath(OUT_DIR, `${id}.mp4`);
+        if (args.resume && existsSync(existing)) {
+          console.log(`${id} : deja rendu, conserve (--resume)`);
+          parts.push(existing);
+          continue;
+        }
+        parts.push(await renderChapter(browser, id, args.port, args.subtitles));
+      }
       concatenate(parts, resolvePath(OUT_DIR, 'principal.mp4'), 'principal');
       await renderTeaser(browser, args.port, args.subtitles);
     }
@@ -255,4 +264,8 @@ async function main() {
   console.log('\nTerminé. Les .mp4 de output/video/ sont autonomes : aucun besoin du POC pour les lire.');
 }
 
-main();
+main().catch((error) => {
+  console.error(`\nEXPORT INTERROMPU : ${error && error.message ? error.message : error}`);
+  console.error('Les chapitres deja produits sont conservés. Relancer avec --resume pour terminer.');
+  process.exit(1);
+});
