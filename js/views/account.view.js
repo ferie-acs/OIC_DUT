@@ -92,7 +92,7 @@ export function renderInbox(container, params = {}) {
       ? (list.length ? list.map(messageCard).join('') : `<p class="demo-hint">Aucun message pour ${esc(address)}.</p>`)
       : '';
   };
-  container.innerHTML = `${brand('Boîte de réception simulée', 'Démonstration : remplace la messagerie personnelle du titulaire.')}
+  container.innerHTML = `${brand('Boîte de réception simulée', 'Remplace la messagerie personnelle du titulaire.')}
     <div class="alert-banner info">${icon('info', { size: 16 })}<span>Messages simulés : aucun courriel ni SMS n’est réellement envoyé. En production, ces messages arrivent dans la messagerie de l’utilisateur et cette page n’existe pas.</span></div>
     <form id="inbox-form"><div class="field"><label for="ib-email">Adresse e-mail ou téléphone</label><input class="input" id="ib-email" name="address" required value="${esc(params.address || '')}"></div>
     <button type="submit" class="btn btn-primary btn-block">${icon('inbox', { size: 16 })} Afficher les messages</button></form>
@@ -148,7 +148,7 @@ export function renderProfile(root) {
 export function renderMyMessages(root) {
   const list = myMessages();
   root.innerHTML = `${pageHeader({ title: 'Mes messages', subtitle: 'Courriels et SMS que la plateforme vous a adressés.' })}
-    ${simulatedNote('Messages simulés : la plateforme de démonstration n’envoie aucun courriel ni SMS réel. Ils sont conservés ici.')}
+    ${simulatedNote('Messages simulés : la plateforme n’envoie aucun courriel ni SMS réel. Ils sont conservés ici.')}
     <div class="d1-inbox d1-inbox-wide">${list.length ? list.map(messageCard).join('') : empty('inbox', 'Aucun message', 'Les messages qui vous sont adressés apparaîtront ici.')}</div>`;
 }
 

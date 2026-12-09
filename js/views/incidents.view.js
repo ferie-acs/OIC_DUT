@@ -103,7 +103,7 @@ function openDeclareModal(user) {
         ${field('inc-duration', 'Durée constatée (secondes)', inputCtl('inc-duration', 'type="number" min="1" max="3600" placeholder="Ex. : 45"'), { required: true })}
         ${field('inc-observed', 'Date et heure', inputCtl('inc-observed', `type="datetime-local" value="${localNow}" max="${localNow}"`), { required: true })}
       </div>
-      ${field('inc-files', 'Pièces jointes (facultatif)', '<input class="input" id="inc-files" type="file" multiple>', { hint: 'Démonstration : seuls le nom, le type et la taille des fichiers sont enregistrés, pas leur contenu.' })}`,
+      ${field('inc-files', 'Pièces jointes (facultatif)', '<input class="input" id="inc-files" type="file" multiple>', { hint: 'Seuls le nom, le type et la taille des fichiers sont enregistrés, pas leur contenu.' })}`,
     onConfirm: ({ close, root }) => {
       const value = (id) => root.querySelector(`#${id}`)?.value;
       const files = [...(root.querySelector('#inc-files').files || [])].map((f) => ({ name: f.name, size: f.size, type: f.type }));

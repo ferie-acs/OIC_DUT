@@ -10,7 +10,7 @@ import { esc, badge, kpis, pageHeader, options, tableCard, wireTable, cell2, ide
 
 const statusBadge = (t) => badge(t.status === 'OUVERT' ? 'badge-info' : 'badge-neutral', S.THREAD_STATUS[t.status]);
 const directionLabel = (t) => (t.direction === 'OIC_VERS_PARTENAIRE' ? 'De l’OIC' : 'Du partenaire');
-const SIMULATED = 'Message simulé : aucun courriel n’est envoyé dans cette démonstration. Le message est visible dans l’espace de l’autre partie.';
+const SIMULATED = 'Message simulé : aucun courriel réel n’est envoyé. Le message est visible dans l’espace de l’autre partie.';
 
 export function render(container, params = {}) {
   if (params.id) return renderThread(container, params.id);

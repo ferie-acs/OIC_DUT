@@ -50,7 +50,7 @@ function dutsAndPlages(state) {
       const opId = `dg-op-${p}-${k}`;
       const rangeStart = next; next += valides;
       if (valides && !has(ops, opId)) {
-        ops.push({ id: opId, code: `OP-${year}-${String(700 + p * 10 + k).padStart(5, '0')}`, partnerId: template.partnerId, partnerName, year, rangeStart, rangeEnd: rangeStart + valides - 1, quantity: valides, used: valides, tarifUnitaire: PRICE.unitHT, status: 'VALIDATED', requestedAt: iso(monthDate(k, 1, 10)), validatedAt: iso(acquired), commentaire: 'Plage mensuelle (historique de démonstration).' });
+        ops.push({ id: opId, code: `OP-${year}-${String(700 + p * 10 + k).padStart(5, '0')}`, partnerId: template.partnerId, partnerName, year, rangeStart, rangeEnd: rangeStart + valides - 1, quantity: valides, used: valides, tarifUnitaire: PRICE.unitHT, status: 'VALIDATED', requestedAt: iso(monthDate(k, 1, 10)), validatedAt: iso(acquired), commentaire: 'Plage mensuelle (historique).' });
         const a = amountsFor(valides, PRICE);
         payments.push({
           id: `dg-pay-${p}-${k}`, ref: `PAY-${year}-${String(700 + p * 10 + k).padStart(5, '0')}`, kind: 'PLAGE', operationId: opId, operationCode: `OP-${year}-${String(700 + p * 10 + k).padStart(5, '0')}`,
@@ -139,7 +139,7 @@ function incidentsAndFailures(state) {
     const step = (at, who, label, note = '') => ({ id: `${id}-${label.length}-${at.getTime()}`, at: iso(at), byId: 'SEED', by: who, role: who === by.name ? 'ANTENNA_AGENT' : admin.role, label, note });
     incidents.push({
       id, reference, category, severity, declaredSeverity: severity, impact: antenna ? 'ANTENNE' : 'RESEAU', status: 'CLOS', title,
-      description: `${title}. Signalé par l’antenne et traité par la DSI (historique de démonstration).`,
+      description: `${title}. Signalé par l’antenne et traité par la DSI (historique).`,
       antennaId: antenna?.id || null, antennaName: antenna?.name || 'Niveau national', attachments: [], performance: null, equipmentId: item?.id || null,
       declaredBy: by, declaredAt: iso(declared), assignee, team: TEAMS[category], cause: 'Cause identifiée lors du diagnostic.', solution: 'Correction appliquée et vérifiée avec l’antenne.',
       history: [step(declared, by.name, 'Incident déclaré'), step(plusH(declared, 0.5), admin.name, 'Incident attribué'), step(resolved, admin.name, 'Résolution proposée'), step(closed, admin.name, 'Solution vérifiée, incident clos', late ? 'Résolu hors du délai cible' : 'Résolu dans le délai cible')],
@@ -177,7 +177,7 @@ function correctiveActions(state) {
     const due = status === 'EN_COURS' ? new Date(Date.now() + 20 * 24 * H) : monthDate(k - 1, 10, 9);
     const closed = status === 'EN_COURS' ? null : monthDate(k - 1, 5, 9);
     actions.push({
-      id, contractId: contract.id, lineId: line.id, antennaId: line.assignee?.antennaId || null, title, description: `${title} (historique de démonstration).`, responsible,
+      id, contractId: contract.id, lineId: line.id, antennaId: line.assignee?.antennaId || null, title, description: `${title} (historique).`, responsible,
       dueDate: iso(due).slice(0, 10), status, gapAtCreation: { taux: null, ecart: null }, createdBy: { id: 'SEED', name: 'Direction générale', role: 'DIRECTION' }, createdAt: iso(created),
       updatedAt: iso(closed || created), closedAt: closed ? iso(closed) : null,
       updates: [{ at: iso(created), by: 'Direction générale', status: 'A_LANCER', comment: 'Action décidée en comité de pilotage.' }, ...(closed ? [{ at: iso(closed), by: responsible, status, comment: status === 'REALISEE' ? 'Action menée à son terme.' : 'Action remplacée par une autre mesure.' }] : [{ at: iso(plusH(created, 72)), by: responsible, status, comment: 'Action lancée.' }])],

@@ -27,7 +27,7 @@ export function render(container) {
       ${manage ? pillSelect('site-antenna', 'Antenne', antennas.map((a) => ({ id: a.id, name: a.name })), '', 'Toutes') : ''}
       ${manage ? pillSelect('site-status', 'Statut', [{ id: 'all', name: 'Actifs et désactivés' }], '', 'Actifs') : ''}
     </div>
-    <p class="ant-note">${icon('info', { size: 14 })} Positions indicatives de démonstration, à confirmer par la direction en charge du réseau.</p>
+    <p class="ant-note">${icon('info', { size: 14 })} Positions indicatives, à confirmer par la direction en charge du réseau.</p>
     <div class="antennas-layout ant-layout">
       <section class="card ant-map-card" aria-label="Carte des sites"><div id="sites-map" class="map-container ant-map"></div>
         <div class="ant-map-legend"><span><i class="ant-dot"></i>Antenne</span><span><i class="ant-dot d2-site-dot"></i>Site</span><span><i class="ant-dot is-active"></i>Sélection</span></div></section>

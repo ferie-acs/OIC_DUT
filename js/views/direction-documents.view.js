@@ -10,7 +10,7 @@ import { getCurrentUser } from '../core/auth.js';
 const TONE = { EN_VALIDATION: 'warning', VALIDE: 'success', REFUSE: 'error', ARCHIVE: 'neutral' };
 const statusBadge = (s) => badge(D.DOCUMENT_STATUS_LABELS[s] || s, TONE[s]);
 const size = (b) => (b >= 1048576 ? `${num(b / 1048576, 1)} Mo` : `${num(Math.max(1, Math.round(b / 1024)))} Ko`);
-const NOTE = `<div class="st-alerts"><span class="st-alert is-info">${icon('info', { size: 14 })} Démonstration : seules les informations du fichier (nom, taille, type) sont enregistrées ; le fichier lui-même n’est pas conservé.</span></div>`;
+const NOTE = `<div class="st-alerts"><span class="st-alert is-info">${icon('info', { size: 14 })} Seules les informations du fichier (nom, taille, type) sont enregistrées ; le fichier lui-même n’est pas conservé.</span></div>`;
 
 export function render(container, params = {}) {
   if (params.id) return renderDocument(container, params.id);

@@ -29,7 +29,7 @@ export function render(container) {
       ${user.role === 'ANTENNA_AGENT' ? '' : pillSelect('pf-antenna', 'Antenne', opts.antennas, filters.antennaId, 'Toutes')}
       ${pillDate('pf-from', 'Du', filters.from)}${pillDate('pf-to', 'Au', filters.to)}
     </div>
-    <p class="ant-note">${icon('info', { size: 14 })} Paiements mobile money et carte <strong>simulés</strong> : aucune transaction réelle n’est effectuée dans cette démonstration.</p>
+    <p class="ant-note">${icon('info', { size: 14 })} Paiements mobile money et carte <strong>simulés</strong> : aucune transaction réelle n’est effectuée.</p>
     <section class="card sup-table-card"><div class="table-wrap"><table class="data-table sup-table"><thead><tr><th scope="col">Référence</th><th scope="col">Client</th><th scope="col">Objet</th><th scope="col" class="num">Montant TTC</th><th scope="col">Encaissement</th><th scope="col">Statut</th><th scope="col"></th></tr></thead><tbody id="pay-rows"></tbody></table></div></section>`;
 
   let rows = [];

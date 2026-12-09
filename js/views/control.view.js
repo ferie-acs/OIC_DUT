@@ -119,7 +119,7 @@ function renderScan(container) {
       <button type="button" class="btn btn-secondary btn-block" id="btn-manual-verify">Vérifier</button>
     </div>
     <div class="card" style="margin-top:var(--s3)">
-      <h3 style="margin-bottom:var(--s1)">Simulation (démonstration)</h3>
+      <h3 style="margin-bottom:var(--s1)">Simulation</h3>
       <p class="text-muted control-sim-hint">Sans caméra : jouez les cas typiques pour voir la réponse de l’agent.</p>
       <div class="stack gap-2">
         <button type="button" class="btn btn-success btn-block" id="btn-sim-valid">${icon('checkCircle', { size: 15 })} Scanner un DUT valide</button>

@@ -35,7 +35,7 @@ export function notifier(comptes, { objet, corps, origine, lien = null, entite =
     if (!compte?.id || vus.has(compte.id)) continue;
     vus.add(compte.id);
     try {
-      if (envoyer({ canal: 'EMAIL', destinataire: compte.id, objet, corps: `Bonjour ${compte.name || ''},\n\n${corps}\n\nMessage simulé : aucun courriel n’est réellement envoyé dans cette démonstration.`, origine, lien, entite })) n += 1;
+      if (envoyer({ canal: 'EMAIL', destinataire: compte.id, objet, corps: `Bonjour ${compte.name || ''},\n\n${corps}\n\nMessage simulé : aucun courriel n’est réellement envoyé.`, origine, lien, entite })) n += 1;
     } catch (err) {
       console.warn('Avis non enregistré :', err?.message || err);
     }

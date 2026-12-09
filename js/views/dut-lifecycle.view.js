@@ -61,7 +61,7 @@ export function openPaymentModal(dut, onDone) {
         <label for="lc-antenna">Antenne OIC qui validera le DUT <span class="req">*</span></label>
         <select class="select" id="lc-antenna"><option value="">Choisir une antenne</option>${antennas.map((a) => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`).join('')}</select>
       </div>`}
-      <p class="ta-hint">${icon('info', { size: 13 })} Paiement simulé : une référence est débitée du stock déjà acheté, aucune somme n’est prélevée dans cette démonstration.</p>
+      <p class="ta-hint">${icon('info', { size: 13 })} Paiement simulé : une référence est débitée du stock déjà acheté, aucune somme n’est prélevée.</p>
       <p class="ta-error" role="alert"></p>`,
     onConfirm: ({ root, close }) => {
       if (blocked) { root.querySelector('.ta-error[role=alert]').textContent = 'Complétez le dossier avant de le régler.'; return; }

@@ -19,7 +19,7 @@ export function mountInsights(container) {
     const total = s.total || 1;
     const a=s.validated/total*100,b=a+s.pending/total*100,c=b+s.blocked/total*100;
     section.innerHTML = `
-      <div class="ops-heading"><div><h2>Pilotage opérationnel</h2><p>Données de démonstration · indicateurs calculés sur vos dossiers</p></div>
+      <div class="ops-heading"><div><h2>Pilotage opérationnel</h2><p>Indicateurs calculés sur vos dossiers</p></div>
         <div class="ops-tools"><select aria-label="Période des indicateurs"><option value="30" ${days===30?'selected':''}>30 derniers jours</option><option value="90" ${days===90?'selected':''}>90 derniers jours</option><option value="0" ${days===0?'selected':''}>Tout l’historique</option></select><a class="btn btn-secondary btn-sm" download="DUT-synthese-${new Date().toISOString().slice(0,10)}.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(insightsCsv(s,days))}">${icon('download', {size:15})} Exporter</a></div></div>
       <div class="ops-grid">
         <article class="card"><div class="card-header"><h3>Évolution des documents</h3><span class="badge badge-navy">${n(s.total)} dossiers</span></div>

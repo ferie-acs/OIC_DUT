@@ -57,7 +57,7 @@ export function render(container) {
           ${table([['N° DUT', (d) => `<span class="d2-mono">${esc(d.dutNumber)}</span><small class="d2-sub">${formatDate(d.validatedAt)}</small>`], ['Plage', (d) => (d.plage ? esc(d.plage) : '<span class="sup-neg">Hors plage</span>')], ['Impr.', (d) => n(d.impressions), 'num'], ['Réglé', (d) => (d.couvert ? badge('success', 'Oui') : badge('warning', 'Non'))]], data.duts, 'Aucun DUT sur la période.')}
         </div>
       </div>
-      <p class="ops-footnote">Préimprimés : dans cette démonstration, chaque impression enregistrée d’un DUT consomme un préimprimé ; le stock physique des préimprimés n’est pas géré.</p>`;
+      <p class="ops-footnote">Préimprimés : chaque impression enregistrée d’un DUT consomme un préimprimé ; le stock physique des préimprimés n’est pas géré.</p>`;
   };
   draw();
   const bind = (id, key) => container.querySelector(id)?.addEventListener('change', (e) => { state[key] = e.target.value; draw(); });

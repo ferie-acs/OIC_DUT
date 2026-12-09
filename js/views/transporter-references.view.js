@@ -49,7 +49,7 @@ export function render(container) {
 
     <div class="card" style="margin-top:var(--s4);padding:0">
       <div class="card-header" style="padding:22px 22px 0">
-        <div><h3>Références utilisées</h3><div class="subtitle">Débit simulé du stock : aucune somme n’est prélevée dans cette démonstration</div></div>
+        <div><h3>Références utilisées</h3><div class="subtitle">Débit simulé du stock : aucune somme n’est prélevée</div></div>
       </div>
       <div class="table-wrap"><table class="data-table" id="ref-consumed"></table></div>
     </div>

@@ -387,7 +387,7 @@ export function enhanceSelect(select) {
 /* ===== Listes de choix non natives : même champ de recherche en tête ===== */
 
 const CHOICE_LISTS = [
-  { container: 'details.auth-demo-accounts', items: '.demo-account-btn', after: '.demo-hint', label: 'Rechercher un compte de démonstration' },
+  { container: 'details.auth-demo-accounts', items: '.demo-account-btn', after: '.demo-hint', label: 'Rechercher un compte' },
 ];
 const enhancedLists = new WeakSet();
 

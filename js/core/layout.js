@@ -287,7 +287,7 @@ export function renderAppShell(user, currentPath, breadcrumbItems = []) {
       </header>
       <main class="main-content" id="main-content"></main>
       <footer class="app-footer">
-        <span>${escapeHtml(settings().platformName)} — Proof of Concept de démonstration · v1.0</span>
+        <span>${escapeHtml(settings().platformName)} · Version de démonstration · v1.0</span>
         <span>${settings().supportEmail ? `Assistance : ${escapeHtml(settings().supportEmail)} · ` : ''}© ${new Date().getFullYear()} Office Ivoirien des Chargeurs</span>
       </footer>
     </div>

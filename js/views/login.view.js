@@ -42,7 +42,7 @@ export function render(container) {
     <div class="d1-auth-links"><a href="#/mot-de-passe-oublie">Mot de passe oublié ?</a><a href="#/activation">Activer mon compte</a></div>
     <a class="d1-signup" href="#/inscription-transporteur">${icon('truck',{size:16})}<span>Transporteur : inscrire mon entreprise</span>${icon('chevronRight',{size:14})}</a>
     <div class="auth-demo-divider"><span>Explorer la plateforme</span></div>
-    <details class="auth-demo-accounts"><summary>Choisir un compte de démonstration ${icon('chevronDown',{size:16})}</summary>
+    <details class="auth-demo-accounts"><summary>Choisir un compte de test ${icon('chevronDown',{size:16})}</summary>
       <p class="demo-hint">Sélectionnez votre rôle pour préremplir la connexion. Mot de passe initial : <strong>${DEMO_PASSWORD}</strong>. Après réinitialisation, utilisez le nouvel accès fourni par votre administrateur.</p>
       ${DEMO_ACCOUNTS.map((acc) => `
         <button type="button" class="demo-account-btn" data-email="${acc.email}">
