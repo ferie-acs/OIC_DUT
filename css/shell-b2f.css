@@ -132,7 +132,8 @@ h1.page-title{display:flex;align-items:center;gap:12px;margin:0;font-size:var(--
   .dash-welcome h2,.ac-hero h2{font-size:var(--fs-2xl)}
   .dash-welcome p,.ac-hero p{font-size:var(--fs-base)}
   .dash-welcome .btn{width:100%;justify-content:center}
-  .dash-welcome>img,.ac-hero>img{position:relative;width:100%;height:auto;aspect-ratio:3/2;-webkit-mask-image:none;mask-image:none}
+  /* Sur téléphone, l'illustration repoussait les indicateurs sous la ligne de flottaison : le texte et l'action suffisent. */
+  .dash-welcome>img,.ac-hero>img{display:none}
 }
 
 /* ===== Cartes d'indicateurs : pastille d'icône, chiffre clé, variation, pied de comparaison ===== */
