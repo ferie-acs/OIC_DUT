@@ -14,7 +14,7 @@ export function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">Transporteur · ${escapeHtml(user.transporterName || '')}</span>
+        ${user.transporterName ? `<span class="page-context">${escapeHtml(user.transporterName)}</span>` : ''}
         <h1>Mes références</h1>
         <div class="subtitle">Chaque DUT que vous éditez est réglé avec une référence de votre stock, puis validé par une antenne OIC.</div>
       </div>

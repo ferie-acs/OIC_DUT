@@ -39,7 +39,7 @@ function renderAntenna(container, user) {
   const pays = paymentsByOperation();
   const canSell = s.status === 'ACTIVE' && s.disponible > 0;
   container.innerHTML = `
-    ${header(`Antenne · ${s.antenna.name}`, 'Stock de numéros', 'Les plages confiées à votre antenne et leurs ventes au guichet aux transporteurs.', `<button type="button" class="btn btn-primary" id="rg-sell" ${canSell ? '' : 'disabled'}>${icon('arrowLeftRight', { size: 15 })} Vendre une plage</button>`)}
+    ${header(s.antenna.name, 'Stock de numéros', 'Les plages confiées à votre antenne et leurs ventes au guichet aux transporteurs.', `<button type="button" class="btn btn-primary" id="rg-sell" ${canSell ? '' : 'disabled'}>${icon('arrowLeftRight', { size: 15 })} Vendre une plage</button>`)}
     ${s.status !== 'ACTIVE' ? `<div class="admin-note">Antenne ${s.status === 'CLOSED' ? 'fermée' : 'désactivée'} : aucune vente n’est possible.</div>` : ''}
     <div class="kpi-grid sup-kpis">
       ${kpi('Numéros disponibles', n(s.disponible), s.firstAvailable ? `prochain : ${R.numberLabel(s.year, s.firstAvailable)}` : 'stock épuisé', 'green', 'layers')}
@@ -76,7 +76,7 @@ function renderAntenna(container, user) {
 function renderNational(container, tab) {
   const data = R.nationalStock();
   container.innerHTML = `
-    ${header('OIC · Ressources', 'Stock et transferts de plages', 'Stock de numéros par état, approvisionnement des antennes, ventes à valider et reprises.', `<button type="button" class="btn btn-secondary" id="rg-transfer">${icon('arrowLeftRight', { size: 15 })} Transférer une plage</button><button type="button" class="btn btn-primary" id="rg-allocate">${icon('plus', { size: 15 })} Approvisionner une antenne</button>`)}
+    ${header('', 'Stock et transferts de plages', 'Stock de numéros par état, approvisionnement des antennes, ventes à valider et reprises.', `<button type="button" class="btn btn-secondary" id="rg-transfer">${icon('arrowLeftRight', { size: 15 })} Transférer une plage</button><button type="button" class="btn btn-primary" id="rg-allocate">${icon('plus', { size: 15 })} Approvisionner une antenne</button>`)}
     <div class="kpi-grid sup-kpis">
       ${kpi('En attente', n(data.states.attente), 'ventes d’antenne à valider', 'amber', 'clock')}
       ${kpi('Disponibles', n(data.states.disponible), 'antennes, partenaires et transporteurs', 'green', 'layers')}

@@ -46,7 +46,7 @@ function renderList(container) {
   const draw = () => {
     const all = L.listLegalContracts();
     const list = all.filter((c) => !state.status || c.status === state.status);
-    container.innerHTML = `${pageHeader({ overline: 'Direction générale · Juridique', title: 'Contrats et conventions', subtitle: 'Registre des conventions avec les partenaires DUT et des contrats de prestation : échéances, circuit de validation et évaluation des partenaires.',
+    container.innerHTML = `${pageHeader({ title: 'Contrats et conventions', subtitle: 'Registre des conventions avec les partenaires DUT et des contrats de prestation : échéances, circuit de validation et évaluation des partenaires.',
         actions: allowed('legal.manage') ? `<button type="button" class="btn btn-primary" id="lc-new">${icon('plus', { size: 15 })} Enregistrer un contrat</button>` : '' })}
       ${kpis([
         kpi('En vigueur', num(all.filter((c) => c.status === 'EN_VIGUEUR').length), 'validés par la Direction générale', 'green'),

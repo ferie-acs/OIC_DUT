@@ -30,7 +30,7 @@ function meetingForm(m, done) {
 function renderList(container) {
   const list = M.listMeetings();
   const decisions = list.flatMap((m) => m.decisions);
-  container.innerHTML = `${pageHeader({ overline: 'Direction générale · Gouvernance', title: 'Réunions et décisions', subtitle: 'Planifier et convoquer les réunions de pilotage, rédiger le compte rendu, puis suivre chaque décision jusqu’à sa clôture.',
+  container.innerHTML = `${pageHeader({ title: 'Réunions et décisions', subtitle: 'Planifier et convoquer les réunions de pilotage, rédiger le compte rendu, puis suivre chaque décision jusqu’à sa clôture.',
       actions: allowed('meetings.manage') ? `<button type="button" class="btn btn-primary" id="mt-new">${icon('plus', { size: 15 })} Planifier une réunion</button>` : '' })}
     ${kpis([
       kpi('Réunions à venir', num(list.filter((m) => m.upcoming).length), '', 'blue'),

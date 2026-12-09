@@ -272,7 +272,7 @@ function heroHtml(dut, totalsM) {
     <section class="dd-hero">
       <div class="dd-hero-top">
         <div class="dd-hero-id">
-          <span class="overline">DUT · ${dut.dutNumber ? 'Document officiel' : 'Dossier non numéroté'}</span>
+          <span class="page-context">${dut.dutNumber ? 'Document officiel' : 'Dossier non numéroté'}</span>
           <div class="dd-title-row">
             <h1>${escapeHtml(dut.dutNumber || `Dossier ${dut.general.immatriculation || 'sans véhicule'}`)}</h1>
             <span class="badge status-${dut.status}"><span class="badge-dot"></span>${DUT_STATUS_LABELS[dut.status]}</span>

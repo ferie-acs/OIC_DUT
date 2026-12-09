@@ -24,7 +24,7 @@ function renderList(container) {
   const rows = A.listAntennasAdmin();
   const by = (s) => rows.filter((r) => r.status === s).length;
   container.innerHTML = `
-    ${header('OIC · Réseau', 'Gestion des antennes', 'Créez, mettez à jour, désactivez ou fermez une antenne ; affectez son encadrement à partir des comptes utilisateurs.', `<button type="button" class="btn btn-primary" id="ant-new">${icon('plus', { size: 15 })} Nouvelle antenne</button>`)}
+    ${header('', 'Gestion des antennes', 'Créez, mettez à jour, désactivez ou fermez une antenne ; affectez son encadrement à partir des comptes utilisateurs.', `<button type="button" class="btn btn-primary" id="ant-new">${icon('plus', { size: 15 })} Nouvelle antenne</button>`)}
     <div class="kpi-grid sup-kpis">
       ${kpi('Antennes ouvertes', n(by('ACTIVE')), `${n(rows.length)} au total`, 'green', 'map')}
       ${kpi('Désactivées', n(by('INACTIVE')), 'temporairement', 'amber', 'power')}

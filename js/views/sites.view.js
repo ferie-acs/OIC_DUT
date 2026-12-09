@@ -20,7 +20,7 @@ export function render(container) {
   const antennas = listAntennas();
   const all = () => listSites({ includeInactive: manage });
   container.innerHTML = `
-    ${header(manage ? 'OIC · Réseau' : `Antenne · ${user.antennaName || ''}`, 'Sites', manage ? 'Ports, postes frontières, gares, zones industrielles et parcs, chacun rattaché à une antenne.' : 'Les sites suivis par votre antenne.', manage ? `<button type="button" class="btn btn-primary" id="site-new">${icon('plus', { size: 15 })} Nouveau site</button>` : '')}
+    ${header(manage ? '' : user.antennaName || '', 'Sites', manage ? 'Ports, postes frontières, gares, zones industrielles et parcs, chacun rattaché à une antenne.' : 'Les sites suivis par votre antenne.', manage ? `<button type="button" class="btn btn-primary" id="site-new">${icon('plus', { size: 15 })} Nouveau site</button>` : '')}
     <div class="kpi-grid sup-kpis" id="site-kpis"></div>
     <div class="st-filters">
       ${pillSelect('site-type', 'Type', Object.entries(SITE_TYPES).map(([id, t]) => ({ id, name: t.label })), '', 'Tous')}

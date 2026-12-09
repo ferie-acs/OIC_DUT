@@ -54,7 +54,7 @@ const partnerFields = (p = {}) => `
 function partnersList(root) {
   const all = listPartners();
   const rows = listPartners(pFilter);
-  root.innerHTML = `${pageHeader({ overline: 'OIC · Acteurs', title: 'Partenaires habilités', subtitle: 'Création, validation, modification, suspension et résiliation des partenaires. Chaque changement d’état exige un motif et reste tracé.', actions: `<button type="button" class="btn btn-secondary" id="export">${icon('download', { size: 15 })} Exporter (CSV)</button><button type="button" class="btn btn-primary" id="create">${icon('plus', { size: 15 })} Nouveau partenaire</button>` })}
+  root.innerHTML = `${pageHeader({ title: 'Partenaires habilités', subtitle: 'Création, validation, modification, suspension et résiliation des partenaires. Chaque changement d’état exige un motif et reste tracé.', actions: `<button type="button" class="btn btn-secondary" id="export">${icon('download', { size: 15 })} Exporter (CSV)</button><button type="button" class="btn btn-primary" id="create">${icon('plus', { size: 15 })} Nouveau partenaire</button>` })}
     ${nav('partenaires')}
     ${kpis([['Partenaires', all.length, 'layers'], ['Actifs', all.filter((p) => p.status === 'ACTIF').length, 'checkCircle'], ['En attente', all.filter((p) => p.status === 'EN_ATTENTE').length, 'clock'], ['Suspendus ou résiliés', all.filter((p) => ['SUSPENDU', 'RESILIE'].includes(p.status)).length, 'ban']])}
     <section class="card sup-table-card">
@@ -149,7 +149,7 @@ function transportersList(root) {
   const all = listTransporters();
   const rows = listTransporters(tFilter);
   const apps = listApplications({ status: 'EN_ATTENTE' }).length;
-  root.innerHTML = `${pageHeader({ overline: 'OIC · Acteurs', title: 'Transporteurs', subtitle: 'Transporteurs enregistrés, leur état, leur flotte et leurs comptes. Les inscriptions en attente se traitent dans « Demandes à valider ».', actions: `<button type="button" class="btn btn-secondary" id="export">${icon('download', { size: 15 })} Exporter (CSV)</button><button type="button" class="btn btn-primary" id="create">${icon('plus', { size: 15 })} Nouveau transporteur</button>` })}
+  root.innerHTML = `${pageHeader({ title: 'Transporteurs', subtitle: 'Transporteurs enregistrés, leur état, leur flotte et leurs comptes. Les inscriptions en attente se traitent dans « Demandes à valider ».', actions: `<button type="button" class="btn btn-secondary" id="export">${icon('download', { size: 15 })} Exporter (CSV)</button><button type="button" class="btn btn-primary" id="create">${icon('plus', { size: 15 })} Nouveau transporteur</button>` })}
     ${nav('transporteurs')}
     ${kpis([['Transporteurs', all.length, 'truck'], ['Actifs', all.filter((t) => t.status === 'ACTIF').length, 'checkCircle'], ['Inscriptions en attente', apps, 'clock'], ['Suspendus', all.filter((t) => t.status === 'SUSPENDU').length, 'ban']])}
     <section class="card sup-table-card">
@@ -204,7 +204,7 @@ function requestsPage(root) {
   const pendingPartners = partners.filter((p) => p.status === 'EN_ATTENTE');
   const changes = [...partners.filter((p) => p.demandeEnAttente).map((p) => ({ ...p, kind: 'Partenaire', href: `#/oic/acteurs/partenaires/${p.id}`, cfg: PARTNER_CFG })), ...listTransporters().filter((t) => t.changeRequest?.status === 'EN_ATTENTE').map((t) => ({ ...t, kind: 'Transporteur', href: `#/oic/acteurs/transporteurs/${t.id}`, cfg: TRANSPORTER_CFG }))];
   const decl = pendingDeclarations();
-  root.innerHTML = `${pageHeader({ overline: 'OIC · Acteurs', title: 'Demandes à valider', subtitle: 'Inscriptions, entités rattachées, modifications de fiches et déclarations de véhicules en attente d’une décision de l’OIC.' })}
+  root.innerHTML = `${pageHeader({ title: 'Demandes à valider', subtitle: 'Inscriptions, entités rattachées, modifications de fiches et déclarations de véhicules en attente d’une décision de l’OIC.' })}
     ${nav('demandes')}
     ${kpis([['Inscriptions de transporteurs', apps.length, 'truck'], ['Partenaires à valider', pendingPartners.length, 'layers'], ['Modifications de fiches', changes.length, 'edit'], ['Véhicules déclarés', decl.length, 'clock']])}
     <section class="card sup-table-card"><div class="sup-table-head"><div><h2>Inscriptions de transporteurs</h2><p>En ligne, saisies par l’OIC ou entités rattachées. Validation par une personne différente de l’auteur.</p></div></div>
@@ -234,7 +234,7 @@ function requestsPage(root) {
 // ------------------------------------------------------------------ Import
 let lastImport = null;
 function importPage(root) {
-  root.innerHTML = `${pageHeader({ overline: 'OIC · Acteurs', title: 'Import de l’existant', subtitle: 'Reprise d’une liste de transporteurs et de leurs véhicules (fichier CSV). Le fichier est d’abord analysé ; rien n’est enregistré avant votre confirmation.', actions: `<button type="button" class="btn btn-secondary" id="template">${icon('download', { size: 15 })} Télécharger le modèle</button>` })}
+  root.innerHTML = `${pageHeader({ title: 'Import de l’existant', subtitle: 'Reprise d’une liste de transporteurs et de leurs véhicules (fichier CSV). Le fichier est d’abord analysé ; rien n’est enregistré avant votre confirmation.', actions: `<button type="button" class="btn btn-secondary" id="template">${icon('download', { size: 15 })} Télécharger le modèle</button>` })}
     ${nav('import')}
     <div class="sup-grid">
       <div class="sup-main">

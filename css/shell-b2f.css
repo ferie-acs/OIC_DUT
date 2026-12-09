@@ -296,3 +296,9 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .sup-idle-toggle[aria-expanded="true"] svg{transform:rotate(90deg)}
 .sup-idle-rows td{color:var(--text-muted)}
 @media(prefers-reduced-motion:reduce){.sup-idle-toggle svg{transition:none}}
+/* ===== Lot 2 · Hiérarchie — en-tête de page =====
+   Plus de sur-titre en capitales espacées : le fil d'Ariane de la barre haute donne déjà la position.
+   Seule l'information absente ailleurs (nom de l'entreprise ou de l'antenne, nature du document) reste,
+   en texte normal au-dessus du titre. */
+.page-heading>.page-context,.page-header .page-context{display:block;margin:0 0 6px;font-size:13px;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--text-secondary)}
+.context-label{display:block;margin-bottom:4px;font-size:13px;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--text-secondary)}

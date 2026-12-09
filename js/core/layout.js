@@ -140,10 +140,10 @@ const EXPANDED_SECTIONS_KEY = 'dut_nav_expanded';
 let headingObserver;
 
 /**
- * En-tête de page commun : sur-titre, puis titre précédé de l'icône de la page dans une pastille.
+ * En-tête de page commun : titre précédé de l'icône de la page ; le fil d'Ariane de la barre haute donne la position.
  * Les vues se redessinent elles-mêmes (filtres, onglets, rendu asynchrone) : un observateur réapplique l'habillage.
  */
-function watchPageHeading(main, { iconName, tone, overline, art }) {
+function watchPageHeading(main, { iconName, tone, art }) {
   headingObserver?.disconnect();
   const apply = () => {
     const title = main.querySelector('h1');
@@ -154,7 +154,6 @@ function watchPageHeading(main, { iconName, tone, overline, art }) {
       : `<span class="page-title-icon tone-${tone}" aria-hidden="true">${icon(iconName, { size: 20 })}</span>`);
     const head = title.parentElement;
     head.classList.add('page-heading');
-    if (overline && !head.querySelector(':scope > .overline, :scope > .sup-back')) title.insertAdjacentHTML('beforebegin', `<span class="overline">${escapeHtml(overline)}</span>`);
   };
   apply();
   if (!('MutationObserver' in window)) return;
@@ -368,7 +367,6 @@ export function renderAppShell(user, currentPath, breadcrumbItems = []) {
     iconName: activeItem && hasIcon(activeItem.icon) ? activeItem.icon : (activeSection?.meta.iconName || 'file'),
     tone: activeSection?.meta.tone || 'blue',
     art: activeSection?.meta.art || '',
-    overline: breadcrumbItems.slice(0, -1).join(' · ') || activeSection?.label || '',
   });
   return main;
 }

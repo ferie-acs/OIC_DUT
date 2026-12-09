@@ -20,7 +20,7 @@ export function render(container) {
   const canReport = allowed('pilotage.report');
 
   container.innerHTML = `
-    ${pageHeader({ overline: 'Direction générale · Pilotage', title: 'Suivi des antennes', subtitle: 'Indicateurs de chaque antenne sur la période choisie, comparés à la période précédente, et classement du réseau. Les chiffres sont calculés à partir des DUT enregistrés.',
+    ${pageHeader({ title: 'Suivi des antennes', subtitle: 'Indicateurs de chaque antenne sur la période choisie, comparés à la période précédente, et classement du réseau. Les chiffres sont calculés à partir des DUT enregistrés.',
       actions: canReport ? `<button type="button" class="btn btn-secondary" id="da-csv">${icon('download', { size: 15 })} Rapport (CSV)</button><button type="button" class="btn btn-primary" id="da-pdf">${icon('file', { size: 15 })} Rapport périodique (PDF)</button>` : '' })}
     <div class="st-filters">
       <label class="plan-pill is-set"><span>${icon('calendar', { size: 13 })} Du</span><input class="plan-pill-select" type="date" id="da-from" value="${esc(state.from)}"></label>

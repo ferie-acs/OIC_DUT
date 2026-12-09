@@ -28,7 +28,7 @@ function renderList(container) {
   const draw = () => {
     const all = D.listDocuments({ includeArchived: true });
     const list = D.listDocuments({ category: state.category, status: state.status, query: state.query, includeArchived: state.archived });
-    container.innerHTML = `${pageHeader({ overline: 'Direction générale · Documents', title: 'Documents de pilotage', subtitle: 'Rapports, registres, pièces justificatives et documents contractuels : déposés, classés, validés par une autre personne, mis à jour par versions puis archivés.',
+    container.innerHTML = `${pageHeader({ title: 'Documents de pilotage', subtitle: 'Rapports, registres, pièces justificatives et documents contractuels : déposés, classés, validés par une autre personne, mis à jour par versions puis archivés.',
         actions: allowed('documents.manage') ? `<button type="button" class="btn btn-primary" id="doc-new">${icon('upload', { size: 15 })} Déposer un document</button>` : '' })}
       ${NOTE}
       ${kpis([

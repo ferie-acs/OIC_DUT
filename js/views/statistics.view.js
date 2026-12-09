@@ -37,7 +37,7 @@ export function render(container, params = {}) {
   const sel = (id, label, list, current, all) => `<label class="plan-pill ${current ? 'is-set' : ''}"><span>${esc(label)}</span><select class="plan-pill-select" id="${id}"><option value="">${esc(all)}</option>${list.map((o) => `<option value="${esc(o.id)}" ${o.id === current ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select></label>`;
   container.innerHTML = `
     <div class="page-header">
-      <div><span class="overline">OIC · Pilotage</span><h1>Statistiques de la plateforme</h1><div class="subtitle">Tous les indicateurs, calculés à partir des données enregistrées. Filtrez par période et par acteur.</div></div>
+      <div><h1>Statistiques de la plateforme</h1><div class="subtitle">Tous les indicateurs, calculés à partir des données enregistrées. Filtrez par période et par acteur.</div></div>
       <button type="button" class="btn btn-secondary" id="st-export">${icon('download', { size: 15 })} Exporter l’onglet (CSV)</button>
     </div>
     <div class="page-header-rule"></div>

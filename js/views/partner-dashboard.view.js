@@ -32,7 +32,7 @@ export function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">Partenaire · ${escapeHtml(user.partnerName)}</span>
+        ${user.partnerName ? `<span class="page-context">${escapeHtml(user.partnerName)}</span>` : ''}
         <h1>Tableau de bord</h1>
         <div class="subtitle">Suivi de vos documents de transport et de la plage de numéros qui vous est attribuée.</div>
       </div>

@@ -21,7 +21,6 @@ export function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">OIC · Dashboard national</span>
         <h1>Vision nationale</h1>
         <div class="subtitle">Vision consolidée du transport routier de marchandises en Côte d’Ivoire.</div>
       </div>

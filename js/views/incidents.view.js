@@ -41,7 +41,6 @@ function renderList(container) {
   const antennaFilter = manage ? `<select class="select" id="f-antenna" aria-label="Filtrer par antenne">${options([['national', 'Niveau national'], ...S.antennaOptions().map((a) => [a.id, a.name])], '', 'Toutes les antennes')}</select>` : '';
   container.innerHTML = `
     ${pageHeader({
-      overline: manage ? (can(user, 'incidents.manage') ? 'OIC · Exploitation' : 'Direction générale · Consultation') : 'Assistance',
       title: 'Incidents de la plateforme',
       subtitle: manage && !can(user, 'incidents.manage')
         ? 'Vue nationale en lecture seule : état, gravité, responsable et délai de chaque incident. Le traitement reste confié à l’OIC et aux antennes.'

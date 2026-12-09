@@ -27,7 +27,7 @@ function renderList(container) {
   const antennaNames = [...new Set(rows.map((r) => r.antennaName))].sort((a, b) => a.localeCompare(b, 'fr'));
   container.innerHTML = `
     ${pageHeader({
-      overline: manage ? 'OIC · Pilotage' : `Antenne · ${antennaLabel(user.antennaId)}`,
+      context: manage ? '' : antennaLabel(user.antennaId),
       title: 'Remontées du terrain',
       subtitle: manage
         ? 'Besoins et difficultés signalés par les antennes. Répondez, rendez une décision, puis clôturez.'

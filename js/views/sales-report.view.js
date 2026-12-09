@@ -16,7 +16,7 @@ export function render(container) {
   const opts = filterOptions();
   const user = getCurrentUser();
   container.innerHTML = `
-    ${header(user.role === 'CASHIER' ? 'Caisse et comptabilité OIC' : 'OIC · Caisse', 'Rapport des ventes de références', 'Plages attribuées aux partenaires ou vendues aux transporteurs sur la période, aux montants figés lors de la vente.', `<button type="button" class="btn btn-secondary" id="sr-export">${icon('download', { size: 15 })} Exporter (CSV)</button>`)}
+    ${header('', 'Rapport des ventes de références', 'Plages attribuées aux partenaires ou vendues aux transporteurs sur la période, aux montants figés lors de la vente.', `<button type="button" class="btn btn-secondary" id="sr-export">${icon('download', { size: 15 })} Exporter (CSV)</button>`)}
     <div class="st-filters">
       ${pillDate('sr-from', 'Du', state.from)}${pillDate('sr-to', 'Au', state.to)}
       <div class="plan-nav st-presets"><button type="button" class="plan-nav-btn" data-days="30">30 j</button><button type="button" class="plan-nav-btn" data-days="90">90 j</button><button type="button" class="plan-nav-btn" data-days="365">12 mois</button><button type="button" class="plan-nav-btn" data-days="0">Tout</button></div>

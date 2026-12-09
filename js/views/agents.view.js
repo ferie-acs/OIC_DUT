@@ -23,7 +23,7 @@ function renderList(container) {
     const all = A.listAgents();
     const list = A.listAgents({ antennaId: state.antennaId, query: state.query });
     const notes = all.filter((a) => a.lastEvaluation).map((a) => a.lastEvaluation.note);
-    container.innerHTML = `${pageHeader({ overline: 'Direction générale · Ressources humaines', title: 'Agents', subtitle: 'Fiche de chaque agent : affectation, fonction, responsabilités et compte de la plateforme ; suivi de l’activité et évaluations périodiques.',
+    container.innerHTML = `${pageHeader({ title: 'Agents', subtitle: 'Fiche de chaque agent : affectation, fonction, responsabilités et compte de la plateforme ; suivi de l’activité et évaluations périodiques.',
         actions: allowed('agents.manage') ? `<button type="button" class="btn btn-primary" id="ag-new">${icon('plus', { size: 15 })} Nouvelle fiche agent</button>` : '' })}
       ${kpis([
         kpi('Agents', num(all.length), `${num(all.filter((a) => a.active !== false).length)} en poste`),

@@ -52,7 +52,6 @@ export function render(container, params) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">${editorLabel(dut)}</span>
         <h1>Nouveau DUT</h1>
         <div class="subtitle">Brouillon · ${escapeHtml(dut.guichet ? `pour ${dut.guichet.usagerName}` : dut.partnerName)}</div>
       </div>

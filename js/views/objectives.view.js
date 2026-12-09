@@ -25,7 +25,7 @@ function header(active, actions = '') {
   const items = isAntenna()
     ? [[`${b}/objectifs`, 'Mes objectifs', 'target'], [`${b}/actions`, 'Actions correctives', 'clipboardList']]
     : [[`${b}/objectifs`, 'Contrats d’objectifs', 'target'], [`${b}/actions`, 'Actions correctives', 'clipboardList'], [`${b}/indicateurs`, 'Indicateurs', 'barChart']];
-  return `${pageHeader({ overline: isAntenna() ? `Antenne · ${getCurrentUser().antennaName || ''}` : 'Direction générale · Objectifs', title: isAntenna() ? 'Objectifs de l’antenne' : 'Contrats d’objectifs',
+  return `${pageHeader({ context: isAntenna() ? getCurrentUser().antennaName || '' : '', title: isAntenna() ? 'Objectifs de l’antenne' : 'Contrats d’objectifs',
     subtitle: isAntenna() ? 'Les objectifs fixés à votre antenne : saisissez les résultats et suivez les actions correctives qui vous sont confiées.' : 'Définir les objectifs et leurs cibles, les attribuer aux antennes ou aux agents, les faire valider, puis suivre les résultats, les écarts et les actions correctives.', actions })}${tabs(items, active)}`;
 }
 

@@ -19,7 +19,7 @@ export function render(container) {
   if (!partners.some((p) => p.id === state.partnerId)) state.partnerId = partners[0]?.id || '';
   const isPartner = user.role === 'PARTNER_ADMIN';
   container.innerHTML = `
-    ${header(isPartner ? `Partenaire · ${user.partnerName || ''}` : user.role === 'CASHIER' ? 'Caisse et comptabilité OIC' : 'OIC · Contrôle', 'Rapprochement', 'Numéros achetés, DUT édités, préimprimés consommés et paiements, mis en regard sur une période. Les écarts sont signalés et peuvent être justifiés.', `<button type="button" class="btn btn-secondary" id="rc-export">${icon('download', { size: 15 })} Exporter les écarts (CSV)</button>`)}
+    ${header(isPartner ? user.partnerName || '' : '', 'Rapprochement', 'Numéros achetés, DUT édités, préimprimés consommés et paiements, mis en regard sur une période. Les écarts sont signalés et peuvent être justifiés.', `<button type="button" class="btn btn-secondary" id="rc-export">${icon('download', { size: 15 })} Exporter les écarts (CSV)</button>`)}
     <div class="st-filters">
       ${isPartner ? '' : pillSelect('rc-partner', 'Partenaire', partners, state.partnerId, null)}
       ${pillDate('rc-from', 'Du', state.from)}${pillDate('rc-to', 'Au', state.to)}

@@ -12,9 +12,9 @@ export const kpi = (label, value, hint = '', tone = 'navy', iconName = '') => `<
 
 export const badge = (tone, label) => `<span class="badge badge-${tone}"><span class="badge-dot"></span>${esc(label)}</span>`;
 
-export const header = (overline, title, subtitle, actions = '') => `
+export const header = (context, title, subtitle, actions = '') => `
   <div class="page-header">
-    <div><span class="overline">${esc(overline)}</span><h1>${esc(title)}</h1><div class="subtitle">${subtitle}</div></div>
+    <div>${context ? `<span class="page-context">${esc(context)}</span>` : ''}<h1>${esc(title)}</h1><div class="subtitle">${subtitle}</div></div>
     ${actions ? `<div class="row gap-2 d2-actions">${actions}</div>` : ''}
   </div>
   <div class="page-header-rule"></div>`;

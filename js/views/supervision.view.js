@@ -78,7 +78,7 @@ function renderOverview(container, actor) {
   const initials = (name) => String(name || '?').split(/\s+/).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
   container.innerHTML = `
     <div class="page-header">
-      <div><span class="overline">OIC · Supervision</span><h1>${esc(cfg.label)}</h1><div class="subtitle">${esc(ACTOR_INTRO[actor][1])} Cliquez sur une ligne pour ouvrir la fiche.</div></div>
+      <div><h1>${esc(cfg.label)}</h1><div class="subtitle">${esc(ACTOR_INTRO[actor][1])} Cliquez sur une ligne pour ouvrir la fiche.</div></div>
       <button type="button" class="btn btn-secondary" id="sup-export">${icon('download', { size: 15 })} Exporter (CSV)</button>
     </div>
     <div class="page-header-rule"></div>

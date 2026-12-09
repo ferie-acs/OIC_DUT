@@ -37,7 +37,7 @@ export function iconForLabel(text) {
 }
 
 function guessIcon(card) {
-  return iconForLabel((card.querySelector('h1, h2, h3, .kpi-label, .card-header, .chart-head, .overline, strong')?.textContent || card.textContent || '').trim());
+  return iconForLabel((card.querySelector('h1, h2, h3, .kpi-label, .card-header, .chart-head, .overline, .context-label, strong')?.textContent || card.textContent || '').trim());
 }
 
 export function decorateCard(card) {

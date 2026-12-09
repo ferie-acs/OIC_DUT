@@ -27,7 +27,7 @@ function renderList(container) {
   const byAntenna = national ? S.equipmentByAntenna() : [];
   container.innerHTML = `
     ${pageHeader({
-      overline: national ? 'OIC · Exploitation' : `Antenne · ${antennaLabel(user.antennaId)}`,
+      context: national ? '' : antennaLabel(user.antennaId),
       title: 'Équipements et mobilité',
       subtitle: national
         ? 'Matériel et moyens de mobilité recensés dans les antennes : état, affectation, pannes et dépannages.'

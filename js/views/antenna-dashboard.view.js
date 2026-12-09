@@ -18,7 +18,7 @@ export function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">Antenne · ${escapeHtml(user.antennaName)}</span>
+        ${user.antennaName ? `<span class="page-context">${escapeHtml(user.antennaName)}</span>` : ''}
         <h1>Tableau de bord</h1>
         <div class="subtitle">${escapeHtml(user.name)}</div>
       </div>

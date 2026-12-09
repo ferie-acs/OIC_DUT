@@ -21,7 +21,7 @@ function companyTabs(user, active) {
   if (can(user, 'fleet.declare')) items.push(['vehicules', 'Véhicules', '#/entreprise/vehicules', 'truck']);
   return tabsNav(items, active);
 }
-const header = (user, title, subtitle) => pageHeader({ overline: `${isTransporter(user) ? 'Transporteur' : 'Partenaire'} · Mon entreprise`, title, subtitle });
+const header = (user, title, subtitle) => pageHeader({ title, subtitle });
 
 // ------------------------------------------------------------------ Fiche
 export function renderCompany(root) {

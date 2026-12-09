@@ -21,7 +21,7 @@ export function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">Transporteur · ${escapeHtml(user.transporterName)}</span>
+        ${user.transporterName ? `<span class="page-context">${escapeHtml(user.transporterName)}</span>` : ''}
         <h1>Tableau de bord</h1>
         <div class="subtitle">Vos transports : déclarez chaque étape jusqu’à la livraison et signalez les incidents.</div>
       </div>

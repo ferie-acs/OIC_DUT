@@ -23,7 +23,7 @@ function renderList(container) {
   const rows = S.listThreads();
   container.innerHTML = `
     ${pageHeader({
-      overline: oic ? 'OIC · Partenaires' : `Partenaire · ${user.partnerName || ''}`,
+      context: oic ? '' : user.partnerName || '',
       title: oic ? 'Échanges avec les partenaires' : 'Échanges avec l’OIC',
       subtitle: oic
         ? 'Informez les partenaires des évolutions et décisions relatives au DUT, et répondez à leurs remontées. Chaque échange est rattaché au dossier d’un partenaire.'

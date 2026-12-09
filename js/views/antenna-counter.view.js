@@ -15,7 +15,7 @@ export function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">Antenne · ${escapeHtml(user.antennaName || '')}</span>
+        ${user.antennaName ? `<span class="page-context">${escapeHtml(user.antennaName)}</span>` : ''}
         <h1>Saisie au guichet</h1>
         <div class="subtitle">Établissez le DUT d’un usager qui se présente à l’antenne. Un autre agent le validera.</div>
       </div>

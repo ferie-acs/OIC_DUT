@@ -16,7 +16,7 @@ const filters = { status: '', kind: '', clientId: '', antennaId: '', from: '', t
 export function render(container) {
   const user = getCurrentUser();
   const opts = P.filterOptions();
-  const scopeLabel = user.role === 'ANTENNA_AGENT' ? `Antenne · ${user.antennaName || ''}` : user.role === 'CASHIER' ? 'Caisse et comptabilité OIC' : 'OIC · Caisse';
+  const scopeLabel = user.role === 'ANTENNA_AGENT' ? user.antennaName || '' : '';
   container.innerHTML = `
     ${header(scopeLabel, 'Encaissements', 'Achats de plages et frais DUT : encaissement au guichet ou paiement simulé, puis validation par une autre personne que celle qui a saisi.', `
       ${can(user, 'payments.record') ? `<button type="button" class="btn btn-secondary" id="pay-fees">${icon('receipt', { size: 15 })} Frais DUT au guichet</button>` : ''}

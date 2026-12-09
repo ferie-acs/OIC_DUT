@@ -35,7 +35,6 @@ function renderList(container, user) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">${user.role === 'OIC_ADMIN' ? 'OIC' : 'Partenaire'} · Ressources</span>
         <h1>Opérations &amp; plages de numéros</h1>
         <div class="subtitle">${escapeHtml(user.role === 'OIC_ADMIN' ? 'Demandes des partenaires · Attribution locale des plages' : user.partnerName)}</div>
       </div>

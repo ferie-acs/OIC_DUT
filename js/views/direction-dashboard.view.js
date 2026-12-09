@@ -67,7 +67,7 @@ export function render(container) {
   destroyCharts();
   let d;
   try { d = directionCharts({ periodKind }); } catch (err) {
-    container.innerHTML = `${pageHeader({ overline: 'Direction générale · Pilotage', title: 'Tableau de bord' })}<p class="priority-empty">${icon('info')} ${esc(err.message)}</p>`;
+    container.innerHTML = `${pageHeader({ title: 'Tableau de bord' })}<p class="priority-empty">${icon('info')} ${esc(err.message)}</p>`;
     return;
   }
   const s = d.synthese;
@@ -109,7 +109,6 @@ export function render(container) {
 
   container.innerHTML = `
     ${pageHeader({
-      overline: 'Direction générale · Pilotage',
       title: 'Tableau de bord',
       subtitle: `Vue nationale du réseau sur ${esc(periode)} : documents de transport, antennes, objectifs, exploitation, recettes et partenaires.`,
       actions: `<select class="select" id="dg-period" aria-label="Période des indicateurs">${Object.entries(SYNTHESIS_PERIODS).map(([k, l]) => `<option value="${k}" ${k === s.period.kind ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select><a class="btn btn-secondary" href="#/direction/antennes">${icon('barChart', { size: 15 })} Suivi des antennes</a>`,

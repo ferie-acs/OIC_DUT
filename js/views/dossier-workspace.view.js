@@ -20,7 +20,7 @@ function renderTransport(tab, dut, record, refresh) {
   const keys = Object.keys(workspace.STAGES);
   const current = keys.indexOf(record.stage);
   const next = keys[current + 1];
-  tab.insertAdjacentHTML('beforeend', `<div class="card workspace-card"><div class="row-between"><div><span class="overline">Suivi déclaré</span><h2>${esc(dut.trajet?.chargement?.ville || 'Origine à préciser')} → ${esc(dut.trajet?.dechargement?.ville || 'Destination à préciser')}</h2></div><span class="badge badge-accent">${workspace.STAGES[record.stage]}</span></div>
+  tab.insertAdjacentHTML('beforeend', `<div class="card workspace-card"><div class="row-between"><div><span class="context-label">Suivi déclaré</span><h2>${esc(dut.trajet?.chargement?.ville || 'Origine à préciser')} → ${esc(dut.trajet?.dechargement?.ville || 'Destination à préciser')}</h2></div><span class="badge badge-accent">${workspace.STAGES[record.stage]}</span></div>
   <p class="text-muted">${esc(dut.general?.transporterName || '')} · ${esc(dut.general?.immatriculation || '')} · ${esc([dut.general?.driverNom, dut.general?.driverPrenoms].filter(Boolean).join(' '))}</p>
   <p><a class="btn btn-secondary" href="#/planning">Voir le planning des trajets</a></p>${record.schedule ? `<p class="text-muted">Prévision opérationnelle : ${formatDateTime(record.schedule.start)} → ${formatDateTime(record.schedule.end)}</p>` : ''}
   <ol class="transport-steps">${keys.map((key, i) => `<li class="${i <= current ? 'complete' : ''}"><span>${i + 1}</span>${workspace.STAGES[key]}</li>`).join('')}</ol>

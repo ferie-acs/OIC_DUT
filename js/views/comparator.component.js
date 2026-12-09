@@ -22,7 +22,7 @@ export function mountComparator(container, type, { ids = [] } = {}) {
   let last = null;
 
   container.innerHTML = `
-    <div class="cmp-head"><div><span class="overline">Comparer</span><h2>Comparer des ${esc(t.label.toLowerCase())}</h2><p>Choisissez jusqu’à ${MAX} ${esc(t.label.toLowerCase())}, les indicateurs et la période ; les graphiques et le tableau se mettent à jour.</p></div><button type="button" class="btn btn-secondary btn-sm" id="cmp-export">${icon('download', { size: 14 })} Exporter (CSV)</button></div>
+    <div class="cmp-head"><div><h2>Comparer des ${esc(t.label.toLowerCase())}</h2><p>Choisissez jusqu’à ${MAX} ${esc(t.label.toLowerCase())}, les indicateurs et la période ; les graphiques et le tableau se mettent à jour.</p></div><button type="button" class="btn btn-secondary btn-sm" id="cmp-export">${icon('download', { size: 14 })} Exporter (CSV)</button></div>
     <div class="card cmp-builder">
       <div class="cmp-builder-row">
         <button type="button" class="cmp-block cmp-picker" data-open="entities"><span class="cmp-block-label">${icon('target', { size: 13 })} Entités <b id="cmp-ids-count"></b></span><span class="cmp-chips" id="cmp-ids-chips"></span></button>

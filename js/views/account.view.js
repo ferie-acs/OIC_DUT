@@ -106,7 +106,7 @@ export function renderInbox(container, params = {}) {
 export function renderProfile(root) {
   const me = myProfile();
   const scope = me.partnerName || me.antennaName || me.transporterName || 'National';
-  root.innerHTML = `${pageHeader({ overline: 'Mon compte', title: 'Mon profil', subtitle: 'Vos informations de contact et votre mot de passe.' })}
+  root.innerHTML = `${pageHeader({ title: 'Mon profil', subtitle: 'Vos informations de contact et votre mot de passe.' })}
     <div class="sup-grid">
       <div class="sup-main">
         <section class="card"><div class="card-header"><h3>Informations personnelles</h3></div>
@@ -147,7 +147,7 @@ export function renderProfile(root) {
 
 export function renderMyMessages(root) {
   const list = myMessages();
-  root.innerHTML = `${pageHeader({ overline: 'Mon compte', title: 'Mes messages', subtitle: 'Courriels et SMS que la plateforme vous a adressés.' })}
+  root.innerHTML = `${pageHeader({ title: 'Mes messages', subtitle: 'Courriels et SMS que la plateforme vous a adressés.' })}
     ${simulatedNote('Messages simulés : la plateforme de démonstration n’envoie aucun courriel ni SMS réel. Ils sont conservés ici.')}
     <div class="d1-inbox d1-inbox-wide">${list.length ? list.map(messageCard).join('') : empty('inbox', 'Aucun message', 'Les messages qui vous sont adressés apparaîtront ici.')}</div>`;
 }

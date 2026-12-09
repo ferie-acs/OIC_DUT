@@ -15,8 +15,8 @@ export function kpis(items) {
   }).join('')}</div>`;
 }
 
-export function pageHeader({ overline, title, subtitle = '', actions = '', back = null, badges = '' }) {
-  return `<div class="page-header"><div>${back ? `<a class="sup-back" href="#${back[0]}">${icon('chevronLeft', { size: 14 })} ${esc(back[1])}</a>` : `<span class="overline">${esc(overline)}</span>`}<h1>${esc(title)}</h1>${subtitle ? `<div class="subtitle">${subtitle}</div>` : ''}${badges ? `<div class="sup-badges">${badges}</div>` : ''}</div>${actions ? `<div class="row gap-2 d4-actions">${actions}</div>` : ''}</div><div class="page-header-rule"></div>`;
+export function pageHeader({ context = '', title, subtitle = '', actions = '', back = null, badges = '' }) {
+  return `<div class="page-header"><div>${back ? `<a class="sup-back" href="#${back[0]}">${icon('chevronLeft', { size: 14 })} ${esc(back[1])}</a>` : (context ? `<span class="page-context">${esc(context)}</span>` : '')}<h1>${esc(title)}</h1>${subtitle ? `<div class="subtitle">${subtitle}</div>` : ''}${badges ? `<div class="sup-badges">${badges}</div>` : ''}</div>${actions ? `<div class="row gap-2 d4-actions">${actions}</div>` : ''}</div><div class="page-header-rule"></div>`;
 }
 
 export const options = (entries, value = '', placeholder = null) => `${placeholder !== null ? `<option value="">${esc(placeholder)}</option>` : ''}${entries.map(([id, label]) => `<option value="${esc(id)}" ${id === value ? 'selected' : ''}>${esc(label)}</option>`).join('')}`;

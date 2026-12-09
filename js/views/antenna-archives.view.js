@@ -30,7 +30,7 @@ export function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">${isAntenna ? `Antenne · ${escapeHtml(user.antennaName || '')}` : 'OIC · Antennes'}</span>
+        ${isAntenna && user.antennaName ? `<span class="page-context">${escapeHtml(user.antennaName)}</span>` : ''}
         <h1>${isAntenna ? 'Contrôle et archives' : 'Archives des antennes'}</h1>
         <div class="subtitle">Chaque DUT édité est contrôlé puis classé sous une cote d’archive.</div>
       </div>

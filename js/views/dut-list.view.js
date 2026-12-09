@@ -31,7 +31,6 @@ export function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">Partenaire · Documents</span>
         <h1>Mes DUT</h1>
         <div class="subtitle">${escapeHtml(user.partnerName || '')}</div>
       </div>

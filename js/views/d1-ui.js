@@ -11,8 +11,8 @@ const ACCOUNT = { ACTIF: ['badge-success', 'Actif'], A_ACTIVER: ['badge-warning'
 export const accountBadge = (s) => `<span class="badge ${ACCOUNT[s]?.[0] || 'badge-neutral'}"><span class="badge-dot"></span>${ACCOUNT[s]?.[1] || esc(s)}</span>`;
 export const accountState = (u) => (u.active === false ? 'INACTIF' : u.activationPending ? 'A_ACTIVER' : 'ACTIF');
 
-export function pageHeader({ overline, title, subtitle = '', actions = '' }) {
-  return `<div class="page-header"><div><span class="overline">${esc(overline)}</span><h1>${esc(title)}</h1>${subtitle ? `<div class="subtitle">${subtitle}</div>` : ''}</div>${actions ? `<div class="row gap-2 d1-actions">${actions}</div>` : ''}</div><div class="page-header-rule"></div>`;
+export function pageHeader({ context = '', title, subtitle = '', actions = '' }) {
+  return `<div class="page-header"><div>${context ? `<span class="page-context">${esc(context)}</span>` : ''}<h1>${esc(title)}</h1>${subtitle ? `<div class="subtitle">${subtitle}</div>` : ''}</div>${actions ? `<div class="row gap-2 d1-actions">${actions}</div>` : ''}</div><div class="page-header-rule"></div>`;
 }
 
 export const tabsNav = (items, active) => `<div class="tabs-underline sup-tabs">${items.map(([key, label, href, ic, count]) => `<a class="tab-count-btn ${key === active ? 'active' : ''}" href="${href}">${ic ? icon(ic, { size: 15 }) : ''} ${esc(label)}${count ? ` <span class="badge badge-accent">${count}</span>` : ''}</a>`).join('')}</div>`;

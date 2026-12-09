@@ -57,7 +57,7 @@ function headerHtml() {
   const posts = listAntennas().map((a) => `<option value="${escapeHtml(a.id)}" ${a.id === settings.postId ? 'selected' : ''}>${escapeHtml(a.name)}</option>`).join('');
   return `
     <div class="card control-context">
-      <div class="control-context-head"><span class="overline">Réglages du poste</span><span class="control-pill ${online ? 'is-online' : 'is-offline'}"><i></i>${online ? 'En ligne' : `Hors ligne · liste à jour il y a ${ageLabel}`}</span></div>
+      <div class="control-context-head"><span class="context-label">Réglages du poste</span><span class="control-pill ${online ? 'is-online' : 'is-offline'}"><i></i>${online ? 'En ligne' : `Hors ligne · liste à jour il y a ${ageLabel}`}</span></div>
       <div class="control-context-grid">
         <label class="plan-pill"><span>${icon('map', { size: 14 })} Poste de contrôle</span><select class="plan-pill-select" id="control-post"><option value="">— choisir —</option>${posts}</select></label>
         <button type="button" class="btn btn-secondary" id="btn-geo">${icon('pin', { size: 15 })} Utiliser ma position</button>

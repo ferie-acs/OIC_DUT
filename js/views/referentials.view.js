@@ -28,7 +28,6 @@ export function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">Partenaire · Ressources</span>
         <h1>Référentiels</h1>
         <div class="subtitle">Transporteurs, véhicules, conducteurs, tiers et localités. Une fiche désactivée ou retirée n’est plus proposée à la saisie ; son historique est conservé.</div>
       </div>

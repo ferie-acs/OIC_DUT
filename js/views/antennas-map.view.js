@@ -19,7 +19,6 @@ export function render(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <span class="overline">Réseau OIC</span>
         <h1>Carte des antennes OIC</h1>
         <div class="subtitle">${antennas.length} antennes dans ${cities} localités. Cliquez sur une antenne pour la situer.</div>
       </div>

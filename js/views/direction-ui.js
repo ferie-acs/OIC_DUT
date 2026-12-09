@@ -15,9 +15,9 @@ export const withUnit = (v, unit) => (v == null ? '—' : `${num(v, Number.isInt
 export const pct = (v) => (v == null ? '—' : `${num(v, Number.isInteger(Number(v)) ? 0 : 1)} %`);
 export const dateOr = (iso) => (iso ? formatDate(iso) : '—');
 
-export function pageHeader({ overline, title, subtitle = '', back = null, badges = '', actions = '' }) {
+export function pageHeader({ context = '', title, subtitle = '', back = null, badges = '', actions = '' }) {
   return `<div class="page-header">
-      <div>${back ? `<a class="sup-back" href="#${esc(back.href)}">${icon('chevronLeft', { size: 14 })} ${esc(back.label)}</a>` : `<span class="overline">${esc(overline)}</span>`}<h1>${esc(title)}</h1>${subtitle ? `<div class="subtitle">${subtitle}</div>` : ''}${badges ? `<div class="sup-badges">${badges}</div>` : ''}</div>
+      <div>${back ? `<a class="sup-back" href="#${esc(back.href)}">${icon('chevronLeft', { size: 14 })} ${esc(back.label)}</a>` : (context ? `<span class="page-context">${esc(context)}</span>` : '')}<h1>${esc(title)}</h1>${subtitle ? `<div class="subtitle">${subtitle}</div>` : ''}${badges ? `<div class="sup-badges">${badges}</div>` : ''}</div>
       ${actions ? `<div class="row gap-2 d5-actions">${actions}</div>` : ''}
     </div>
     <div class="page-header-rule"></div>`;
