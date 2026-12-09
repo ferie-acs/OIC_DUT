@@ -360,7 +360,7 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .sup-sort::after{content:"";position:absolute;inset:-8px -4px}
 @media(max-width:700px){
   :where(.app-shell,body:has(.app-shell)>.modal-overlay) :where(.btn,.input,.select,select,.ss-trigger,
-    .plan-nav-btn,.plan-seg-btn,.tab-btn,.tab-count-btn,.ant-near,.explainer-chapter,.link-action,
+    .plan-nav-btn,.plan-seg-btn,.tab-btn,.tab-count-btn,.ant-near,.explainer-chapter,button.link-action,a.link-action,
     .plan-pill,.ac-urgent,.checkbox-row,
     input:is([type=text],[type=email],[type=password],[type=tel],[type=date],[type=search],[type=number])){min-height:44px}
   :where(.app-shell) :where(.icon-btn-ghost){min-width:44px;min-height:44px}
@@ -368,7 +368,8 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
   .app-shell .leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}
   .sup-sort::after{inset:-14px -4px}
   /* Minimums plus petits définis ailleurs pour le mobile, relevés à 44 px. */
-  .plan-controls .btn,.admin-tabs .btn{min-height:44px}
+  .plan-controls .btn,.admin-tabs .btn,.plan-nav-btn,.control-demo .plan-nav-btn,.plan-controls :is(.input,.select),
+  .select-wrap .select,:is(#derogation-form,#verify-print-form) :is(.select,.input){min-height:44px}
   /* Champs de recherche à conteneur : la cible est le conteneur bordé (46 px), que le champ remplit. */
   .app-shell :is(.header-search,.search-input,.ac-search,.plan-finder-search,.ant-search){min-height:46px;padding-block:0;align-items:stretch}
   .app-shell :is(.header-search,.search-input,.ac-search,.plan-finder-search,.ant-search) input{padding-block:0;align-self:stretch}
