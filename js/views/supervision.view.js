@@ -129,8 +129,9 @@ function renderOverview(container, actor) {
   table.addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr) open(tr); });
   table.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-id]'); if (tr) open(tr); } });
   container.querySelector('#sup-export').addEventListener('click', () => download(`supervision-${actor}-${new Date().toISOString().slice(0, 10)}.csv`, S.toCsv(rows.map((r) => ({ ...r, verdicts: r.verdicts ? `${r.verdicts.VERT}/${r.verdicts.ORANGE}/${r.verdicts.ROUGE}` : undefined })))));
-  // Comparateur intégré : pré-rempli avec les cinq premiers de l'indicateur principal.
-  const top5 = [...rows].sort((a, b) => (b[main] || 0) - (a[main] || 0)).slice(0, 5).map((r) => r.id);
+  // Comparateur intégré : pré-rempli avec les cinq premiers de l'indicateur principal, parmi les entités actives
+  // (comparer des lignes entièrement à zéro n'apprend rien ; on peut toujours les ajouter à la main).
+  const top5 = rows.filter(cfg.active).sort((a, b) => (b[main] || 0) - (a[main] || 0)).slice(0, 5).map((r) => r.id);
   mountComparator(container.querySelector('#sup-compare'), actor, { ids: top5 });
 }
 
