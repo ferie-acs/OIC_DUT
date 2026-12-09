@@ -24,15 +24,17 @@ jobs:
       # On publie tout le contenu suivi du depot (application, service worker,
       # pages annexes, docs, output, audio, video, tools, tests, scripts).
       # Restent hors du site : la configuration du depot (.github, .claude,
-      # .gitignore) et les dependances node_modules (liens symboliques refuses
-      # par Pages, reinstallables avec npm install).
+      # .gitignore) et les dependances node_modules (reinstallables avec
+      # npm install). Les liens symboliques, refuses par Pages, sont remplaces
+      # par une copie de leur cible.
       - name: Assemble le site
         run: |
           set -eu
-          mkdir -p _site
-          git archive HEAD | tar -x -C _site
-          rm -rf _site/.github _site/.claude _site/.gitignore
-          find _site -type d -name node_modules -prune -exec rm -rf {} +
+          mkdir -p _src
+          git archive HEAD | tar -x -C _src
+          rm -rf _src/.github _src/.claude _src/.gitignore
+          find _src -type d -name node_modules -prune -exec rm -rf {} +
+          cp -RL _src _site
           if [ -n "$(find _site -type l -print -quit)" ]; then
             echo "::error::Lien symbolique dans le site, refuse par GitHub Pages."
             exit 1
