@@ -322,3 +322,22 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .chart-total,.card-header>.badge:is(.badge-navy,.badge-neutral,.badge-info){padding:0;border-radius:0;background:none;box-shadow:none;color:var(--text-secondary);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none}
 .chart-total strong{color:var(--text)}
 .card-header>.badge:is(.badge-navy,.badge-neutral,.badge-info)>.badge-dot{display:none}
+.admin-panel>.badge.badge-accent{padding:0;border-radius:0;background:none;color:var(--text-secondary);font-size:12.5px;font-weight:500}
+.admin-panel>.badge.badge-accent>.badge-dot{display:none}
+/* Cartes de plage (fond bleu) : l'état normal en texte blanc à point vert, la pastille reste pour ce qui attend une décision. */
+.range-progress-card .badge:is(.badge-success,.badge-neutral,.badge-info,.badge-navy){padding:0;background:none;color:#fff;font-weight:600}
+.range-progress-card .badge.badge-success .badge-dot{background:#5BD38A}
+.range-progress-card .badge:is(.badge-neutral,.badge-info,.badge-navy) .badge-dot{background:#C6DAF1}
+
+/* ===== Lot 2 · Hiérarchie — moins de cadres =====
+   Un cadre par groupe et non plus un cadre par chiffre : les indicateurs voisins forment un seul bandeau,
+   les graphiques d'une même section un seul panneau, séparés par des filets fins (ombres de 1 px,
+   rognées au bord du conteneur : aucun bord coloré, aucun filet sur un seul côté du bloc).
+   Les blocs secondaires (listes de liens, résumés chiffrés) perdent leur cadre et se posent sur le fond de page ;
+   le cadre reste pour ce qui est un objet : tableau, courbe, cycle de traitement. */
+.main-content .kpi-grid,.main-content .charts-grid,.main-content .st-two,.main-content .admin-role-grid{gap:0;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--sh-1)}
+.main-content .kpi-grid>*,.main-content .charts-grid>*,.main-content .st-two>*,.main-content .admin-role-grid>*{min-width:0;border:0;border-radius:0;background:transparent;box-shadow:1px 0 0 var(--border),0 1px 0 var(--border);transform:none}
+.main-content .kpi-grid>*:hover,.main-content .charts-grid>*:hover,.main-content .st-two>*:hover,.main-content .admin-role-grid>*:hover{transform:none;box-shadow:1px 0 0 var(--border),0 1px 0 var(--border)}
+.main-content .kpi-grid>.kpi-trend-card:hover{background:var(--surface-2)}
+.main-content .kpi-grid>.kpi-trend-card:hover .kpi-compare{background:transparent}
+.main-content .ops-grid>.card:not(:has(.line-chart-wrap,.flow-summary,.table-wrap,table,canvas)){padding-left:0;padding-right:0;border-color:transparent;background:transparent;box-shadow:none}
