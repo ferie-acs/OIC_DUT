@@ -25,10 +25,10 @@
 .ss>.ss-trigger.plan-pill-select:focus-visible{outline:none}
 /* Liste ouverte : même anneau que le focus des champs de la charte. */
 .ss>.ss-trigger[aria-expanded="true"]:not(.plan-pill-select){
-  border-color:var(--navy-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--navy-2) 14%,transparent);
+  border-color:var(--navy-2);box-shadow:var(--sh-ring);
 }
 .plan-pill:has(.ss-trigger[aria-expanded="true"]){
-  border-color:var(--navy-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--navy-2) 14%,transparent);
+  border-color:var(--navy-2);box-shadow:var(--sh-ring);
 }
 /* Sélecteur de période des indicateurs (tableau de bord) : reprend le style de .ops-tools select. */
 .ops-tools .ss .ss-trigger{
@@ -50,7 +50,7 @@
 }
 .ss-search:focus-within{
   border-color:var(--navy-2);background:var(--surface);
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--navy-2) 14%,transparent);
+  box-shadow:var(--sh-ring);
 }
 .ss-search svg{flex:none;color:var(--navy-2)}
 .ss-search-input{

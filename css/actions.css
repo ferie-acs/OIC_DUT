@@ -7,7 +7,7 @@
 .ac-local svg{color:var(--success)}
 .ac-eyebrow{font-size:var(--fs-xs);font-weight:var(--fw-bold);letter-spacing:var(--ls-caps);color:var(--navy-3)}
 .ac-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:26px}
-.actions-page .ac-metric{padding:20px 22px;box-shadow:0 3px 12px var(--navy)03;overflow:hidden}
+.actions-page .ac-metric{padding:20px 22px;box-shadow:var(--sh-1);overflow:hidden}
 .ac-metric-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:var(--fw-semibold);font-size:var(--fs-base)}
 .ac-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:var(--r-lg)}
 .ac-icon.blue{background:var(--navy-soft);color:var(--navy-2)}.ac-icon.orange{background:var(--accent-soft);color:var(--warning)}.ac-icon.green{background:var(--success-soft);color:var(--success)}

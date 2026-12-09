@@ -120,7 +120,7 @@ h1.page-title{display:flex;align-items:center;gap:12px;margin:0;font-size:var(--
 .dash-welcome p,.ac-hero p{margin:12px 0 18px;max-width:440px;font-size:var(--fs-md);line-height:1.65;color:var(--text-secondary)}
 .ac-hero p strong{color:var(--figure)}
 .dash-welcome>img,.ac-hero>img{position:absolute;top:0;right:0;bottom:0;width:54%;height:100%;object-fit:cover;object-position:center 58%;opacity:1;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}
-.ac-hero-link{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid var(--accent);border-radius:var(--r-control);background:var(--accent);color:#fff;font-size:var(--fs-base);font-weight:var(--fw-bold);box-shadow:0 6px 16px rgba(241,125,12,.28)}
+.ac-hero-link{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid var(--accent);border-radius:var(--r-control);background:var(--accent);color:#fff;font-size:var(--fs-base);font-weight:var(--fw-bold);box-shadow:none}
 .ac-hero-link:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
 :root[data-theme="dark"] .dash-welcome h2,:root[data-theme="dark"] .ac-hero h2{color:var(--text)}
 :root[data-theme="dark"] .ac-hero-link{color:#1A1208}
