@@ -276,3 +276,8 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
    garde le filigrane (posé à 54 px du haut, 84 px de côté) entièrement dans la carte. */
 .kpi-trend-card.kpi-no-trend{min-height:148px;padding-bottom:20px}
 @media(max-width:700px){.kpi-trend-card.kpi-no-trend{min-height:118px;padding-bottom:16px}}
+/* Notifications brèves : la zone qui les porte ne capte pas les clics destinés à la page ; seul le message en
+   reçoit. Largeur bornée pour couvrir le moins de contenu possible. */
+.toast-region{pointer-events:none;max-width:min(400px,calc(100vw - 2 * var(--s4)))}
+.toast{pointer-events:auto;min-width:0;max-width:100%}
+@media(max-width:700px){.toast-region{max-width:none}}

@@ -11,6 +11,10 @@ function region() {
 }
 
 const TOAST_ICONS = { success: 'checkCircle', error: 'xCircle', warning: 'alertTriangle', info: 'info' };
+// Durée d'affichage : une confirmation (succès, information) se lit en un coup d'œil et s'efface vite pour ne
+// pas masquer la page ; une erreur ou un avertissement reste plus longtemps. Le survol suspend la fermeture.
+const TOAST_DURATION_MS = { success: 3500, info: 3500, warning: 6000, error: 6000 };
+const TOAST_RESUME_MS = 2000;
 
 export function toast({ type = 'info', title, desc = '' } = {}) {
   const node = el(`
@@ -28,9 +32,9 @@ export function toast({ type = 'info', title, desc = '' } = {}) {
 
   const dismiss = () => { node.style.opacity = '0'; setTimeout(() => node.remove(), 150); };
   node.querySelector('.toast-close').addEventListener('click', dismiss);
-  let timer = setTimeout(dismiss, 5000);
+  let timer = setTimeout(dismiss, TOAST_DURATION_MS[type] ?? TOAST_DURATION_MS.info);
   node.addEventListener('mouseenter', () => clearTimeout(timer));
-  node.addEventListener('mouseleave', () => { timer = setTimeout(dismiss, 2500); });
+  node.addEventListener('mouseleave', () => { clearTimeout(timer); timer = setTimeout(dismiss, TOAST_RESUME_MS); });
 
   region().appendChild(node);
 }
