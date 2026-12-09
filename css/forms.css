@@ -52,7 +52,7 @@ textarea.textarea{resize:vertical;min-height:80px}
   position:absolute;inset:0;background:var(--border-strong);border-radius:var(--r-pill);transition:background .15s;
 }
 .toggle .thumb{
-  position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;
+  position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:var(--r-pill);
   background:#fff;transition:transform .15s;
 }
 .toggle input:checked + .track{background:var(--accent)}

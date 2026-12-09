@@ -32,7 +32,7 @@
 }
 /* Sélecteur de période des indicateurs (tableau de bord) : reprend le style de .ops-tools select. */
 .ops-tools .ss .ss-trigger{
-  font:var(--fs-sm) var(--font);min-height:0;padding:9px 34px 9px 16px;border-radius:7px;
+  font:var(--fs-sm) var(--font);min-height:0;padding:9px 34px 9px 16px;border-radius:var(--r-md);
   color:var(--text);border:1px solid var(--border);background:var(--surface);
 }
 @media(max-width:700px){.ops-tools .ss{flex:1}}
@@ -40,12 +40,12 @@
 /* ===== Panneau : recherche en tête, puis liste filtrée ===== */
 .ss-panel{
   position:fixed;z-index:150;display:flex;flex-direction:column;gap:6px;padding:6px;
-  background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--sh-3);
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-3);
   font-family:var(--font);color:var(--text);max-width:calc(100vw - 16px);box-sizing:border-box;
 }
 .ss-search{
   display:flex;align-items:center;gap:8px;flex:none;min-height:40px;padding:0 12px;
-  background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:var(--text-muted);
+  background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);color:var(--text-muted);
   transition:border-color .15s,box-shadow .15s,background .15s;
 }
 .ss-search:focus-within{
@@ -61,7 +61,7 @@
 .ss-list,.ss-list ul{list-style:none;margin:0;padding:0}
 .ss-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .ss-option{
-  display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;cursor:pointer;
+  display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:var(--r-md);cursor:pointer;
   font-size:var(--fs-base);font-weight:var(--fw-regular);line-height:1.35;color:var(--text);
 }
 .ss-option .ss-check{flex:none;width:16px;height:16px;color:var(--navy-2);visibility:hidden}

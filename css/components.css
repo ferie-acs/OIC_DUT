@@ -32,7 +32,7 @@
   letter-spacing:var(--ls-caps);text-transform:uppercase;
   padding:4px 10px;border-radius:var(--r-sm);white-space:nowrap;
 }
-.badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+.badge-dot{width:5px;height:5px;border-radius:var(--r-pill);background:currentColor;flex:none}
 .badge-neutral{color:var(--text-secondary);background:var(--surface-sunken)}
 .badge-info{color:var(--text-secondary);background:var(--surface-sunken)}
 .badge-success{color:var(--success);background:var(--success-soft)}
@@ -155,7 +155,7 @@
 .modal-icon svg{width:19px;height:19px}
 .modal-close{
   position:absolute;top:var(--s4);right:var(--s4);background:transparent;border:none;cursor:pointer;
-  color:var(--text-muted);padding:8px;border-radius:50%;display:flex;
+  color:var(--text-muted);padding:8px;border-radius:var(--r-pill);display:flex;
 }
 .modal-close:hover{color:var(--text)}
 .modal-card{position:relative}
@@ -210,7 +210,7 @@
 }
 .timeline-item:last-child::before{display:none}
 .timeline-dot{
-  width:9px;height:9px;border-radius:50%;background:var(--border-strong);
+  width:9px;height:9px;border-radius:var(--r-pill);background:var(--border-strong);
   flex:none;z-index:1;margin-top:5px;
 }
 .timeline-dot.done{background:var(--success)}
