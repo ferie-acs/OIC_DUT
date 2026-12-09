@@ -115,7 +115,7 @@ const TOOLTIP = {
 function barColors(ctx, count, maxIndex, horizontal) {
   return (c) => {
     const { chart, dataIndex } = c; const area = chart.chartArea; if (!area) return '#0E56A4';
-    if (dataIndex === maxIndex) return '#F17D0C';
+    if (dataIndex === maxIndex) return cssColor('--navy'); // la plus forte : bleu marine du thème, l'orange reste réservé à l'action
     const g = horizontal ? chart.ctx.createLinearGradient(area.left, 0, area.right, 0) : chart.ctx.createLinearGradient(0, area.bottom, 0, area.top);
     g.addColorStop(0, '#0E56A4'); g.addColorStop(1, '#5B95D6');
     return g;
