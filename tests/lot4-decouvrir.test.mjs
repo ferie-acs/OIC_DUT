@@ -21,4 +21,15 @@ for (const id of voicedSceneIds(manifest)) {
   assert.ok(existsSync(`audio/explainer/${id}.m4a`), `${path} annonce la voix de la scène ${id}, mais audio/explainer/${id}.m4a est absent`);
 }
 
-console.log(`Lot 4 : Découvrir ne demande que les voix présentes (${voicedSceneIds(manifest).size} piste(s) au manifeste).`);
+// Titre de page : la scène laisse la place au titre et aux contrôles, sans changer le cas sans réserve.
+const { applyStageScale } = await import('../js/views/decouvrir.view.js');
+const viewportOf = (width) => ({ clientWidth: width, style: { setProperty() {} } });
+const win = { innerHeight: 900 };
+assert.equal(applyStageScale(viewportOf(1920), win), applyStageScale(viewportOf(1920), win, 0), 'sans réserve : calcul d’origine');
+assert.equal(applyStageScale(viewportOf(1920), win), (900 * 0.72) / 1080, 'sans réserve : 72 % de la fenêtre');
+assert.equal(applyStageScale(viewportOf(1920), win, 400), 500 / 1080, 'réserve de 400 px : la scène prend les 500 px restants');
+assert.equal(applyStageScale(viewportOf(1920), win, 100), (900 * 0.72) / 1080, 'petite réserve : le plafond de 72 % reste la règle');
+assert.equal(applyStageScale(viewportOf(600), win, 400), 600 / 1920, 'scène limitée par la largeur : la réserve n’y change rien');
+assert.ok(applyStageScale(viewportOf(1920), win, 5000) > 0, 'réserve plus haute que la fenêtre : échelle plancher, jamais nulle');
+
+console.log(`Lot 4 : Découvrir ne demande que les voix présentes (${voicedSceneIds(manifest).size} piste(s) au manifeste), scène ajustée au titre de page.`);

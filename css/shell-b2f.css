@@ -268,3 +268,6 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .plan-pill:has(.df-text[aria-invalid="true"]){border-color:var(--error)}
 /* Le champ visible dans une pilule n'est pas un bouton : le pointeur de texte suffit. */
 .plan-pill:has(.df){cursor:text}
+
+/* ===== Lot 4 : page Découvrir, titre de page au gabarit commun ===== */
+.explainer-header{margin-bottom:16px}

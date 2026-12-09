@@ -23,6 +23,8 @@ import { escapeHtml } from '../core/utils.js';
 const MIN_SCALE = 0.05;
 /** Part de la hauteur de fenêtre laissée à la scène ; le reste va aux contrôles. */
 const VIEWPORT_HEIGHT_RATIO = 0.72;
+/** Espace entre la scène et les contrôles (gap de .explainer), repris sous les contrôles. */
+const CONTROLS_GAP_PX = 16;
 /** Au-delà de ce décalage, on recale la piste de voix sur l'horloge. */
 const VOICE_RESYNC_MS = 300;
 
@@ -42,10 +44,16 @@ export function computeStageScale(containerWidth, containerHeight) {
  * lire rendait la sortie dépendante de l'entrée et faisait décroître l'échelle à
  * chaque redimensionnement, sans retour possible, jusqu'à la vignette.
  */
-export function applyStageScale(viewport, win) {
-  const available = Number(win && win.innerHeight) > 0
-    ? win.innerHeight * VIEWPORT_HEIGHT_RATIO
-    : storyboard.height;
+export function applyStageScale(viewport, win, reserved = 0) {
+  // `reserved` : hauteur de tout ce qui n'est pas la scène (barre, titre de page au-dessus,
+  // contrôles en dessous). La scène ne prend alors que la place restante, pour que les
+  // contrôles restent visibles sans défilement. Ces hauteurs ne dépendent pas de l'échelle.
+  const height = Number(win && win.innerHeight);
+  let available = storyboard.height;
+  if (height > 0) {
+    available = height * VIEWPORT_HEIGHT_RATIO;
+    if (Number(reserved) > 0) available = Math.max(Math.min(available, height - Number(reserved)), 1);
+  }
   const scale = computeStageScale(viewport.clientWidth, available);
   viewport.style.setProperty('--stage-scale', String(scale));
   return scale;
@@ -120,7 +128,14 @@ function shell(chapters, options, currentId) {
       ${c.number}. ${escapeHtml(c.title)}
     </button>`).join('');
 
+  // Titre de page commun : layout.js (watchPageHeading) y ajoute l'illustration et le sur-titre.
   return `
+    <div class="page-header explainer-header">
+      <div>
+        <h1>Comment fonctionne le DUT</h1>
+        <div class="subtitle">Le parcours d’un Document Unique de Transport en ${chapters.length} chapitres animés et sous-titrés.</div>
+      </div>
+    </div>
     <div class="explainer${options.render ? ' is-render' : ''}">
       <div class="explainer-viewport">
         <!-- La scène est retirée de l'arbre d'accessibilité : sinon un lecteur
@@ -226,6 +241,11 @@ export async function render(container, params = {}) {
   const toggle = container.querySelector('[data-action="toggle"]');
   const seekBar = container.querySelector('.explainer-seek');
   const clockLabel = container.querySelector('.explainer-time');
+  const controls = container.querySelector('.explainer-controls');
+  // Place prise hors de la scène, mesurée à chaque redimensionnement (titre et contrôles changent de
+  // hauteur en passant à la ligne) : haut de la scène dans la page, puis contrôles et leurs marges.
+  const reservedSpace = () => viewport.getBoundingClientRect().top + window.scrollY
+    + (controls ? controls.offsetHeight : 0) + 2 * CONTROLS_GAP_PX;
 
   // Les durées mesurées pilotent la lecture quand elles existent. Un fichier
   // absent, partiel ou illisible n'est pas une erreur : on retombe sur les
@@ -309,7 +329,7 @@ export async function render(container, params = {}) {
     delete container.__explainerDispose;
   }
 
-  function onResize() { applyStageScale(viewport, window); }
+  function onResize() { applyStageScale(viewport, window, reservedSpace()); }
   function onHashChange() {
     // Quitter la vue : on enregistre la position puis on démonte.
     if (!window.location.hash.startsWith('#/decouvrir')) { persist(); dispose(); }
@@ -327,7 +347,7 @@ export async function render(container, params = {}) {
     document.body.appendChild(stage);
   } else {
     window.addEventListener('resize', onResize);
-    applyStageScale(viewport, window);
+    applyStageScale(viewport, window, reservedSpace());
   }
 
   // Reprise : la position enregistrée n'est restituée que pour le chapitre où
