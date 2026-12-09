@@ -14,6 +14,37 @@ const fmt = (v, unit) => `${formatNumber(v, Number.isInteger(v) ? 0 : 1)}${unit 
 // Graduations au format français (espace des milliers) ; au-delà du million, valeur abrégée (« 1,5 M F »).
 const tick = (v, unit) => (Math.abs(v) >= 1e6 ? `${formatNumber(v / 1e6, 1)} M${unit ? ` ${unit}` : ''}` : fmt(Number(v), unit));
 
+// Responsivité : sous 1280 px de fenêtre (seuil commun avec js/core/responsive.js), un graphique étroit
+// (téléphone, tablette, colonne) adapte ses libellés au lieu de les couper. Au bureau, rendu inchangé.
+const DESKTOP_MIN = 1280;
+const legendSide = (width) => (typeof window !== 'undefined' && window.innerWidth < DESKTOP_MIN && width < 300 ? 'bottom' : 'right');
+const narrowChart = (chart, max = 480) => typeof window !== 'undefined' && window.innerWidth < DESKTOP_MIN && (chart?.width || 0) < max;
+
+/**
+ * Libellé d'axe sur deux lignes au plus (coupure entre les mots), chaque ligne limitée à `max` caractères ;
+ * au-delà, points de suspension sur la dernière. Rend une chaîne si elle tient sur une ligne, sinon un tableau
+ * (Chart.js affiche un tableau de chaînes sur plusieurs lignes).
+ */
+export function wrapLabel(label, max = 14, maxLines = 2) {
+  const text = String(label ?? '').replace(/\s+/g, ' ').trim();
+  if (text.length <= max) return text;
+  const lines = []; let line = '';
+  for (const word of text.split(' ')) {
+    const next = line ? `${line} ${word}` : word;
+    if (next.length <= max || !line) { line = next; continue; }
+    lines.push(line);
+    line = word;
+  }
+  if (line) lines.push(line);
+  const cut = (l) => (l.length > max ? `${l.slice(0, max - 1)}…` : l);
+  const shown = lines.slice(0, maxLines).map(cut);
+  if (lines.length > maxLines) {
+    const last = lines[maxLines - 1];
+    shown[maxLines - 1] = last.length < max ? `${last}…` : `${last.slice(0, max - 1)}…`;
+  }
+  return shown.length === 1 ? shown[0] : shown;
+}
+
 /** Couleur d'une variable de la charte (ex. « --success ») : les graphiques n'utilisent que les couleurs déclarées. */
 export function cssColor(name) {
   try { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || PALETTE[0]; } catch { return PALETTE[0]; }
@@ -73,7 +104,7 @@ export function barChart(canvas, labels, values, { horizontal = false, unit = ''
   const crowded = tickEvery ? false : rotate ?? (!horizontal && names.length > 4);
   const valueAxis = { beginAtZero: true, ...(max != null ? { max } : {}), grid: { color: cssColor('--border-hairline'), drawTicks: false }, border: { display: false, dash: [4, 4] }, ticks: { font: FONT, color: cssColor('--text-muted'), precision: 0, maxTicksLimit: 5, padding: 6, callback: (v) => tick(v, unit) } };
   const stack = !!stacked && !grouped;
-  const labelAxis = { grid: { display: false }, border: { display: false }, ticks: { font: FONT, color: cssColor('--text-secondary'), autoSkip: false, maxRotation: crowded ? 38 : 0, minRotation: crowded ? 38 : 0, callback(v, i) { if (tickEvery && i % tickEvery) return ''; const l = this.getLabelForValue(v); return l.length > labelMax ? `${l.slice(0, labelMax - 1)}…` : l; } } };
+  const labelAxis = { grid: { display: false }, border: { display: false }, ticks: { font: FONT, color: cssColor('--text-secondary'), autoSkip: false, maxRotation: crowded ? 38 : 0, minRotation: crowded ? 38 : 0, callback(v, i) { if (tickEvery && i % tickEvery) return ''; const l = this.getLabelForValue(v); if (horizontal && narrowChart(this.chart)) return wrapLabel(l, labelMax); return l.length > labelMax ? `${l.slice(0, labelMax - 1)}…` : l; } } };
   const datasets = stacked
     ? stacked.map((s, i) => ({ label: s.label, data: names.map((n) => Number(s.values[labels.indexOf(n)]) || 0), backgroundColor: s.color || PALETTE[i], borderRadius: grouped ? (horizontal ? { topRight: 4, bottomRight: 4 } : { topLeft: 4, topRight: 4 }) : 6, borderSkipped: false, maxBarThickness: grouped ? 22 : 30, ...(grouped ? { barPercentage: 0.9, categoryPercentage: 0.7 } : {}) }))
     : [{ data, backgroundColor: colors ? names.map((n) => colors[labels.indexOf(n)] || PALETTE[0]) : gradient(horizontal, maxIndex, highlight), hoverBackgroundColor: colors ? undefined : '#0B3D6F', borderRadius: horizontal ? { topRight: 8, bottomRight: 8 } : { topLeft: 8, topRight: 8 }, borderSkipped: false, barPercentage: 0.62, categoryPercentage: 0.7, maxBarThickness: 34 }];
@@ -135,7 +166,10 @@ export function doughnutChart(canvas, labels, values, { unit = '', colors = null
   const total = values.reduce((a, b) => a + (Number(b) || 0), 0) || 1;
   return new window.Chart(ctx, {
     type: 'doughnut', data: { labels, datasets: [{ data: values, backgroundColor: labels.map((_, i) => colors?.[i] || PALETTE[i % PALETTE.length]), borderColor: cssColor('--surface'), borderWidth: 3, hoverOffset: 6 }] },
-    options: { maintainAspectRatio: false, responsive: true, cutout: '68%', animation: anim(), layout: { padding: 4 }, plugins: { legend: { position: 'right', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'circle', padding: 10, font: FONT, color: cssColor('--text-secondary') } }, tooltip: { ...TOOLTIP, callbacks: { label: (c) => `${fmt(c.parsed, unit)} · ${Math.round((c.parsed / total) * 100)} %` } } } },
+    // Conteneur étroit (sous 300 px, hors bureau) : légende sous l'anneau, sinon elle l'écrase.
+    options: { maintainAspectRatio: false, responsive: true, cutout: '68%', animation: anim(), layout: { padding: 4 },
+      onResize: (chart, size) => { const pos = legendSide(size.width); if (chart.options.plugins.legend.position !== pos) { chart.options.plugins.legend.position = pos; chart.update('none'); } },
+      plugins: { legend: { position: legendSide(ctx.parentElement?.clientWidth || 999), labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'circle', padding: 10, font: FONT, color: cssColor('--text-secondary') } }, tooltip: { ...TOOLTIP, callbacks: { label: (c) => `${fmt(c.parsed, unit)} · ${Math.round((c.parsed / total) * 100)} %` } } } },
   });
 }
 
