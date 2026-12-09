@@ -341,4 +341,6 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .main-content .kpi-grid>*:hover,.main-content .charts-grid>*:hover,.main-content .st-two>*:hover,.main-content .admin-role-grid>*:hover{transform:none;box-shadow:1px 0 0 var(--border),0 1px 0 var(--border)}
 .main-content .kpi-grid>.kpi-trend-card:hover{background:var(--surface-2)}
 .main-content .kpi-grid>.kpi-trend-card:hover .kpi-compare{background:transparent}
+/* Cellules sans courbe : la hauteur minimale prévue pour la courbe disparaît, le bandeau reste compact. */
+.main-content .kpi-grid>.kpi-card:not(.kpi-trend-card){min-height:0;padding-bottom:18px}
 .main-content .ops-grid>.card:not(:has(.line-chart-wrap,.flow-summary,.table-wrap,table,canvas)){padding-left:0;padding-right:0;border-color:transparent;background:transparent;box-shadow:none}
