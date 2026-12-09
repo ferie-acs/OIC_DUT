@@ -8,7 +8,7 @@
 }
 .sidebar{
   grid-area:sidebar;
-  background:var(--navy);
+  background:var(--navy-fill);
   color:var(--navy-ink);
   display:flex;
   flex-direction:column;
@@ -119,7 +119,7 @@
 /* ===== Auth / login split-screen ===== */
 .auth-page{min-height:100vh;display:flex;background:var(--bg)}
 .auth-brand-panel{
-  width:620px;flex:none;background:var(--navy);color:var(--text-on-accent);
+  width:620px;flex:none;background:var(--navy-fill);color:var(--text-on-accent);
   display:flex;flex-direction:column;justify-content:space-between;padding:48px;position:relative;overflow:hidden;
 }
 .auth-brand-panel .armoiries{width:76px;height:auto;opacity:.95;margin-bottom:var(--s4)}
@@ -155,7 +155,7 @@
 /* ===== Mobile / kiosque contrôle ===== */
 .control-page{min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
 .control-topbar{
-  background:var(--navy);color:var(--text-on-accent);padding:14px 24px;
+  background:var(--navy-fill);color:var(--text-on-accent);padding:14px 24px;
   display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;
 }
 .control-topbar strong{font-family:var(--font-serif);font-size:var(--fs-lg);font-weight:var(--fw-semibold)}

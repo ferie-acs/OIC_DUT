@@ -186,7 +186,7 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 @container (min-width:560px){.chart-labels span{top:var(--label-top-wide)}}
 
 /* ===== Carte « Vos ressources » : bleu de marque fixe, lisible dans les deux thèmes ===== */
-.actions-page .ac-resource{background:var(--navy)}
+.actions-page .ac-resource{background:var(--navy-fill)}
 :root[data-theme="dark"] .actions-page .ac-resource{background:var(--navy-soft)}
 .actions-page .ac-resource>p{color:#C6DAF1}
 :root[data-theme="dark"] .actions-page .ac-resource{box-shadow:none;border:1px solid var(--border)}
@@ -379,3 +379,28 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
   /* Les actions de ligne prennent 44 px : le nom du site passe à la ligne au lieu d'être tronqué. */
   .ant-body strong{white-space:normal;overflow-wrap:anywhere}
 }
+
+/* ===== Revue visuelle de toutes les vues : corrections =====
+   Thème sombre : le bleu marine servait à la fois de fond et de couleur de texte. En texte il ne
+   tenait pas le contraste (2,4 à 3,4 pour 1). Le texte passe sur un bleu clair, les aplats gardent
+   leur bleu via --navy-fill. */
+:root{--navy-fill:var(--navy)}
+/* Texte discret (légendes, en-têtes de tableau) : 3,4 pour 1 en clair, relevé à 4,6. */
+:root:not([data-theme="dark"]){--text-muted:#66788F}
+:root[data-theme="dark"]{--navy-fill:#2E6FB5;--navy:#8FC0F0}
+:root[data-theme="dark"] .admin-tabs .btn-primary{color:var(--text)}
+:root[data-theme="dark"] :is(.btn-danger,.ac-priority,.plan-today span){color:#1A1208}
+:root[data-theme="dark"] .control-body .btn-danger{color:var(--error)}
+:root[data-theme="dark"] .ant-map-legend{color:#33465F}
+/* Plaque réduite : garde sa largeur propre dans une grille ou une colonne étirée. */
+.plate.plate-sm{width:fit-content;justify-self:start;align-self:center}
+td>.plate.plate-sm+small{display:block;margin:4px 0 0}
+/* Fiche DUT : la mention passe sous le code QR au lieu de s'y superposer. */
+.dd-qr #qr-holder{flex-direction:column;align-items:center}
+/* Deux tableaux qui se suivent ne se touchent plus. */
+.sup-table-card+.sup-table-card{margin-top:16px}
+/* Filtre renseigné : bleu (état), l'orange reste aux actions. */
+.plan-pill.is-set{border-color:var(--navy-2);background:var(--navy-soft)}
+.plan-pill.is-set>span,.plan-pill.is-set>span svg{color:var(--navy)}
+/* Compteurs de l'administration : chiffres dans la couleur des autres indicateurs. */
+.admin-stats .card strong{color:var(--figure,var(--navy))}

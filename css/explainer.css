@@ -633,7 +633,7 @@
 }
 
 .sc-callout[data-tone='warning'] { background: var(--warning); color: var(--text); }
-.sc-callout[data-tone='info'] { background: var(--navy); }
+.sc-callout[data-tone='info'] { background: var(--navy-fill); }
 .sc-callout[data-tone='neutral'] { background: var(--surface); color: var(--text); border: 2px solid var(--border-strong); }
 
 /* Frise verticale : pastille verte, trait de liaison, libelle. Reprend la
@@ -835,7 +835,7 @@
 
 .explainer-chapter[aria-current='true'] {
   color: var(--text-on-accent);
-  background: var(--navy);
+  background: var(--navy-fill);
   border-color: var(--navy);
 }
 
