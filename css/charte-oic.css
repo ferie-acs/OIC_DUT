@@ -36,7 +36,7 @@ h1,h2{color:var(--navy)}
 .btn-lg{font-size:var(--fs-md)}
 .badge{font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:0}
 .kpi-label{font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text-secondary)}
-.kpi-value{font-size:clamp(var(--fs-xl),1.8vw,var(--fs-2xl));font-weight:var(--fw-bold);letter-spacing:var(--ls-snug)}
+.kpi-value{font-size:clamp(var(--fs-xl),1.8vw,var(--fs-2xl));font-weight:var(--fw-bold);letter-spacing:var(--ls-tight)}
 .kpi-change{font-size:var(--fs-xs);font-weight:var(--fw-semibold)}
 .kpi-card .badge{font-size:var(--fs-xs);font-weight:var(--fw-regular)}
 .kpi-chart-caption{font-size:var(--fs-xs);font-weight:var(--fw-regular)}
@@ -884,7 +884,7 @@ th.is-sorted .sup-sort{color:var(--navy)}
 .cmp-builder>.card-watermark,.sup-table-card>.card-watermark{display:none}
 .cmp-score{border-top:1px solid var(--border)!important;border-radius:var(--r-lg);padding:16px 18px}
 .cmp-score.is-leader{border-color:var(--accent-soft-border)!important;background:var(--surface)}
-.cmp-score-head i{width:14px;height:14px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.cmp-score-head i{width:14px;height:14px}
 .cmp-picker{background:var(--surface);border-color:var(--border)}
 .cmp-picker:hover{border-color:var(--navy-ink);background:var(--surface-2)}
 .cmp-picker.is-open{border-color:var(--navy-2);background:var(--navy-soft);box-shadow:none}
