@@ -22,3 +22,13 @@ console.log('Assertions réussies : périodes, tonnage, délais, priorités, pé
 
 assert.ok(insightsCsv(computeInsights(docs,30,now),30).includes('"Tonnage DUT validés";"20"'));
 assert.ok(insightsCsv({...empty,corridors:[{name:'=1+1',tonnes:1,count:1}]},0).includes("'=1+1"));
+
+// Variation des cartes d'indicateurs : 30 derniers jours contre les 30 précédents, sans jamais inventer de pourcentage.
+const { periodTrend } = await import('../js/services/insights.service.js');
+const at = (daysAgo) => ({ createdAt: new Date(now.getTime() - daysAgo * 86400000).toISOString() });
+assert.deepEqual(periodTrend([at(1), at(10), at(29), at(31), at(45)], 30, now), { current: 3, previous: 2, change: 50 });
+assert.deepEqual(periodTrend([at(40), at(50)], 30, now), { current: 0, previous: 2, change: -100 });
+assert.deepEqual(periodTrend([at(2)], 30, now), { current: 1, previous: 0, change: null }); // pas de base : « Nouveau », aucun pourcentage
+assert.deepEqual(periodTrend([], 30, now), { current: 0, previous: 0, change: null });
+assert.deepEqual(periodTrend([at(61), at(-1), { createdAt: 'date illisible' }, {}], 30, now), { current: 0, previous: 0, change: null }); // hors fenêtre, futur, dates invalides
+console.log('Assertions réussies : variation sur 30 jours.');

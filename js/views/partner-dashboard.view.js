@@ -41,10 +41,10 @@ export function render(container) {
     <div class="page-header-rule"></div>
 
     <div class="kpi-grid">
-      ${kpi('Documents de transport', stats.duts.length, 'file', 'violet', `${stats.creesMois} créé(s) ce mois`)}
-      ${kpi('À traiter', stats.enEdition + stats.enAttente + stats.rejetes, 'clock', 'amber', `${stats.enAttente} en attente de validation`)}
+      ${kpi('Documents de transport', stats.duts.length, 'file', 'blue', `${stats.creesMois} créé(s) ce mois`)}
+      ${kpi('À traiter', stats.enEdition + stats.enAttente + stats.rejetes, 'clock', 'violet', `${stats.enAttente} en attente de validation`)}
       ${kpi('DUT validés', stats.valides, 'checkCircle', 'green', 'Documents actifs')}
-      ${kpi('Numéros disponibles', stats.disponibles, 'layers', 'violet', op ? `${op.used} utilisés sur ${op.quantity}` : 'Demander une plage')}
+      ${kpi('Numéros disponibles', stats.disponibles, 'layers', 'teal', op ? `${op.used} utilisés sur ${op.quantity}` : 'Demander une plage')}
 
     </div>
 

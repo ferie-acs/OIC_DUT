@@ -115,3 +115,34 @@ h1.page-title{display:flex;align-items:center;gap:12px;margin:0;font-size:26px;f
   .dash-welcome>img,.ac-hero>img{position:relative;width:100%;height:auto;aspect-ratio:3/2;-webkit-mask-image:none;mask-image:none}
 }
 
+/* ===== Cartes d'indicateurs : pastille d'icône, chiffre clé, variation, pied de comparaison ===== */
+.kpi-card .kpi-label{justify-content:flex-start;align-items:center;gap:10px;font-size:13.5px;font-weight:650;line-height:1.35;color:var(--text)}
+.kpi-card .kpi-label>span:first-child{padding-top:0}
+.kpi-card .kpi-icon,.kpi-card .st-kpi-icon{order:-1;flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.kpi-card .kpi-icon svg,.kpi-card .st-kpi-icon svg{width:17px;height:17px}
+.kpi-trend-card{border-color:color-mix(in srgb,var(--kpi-tone,var(--navy-2)) 22%,var(--border))!important}
+.kpi-trend-card:hover{border-color:color-mix(in srgb,var(--kpi-tone,var(--navy-2)) 45%,var(--border))!important}
+.kpi-trend-card .kpi-number-row{flex-wrap:wrap;gap:8px 12px;margin-top:14px}
+.kpi-trend-card .kpi-value{flex:none;overflow-wrap:normal;font-size:clamp(28px,2.4vw,40px);font-weight:750;letter-spacing:-1.2px}
+@media(min-width:701px) and (max-width:1200px){.kpi-grid:has(>.kpi-trend-card){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi-change{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}
+.kpi-change svg{flex:none}
+.kpi-change.neutral{background:var(--surface-sunken);color:var(--text-secondary)}
+.kpi-trend-card .kpi-mini-chart .chart-stroke{stroke:var(--kpi-tone,var(--navy-2))}
+.kpi-trend-card .kpi-mini-chart .chart-area{fill:var(--kpi-tone,var(--navy-2));fill-opacity:.1}
+.kpi-compare{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -20px;padding:12px 20px;border-top:1px solid var(--border-hairline);font-size:11.5px;line-height:1.5;color:var(--text-muted);background:var(--surface)}
+.kpi-compare svg{flex:none;color:var(--kpi-tone,var(--navy-2))}
+a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
+:root[data-theme="dark"] a.kpi-compare:hover{color:var(--text)}
+.ac-metric>strong{color:var(--figure)}
+.ac-metric-top{justify-content:flex-start;gap:10px;font-weight:650;color:var(--text)}
+.ac-metric-top .ac-icon{order:-1;width:34px;height:34px;border-radius:10px}
+.ac-metric-top .ac-icon svg{width:17px;height:17px}
+@media(max-width:700px){
+  .kpi-card .kpi-icon,.kpi-card .st-kpi-icon{width:28px;height:28px;border-radius:8px}
+  .kpi-card .kpi-icon svg,.kpi-card .st-kpi-icon svg{width:15px;height:15px}
+  .kpi-card .kpi-label{gap:8px;font-size:12px}
+  .kpi-compare{margin:0 -14px;padding:10px 14px;font-size:10.5px}
+  .kpi-compare svg{display:none}
+}
+

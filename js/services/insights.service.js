@@ -55,6 +55,24 @@ export function computeInsights(duts, days = 90, now = new Date()) {
   };
 }
 
+/**
+ * Créations des `days` derniers jours comparées aux `days` jours précédents (d'après `createdAt`).
+ * `change` vaut null quand la période précédente est vide : aucune variation n'est alors affichable.
+ */
+export function periodTrend(duts, days = 30, now = new Date()) {
+  const end = now.getTime();
+  const span = days * 86400000;
+  let current = 0;
+  let previous = 0;
+  duts.forEach(d => {
+    const t = Date.parse(d.createdAt);
+    if (Number.isNaN(t) || t > end) return;
+    if (t > end - span) current++;
+    else if (t > end - 2 * span) previous++;
+  });
+  return { current, previous, change: previous > 0 ? (current - previous) / previous * 100 : null };
+}
+
 export function searchDocuments(user, query) {
   const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const q = normalize(query).trim();
