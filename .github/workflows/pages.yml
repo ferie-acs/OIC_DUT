@@ -21,13 +21,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # On ne publie que l'application : output/ (PDF, docx), docs/, tests/,
-      # scripts/ et tmp/ restent dans le depot mais hors du site.
+      # On publie tout le contenu suivi du depot (application, service worker,
+      # pages annexes, docs, output, audio, video, tools, tests, scripts).
+      # Restent hors du site : la configuration du depot (.github, .claude,
+      # .gitignore) et les dependances node_modules (liens symboliques refuses
+      # par Pages, reinstallables avec npm install).
       - name: Assemble le site
         run: |
+          set -eu
           mkdir -p _site
-          cp index.html _site/
-          cp -R assets css js _site/
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/.github _site/.claude _site/.gitignore
+          find _site -type d -name node_modules -prune -exec rm -rf {} +
+          if [ -n "$(find _site -type l -print -quit)" ]; then
+            echo "::error::Lien symbolique dans le site, refuse par GitHub Pages."
+            exit 1
+          fi
           touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
