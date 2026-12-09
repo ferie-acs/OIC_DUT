@@ -223,6 +223,18 @@ class DateField {
     on(native, 'invalid', () => { this.validating = true; text.setAttribute('aria-invalid', 'true'); });
     on(native, 'blur', () => { this.validating = false; });
     on(native, 'focus', () => { if (!this.validating) text.focus({ preventScroll: true }); });
+    // Après le message de validation, le focus est encore sur le natif invisible : la frappe repart
+    // dans le champ visible (ordre jj/mm/aaaa), jamais dans les segments du natif (ordre du navigateur).
+    on(native, 'keydown', (e) => {
+      if (e.key === 'Tab' || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      this.validating = false;
+      text.focus({ preventScroll: true });
+      if (e.key.length === 1 && !e.altKey) {
+        text.setRangeText(e.key, text.selectionStart, text.selectionEnd, 'end');
+        text.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: e.key }));
+      }
+    });
     if (native.form) on(native.form, 'reset', () => setTimeout(() => this.onNativeChanged()));
 
     this.observer = new MutationObserver(() => this.schedule());
