@@ -334,9 +334,10 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
    les graphiques d'une même section un seul panneau, séparés par des filets fins (ombres de 1 px,
    rognées au bord du conteneur : aucun bord coloré, aucun filet sur un seul côté du bloc).
    Les blocs secondaires (listes de liens, résumés chiffrés) perdent leur cadre et se posent sur le fond de page ;
-   le cadre reste pour ce qui est un objet : tableau, courbe, cycle de traitement. */
+   le cadre reste pour ce qui est un objet : tableau, courbe, cycle de traitement.
+   (!important : nexlink.css impose une bordure aux .kpi-card avec !important.) */
 .main-content .kpi-grid,.main-content .charts-grid,.main-content .st-two,.main-content .admin-role-grid{gap:0;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--sh-1)}
-.main-content .kpi-grid>*,.main-content .charts-grid>*,.main-content .st-two>*,.main-content .admin-role-grid>*{min-width:0;border:0;border-radius:0;background:transparent;box-shadow:1px 0 0 var(--border),0 1px 0 var(--border);transform:none}
+.main-content .kpi-grid>*,.main-content .charts-grid>*,.main-content .st-two>*,.main-content .admin-role-grid>*{min-width:0;border-width:0!important;border-radius:0;background:transparent;box-shadow:1px 0 0 var(--border),0 1px 0 var(--border);transform:none}
 .main-content .kpi-grid>*:hover,.main-content .charts-grid>*:hover,.main-content .st-two>*:hover,.main-content .admin-role-grid>*:hover{transform:none;box-shadow:1px 0 0 var(--border),0 1px 0 var(--border)}
 .main-content .kpi-grid>.kpi-trend-card:hover{background:var(--surface-2)}
 .main-content .kpi-grid>.kpi-trend-card:hover .kpi-compare{background:transparent}
