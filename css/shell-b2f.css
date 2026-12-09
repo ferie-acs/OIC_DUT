@@ -271,3 +271,8 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 
 /* ===== Lot 4 : page Découvrir, titre de page au gabarit commun ===== */
 .explainer-header{margin-bottom:16px}
+/* ===== Lot 1 : texte et vérité des données ===== */
+/* Cartes d'indicateurs sans série propre : ni courbe ni pied, donc plus compactes ; la hauteur minimale
+   garde le filigrane (posé à 54 px du haut, 84 px de côté) entièrement dans la carte. */
+.kpi-trend-card.kpi-no-trend{min-height:148px;padding-bottom:20px}
+@media(max-width:700px){.kpi-trend-card.kpi-no-trend{min-height:118px;padding-bottom:16px}}
