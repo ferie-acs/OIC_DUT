@@ -171,7 +171,9 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .plan-summary>div strong,.plan-summary>div:nth-child(n) strong{color:var(--figure)}
 
 /* ===== Illustrations en volume sur les cartes : posées sans pastille, comme sur la B2F ===== */
-.is-art:is(.kpi-icon,.st-kpi-icon,.ac-icon,.plan-summary-icon,.dg-kpi-icon,.stat-icon){background:none!important;border-radius:0;padding:0}
+/* Une seule taille pour toutes les illustrations d'indicateur, quelle que soit la page. */
+:root{--card-art:24px}
+.is-art:is(.kpi-icon,.st-kpi-icon,.ac-icon,.plan-summary-icon,.dg-kpi-icon,.stat-icon){flex:none;width:var(--card-art)!important;height:var(--card-art)!important;min-width:0;background:none!important;border-radius:0;padding:0}
 .is-art>.card-art{width:100%;height:100%;object-fit:contain;display:block}
 .card-watermark.is-art{opacity:.13}
 .card-watermark.is-art>.card-art{filter:saturate(.55)}
@@ -200,3 +202,4 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .kpi-trend-card>.card-watermark.is-art{opacity:.14}
 :root[data-theme="dark"] .kpi-trend-card>.card-watermark.is-art{opacity:.2}
 @media(max-width:700px){.kpi-trend-card>.card-watermark{width:56px;height:56px;top:46px;right:8px}}
+
