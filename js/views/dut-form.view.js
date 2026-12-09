@@ -16,7 +16,6 @@ import { openPaymentModal } from './dut-lifecycle.view.js';
 
 const HOME_BY_ROLE = { TRANSPORTEUR: '/transporteur/dashboard', ANTENNA_AGENT: '/antenna/guichet' };
 const homeFor = (user) => HOME_BY_ROLE[user?.role] || '/partner/dut';
-const editorLabel = (dut) => (dut.guichet ? 'Antenne · Saisie au guichet' : dut.editeur?.type === 'TRANSPORTEUR' ? 'Transporteur · Documents' : 'Partenaire · Documents');
 
 const STEPS = [
   { id: '1', label: 'Général' },
@@ -52,6 +51,7 @@ export function render(container, params) {
   container.innerHTML = `
     <div class="page-header">
       <div>
+        ${dut.guichet ? '<span class="page-context">Saisie au guichet</span>' : ''}
         <h1>Nouveau DUT</h1>
         <div class="subtitle">Brouillon · ${escapeHtml(dut.guichet ? `pour ${dut.guichet.usagerName}` : dut.partnerName)}</div>
       </div>

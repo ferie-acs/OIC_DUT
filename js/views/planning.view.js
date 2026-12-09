@@ -35,7 +35,9 @@ export function render(container) {
   const filters = { query: '', status: 'ALL', from: '', to: '', carrier: '' };
   function draw(focusSearch = false) {
     tripMap?.destroy();
-    const all = [...planningRows(), ...demoRows()];
+    const examples = demoRows();
+    const all = [...planningRows(), ...examples];
+    const hasExamples = examples.length > 0; // la note qui explique l'étiquette DÉMO n'apparaît qu'avec des voyages d'exemple
     const start = new Date(`${anchor}T00:00`).getTime(), end = start + days*DAY;
     const filtered = all.filter(r => matchesFilters(r, filters));
     const rows = filtered.filter(r => r.valid && Date.parse(r.start) < end && Date.parse(r.end) > start).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
@@ -50,7 +52,7 @@ export function render(container) {
     const canDemo = ['OIC_ADMIN','PARTNER_ADMIN'].includes(getCurrentUser()?.role);
     container.innerHTML = `<div class="planning-page">
     <header class="plan-header"><div><h1>Planning des trajets</h1><p>Les voyages attendus, camion par camion : où ils vont, quand ils partent, combien de temps ils roulent.</p></div><div class="plan-header-actions"><span class="badge badge-navy">Enregistrement local actif</span>${canDemo?'<button class="btn btn-secondary btn-sm" id="plan-demo">Ajouter des voyages d’exemple</button>':''}</div></header>
-    <p class="plan-demo-line">${icon('info', { size: 14 })} Les voyages marqués <strong>DÉMO</strong> sont distincts des DUT ; aucun numéro officiel n’est consommé.</p>
+    ${hasExamples ? `<p class="plan-demo-line">${icon('info', { size: 14 })} Les voyages marqués <strong>DÉMO</strong> sont distincts des DUT ; aucun numéro officiel n’est consommé.</p>` : ''}
     <div class="plan-summary"><div><i class="plan-summary-icon tone-blue" aria-hidden="true">${icon('map',{size:17})}</i><strong>${rows.length}</strong><span>trajets sur la période</span></div><div><i class="plan-summary-icon tone-green" aria-hidden="true">${icon('truck',{size:17})}</i><strong>${rows.filter(r=>r.record.stage==='DEPARTED').length}</strong><span>en route déclarés</span></div><div><i class="plan-summary-icon tone-amber" aria-hidden="true">${icon('alertTriangle',{size:17})}</i><strong>${rows.filter(conflict).length}</strong><span>trajets en chevauchement</span></div><div><i class="plan-summary-icon tone-orange" aria-hidden="true">${icon('calendar',{size:17})}</i><strong>${missing.length}</strong><span>à planifier</span></div></div>
 
     <section class="card plan-card plan-map-card">

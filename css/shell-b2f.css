@@ -318,10 +318,10 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 :is(td,.priority-link) .badge.is-quiet.badge-warning{--dot:var(--warning)}
 :is(td,.priority-link) .badge:is(.badge-success,.badge-neutral,.badge-info,.badge-navy,.status-VALIDE,.status-TERMINE,.status-EN_EDITION,[class*="stage-"],.is-quiet)>.badge-dot{width:7px;height:7px;background:var(--dot)}
 :is(td,.priority-link) .badge:is(.badge-success,.badge-neutral,.badge-info,.badge-navy,.status-VALIDE,.status-TERMINE,.status-EN_EDITION,[class*="stage-"],.is-quiet):not(:has(>.badge-dot))::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--dot)}
-/* Compteurs décoratifs d'en-tête de carte ou de graphique : du texte, sans pastille. */
-.chart-total,.card-header>.badge:is(.badge-navy,.badge-neutral,.badge-info){padding:0;border-radius:0;background:none;box-shadow:none;color:var(--text-secondary);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none}
+/* Compteurs décoratifs d'en-tête de carte ou de graphique : du texte, sans pastille.
+   Un état (badge à point) dans un en-tête de fiche garde sa pastille. */
+.chart-total,.card-header>.badge:is(.badge-navy,.badge-neutral,.badge-info):not(:has(.badge-dot)){padding:0;border-radius:0;background:none;box-shadow:none;color:var(--text-secondary);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none}
 .chart-total strong{color:var(--text)}
-.card-header>.badge:is(.badge-navy,.badge-neutral,.badge-info)>.badge-dot{display:none}
 .admin-panel>.badge.badge-accent{padding:0;border-radius:0;background:none;color:var(--text-secondary);font-size:12.5px;font-weight:500}
 .admin-panel>.badge.badge-accent>.badge-dot{display:none}
 /* Cartes de plage (fond bleu) : l'état normal en texte blanc à point vert, la pastille reste pour ce qui attend une décision. */
