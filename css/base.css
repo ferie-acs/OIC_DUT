@@ -56,4 +56,5 @@ table{border-collapse:collapse;width:100%}
 .visually-loading{opacity:.5;pointer-events:none}
 
 /* Motif de marque : liseré tricolore */
-.flag-strip{height:4px;width:100%;background-image:var(--flag-strip)}
+/* Liseré tricolore retiré (charte : pas de liseré décoratif) ; l'élément reste dans le balisage. */
+.flag-strip{display:none}

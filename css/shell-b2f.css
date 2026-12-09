@@ -29,7 +29,7 @@
 .app-shell .app-rail{width:var(--rail-w);background:var(--rail-bg);border-right:0;padding:20px 0;gap:10px}
 .app-rail .rail-logo{flex:none;width:38px;height:38px;border-radius:var(--r-lg);display:grid;place-items:center;margin-bottom:10px;background:var(--rail-logo-bg);color:var(--rail-logo-ink);border:0;box-shadow:none}
 .app-rail .rail-link{flex:none;width:40px;height:40px;border-radius:var(--r-lg);color:var(--rail-ink);transition:background .18s ease,color .18s ease}
-.app-rail .rail-link:hover,.app-rail .rail-link.active{background:var(--rail-active);color:#fff}
+.app-rail .rail-link:hover,.app-rail .rail-link.active{background:var(--rail-active);color:var(--text-on-accent)}
 .app-rail /* Colonne d'icônes : mêmes illustrations que le menu, posées à nu sur le bleu comme sur la B2F ;
    seule la rubrique ouverte porte un fond léger. */
 .rail-art{width:26px;height:26px;object-fit:contain}
@@ -120,8 +120,8 @@ h1.page-title{display:flex;align-items:center;gap:12px;margin:0;font-size:var(--
 .dash-welcome p,.ac-hero p{margin:12px 0 18px;max-width:440px;font-size:var(--fs-md);line-height:1.65;color:var(--text-secondary)}
 .ac-hero p strong{color:var(--figure)}
 .dash-welcome>img,.ac-hero>img{position:absolute;top:0;right:0;bottom:0;width:54%;height:100%;object-fit:cover;object-position:center 58%;opacity:1;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}
-.ac-hero-link{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid var(--accent);border-radius:var(--r-control);background:var(--accent);color:#fff;font-size:var(--fs-base);font-weight:var(--fw-bold);box-shadow:none}
-.ac-hero-link:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.ac-hero-link{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid var(--accent);border-radius:var(--r-control);background:var(--accent);color:var(--text-on-accent);font-size:var(--fs-base);font-weight:var(--fw-bold);box-shadow:none}
+.ac-hero-link:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--text-on-accent)}
 :root[data-theme="dark"] .dash-welcome h2,:root[data-theme="dark"] .ac-hero h2{color:var(--text)}
 :root[data-theme="dark"] .ac-hero-link{color:#1A1208}
 :root[data-theme="dark"] .dash-welcome>img,:root[data-theme="dark"] .ac-hero>img{opacity:.9}
@@ -185,7 +185,7 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 @container (min-width:560px){.chart-labels span{top:var(--label-top-wide)}}
 
 /* ===== Carte « Vos ressources » : bleu de marque fixe, lisible dans les deux thèmes ===== */
-.actions-page .ac-resource{background:linear-gradient(160deg,#0B3D6F 0%,#14508C 100%)}
+.actions-page .ac-resource{background:var(--navy)}
 .actions-page .ac-resource>p{color:#C6DAF1}
 :root[data-theme="dark"] .actions-page .ac-resource{box-shadow:none;border:1px solid var(--border)}
 
@@ -209,7 +209,7 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 /* Planning : prévu en bleu clair, en route en bleu, livré en vert, suspendu / retiré / rejeté en rouge. Couleurs pleines. */
 .plan-bar.blue,.plan-dot.blue{background:#93B7DD;color:#0B3D6F;box-shadow:none}
 .plan-bar.green,.plan-dot.green{background:var(--navy-2);box-shadow:none}
-.plan-bar.gray,.plan-dot.gray{background:var(--success);color:#fff;border:0;box-shadow:none}
+.plan-bar.gray,.plan-dot.gray{background:var(--success);color:var(--text-on-accent);border:0;box-shadow:none}
 .plan-bar.orange,.plan-dot.orange{background:var(--error);box-shadow:none}
 .badge.stage-LOADED,.badge.stage-DEPARTED,.badge.stage-ARRIVED{background:var(--navy-soft);color:var(--navy-2)}
 /* Mode sombre : plus de fonds pastel ni de crème codés en dur. */
