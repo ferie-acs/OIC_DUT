@@ -44,7 +44,7 @@ export function renderSearch(container) {
       </div>
       <div class="field">
         <label for="d-valeur">Valeur recherchée</label>
-        <input class="input" id="d-valeur" maxlength="80" autocomplete="off" value="${escapeHtml(lastSearch.valeur)}" placeholder="Ex. : KOUASSI, CI-PL-004521">
+        <input class="input" id="d-valeur" maxlength="80" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" value="${escapeHtml(lastSearch.valeur)}" placeholder="Ex. : KOUASSI, CI-PL-004521">
         <div class="hint">Nom : au moins 3 lettres. Pièce d’identité et permis : numéro complet.</div>
       </div>
       <p class="ta-error" role="alert" id="d-error"></p>

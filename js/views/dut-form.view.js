@@ -162,11 +162,14 @@ function footerNav(content, dut, step, { onNext, isLast = false } = {}) {
   });
 }
 
-function field({ id, label, value = '', type = 'text', required = false, placeholder = '', list = null }) {
+// Clavier adapté sur mobile : pavé numérique pour les montants, majuscules sans correction pour les codes
+// (immatriculation, permis).
+function field({ id, label, value = '', type = 'text', required = false, placeholder = '', list = null, code = false }) {
+  const keyboard = type === 'number' ? 'inputmode="decimal"' : code ? 'autocapitalize="characters" autocorrect="off" spellcheck="false"' : '';
   return `
     <div class="field">
       <label for="${id}">${label}${required ? ' <span class="req">*</span>' : ''}</label>
-      <input class="input" type="${type}" id="${id}" value="${escapeHtml(value)}" placeholder="${placeholder}" ${list ? `list="${list}"` : ''}>
+      <input class="input" type="${type}" id="${id}" value="${escapeHtml(value)}" placeholder="${placeholder}" ${list ? `list="${list}"` : ''} ${keyboard}>
     </div>
   `;
 }
@@ -209,7 +212,7 @@ function stepGeneral(dut) {
     <div class="wizard-section-label">Transporteur & véhicule</div>
     <div class="field-row">
       ${field({ id: 'f-transporterName', label: 'Transporteur (recherche)', value: g.transporterName, required: true, placeholder: 'Nom du transporteur', list: 'dl-transporters' })}
-      ${field({ id: 'f-immatriculation', label: 'Véhicule (immatriculation)', value: g.immatriculation, required: true, placeholder: 'AA-0000-AA', list: 'dl-vehicles' })}
+      ${field({ id: 'f-immatriculation', label: 'Véhicule (immatriculation)', value: g.immatriculation, required: true, placeholder: 'AA-0000-AA', list: 'dl-vehicles', code: true })}
       <input type="hidden" id="f-transporterId" value="${escapeHtml(g.transporterId || '')}">
     </div>
     <datalist id="dl-transporters">${transporters.selectable(owner).map((t) => `<option value="${escapeHtml(t.name)}">`).join('')}</datalist>
@@ -222,7 +225,7 @@ function stepGeneral(dut) {
     </div>
     <datalist id="dl-drivers">${drivers.selectable(owner).map((d) => `<option value="${escapeHtml(d.nom)}">`).join('')}</datalist>
     <div class="field-row">
-      ${field({ id: 'f-driverPermis', label: 'Numéro de permis', value: g.driverPermis, required: true })}
+      ${field({ id: 'f-driverPermis', label: 'Numéro de permis', value: g.driverPermis, required: true, code: true })}
       ${field({ id: 'f-driverPiece', label: 'Pièce d’identité', value: g.driverPiece })}
     </div>
   `;

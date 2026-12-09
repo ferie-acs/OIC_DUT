@@ -114,7 +114,7 @@ function renderScan(container) {
       <h3 style="margin-bottom:var(--s2)">Saisie manuelle</h3>
       <div class="field">
         <label for="manual-token">Contenu du QR (repli si la caméra est indisponible)</label>
-        <input class="input" id="manual-token" placeholder="oicdut://v2/…">
+        <input class="input" id="manual-token" placeholder="oicdut://v2/…" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
       </div>
       <button type="button" class="btn btn-secondary btn-block" id="btn-manual-verify">Vérifier</button>
     </div>

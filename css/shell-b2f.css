@@ -490,3 +490,91 @@ td>.plate.plate-sm+small{display:block;margin:4px 0 0}
 /* ===== Responsivité : grilles sans case vide (js/core/responsive.js) =====
    La dernière tuile d'une ligne incomplète s'étend jusqu'au bout de la ligne (classe posée sous 1280 px seulement). */
 .main-content .tc-fill{grid-column:var(--tc-col-start) / -1}
+
+/* ===== Responsivité : hauteurs dynamiques et zones sûres =====
+   dvh plutôt que vh : sur mobile, 100vh inclut la zone cachée sous la barre d'adresse, ce qui rogne le bas du menu,
+   des modales et de la page de contrôle. Au bureau dvh = vh : aucun changement.
+   env(safe-area-inset-*) vaut 0 tant que la balise viewport ne porte pas viewport-fit=cover (index.html, intégration). */
+@supports (height:100dvh){
+  .app-shell{min-height:100dvh}
+  .sidebar{height:100dvh}
+  .auth-page,.control-page{min-height:100dvh}
+  .modal-card{max-height:90dvh}
+  .dd-modal-list{max-height:min(60dvh,520px)}
+}
+@media(max-width:960px){
+  .app-shell .sidebar{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .app-shell .topbar{padding-left:calc(26px + env(safe-area-inset-left,0px));padding-right:calc(26px + env(safe-area-inset-right,0px))}
+}
+@media(max-width:700px){
+  .app-shell .topbar{padding-left:calc(14px + env(safe-area-inset-left,0px));padding-right:calc(14px + env(safe-area-inset-right,0px))}
+  .main-content{padding-left:calc(16px + env(safe-area-inset-left,0px));padding-right:calc(16px + env(safe-area-inset-right,0px))}
+  .toast-region{bottom:calc(var(--s3) + env(safe-area-inset-bottom,0px))}
+  .modal-overlay{padding:calc(var(--s3) + env(safe-area-inset-top,0px)) calc(var(--s3) + env(safe-area-inset-right,0px)) calc(var(--s3) + env(safe-area-inset-bottom,0px)) calc(var(--s3) + env(safe-area-inset-left,0px))}
+}
+.control-topbar{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+
+/* ===== Responsivité : champs de saisie à 16 px sur écran tactile =====
+   Sous 16 px, Safari iOS agrandit la page au focus d'un champ et ne la rétablit pas. Concerne les téléphones
+   et tout écran à pointeur grossier (tablette, paysage) ; la souris garde les tailles du bureau. */
+@media(max-width:700px),(pointer:coarse){
+  /* !important assumé : cette garde doit l'emporter sur les tailles locales (barre de recherche, pilules de filtre). */
+  :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden]),select,textarea){font-size:16px!important}
+}
+
+/* ===== Responsivité : assistant de création (étapes) =====
+   Entre 961 et 1279 px, le menu latéral reste affiché et les sept étapes libellées débordaient de la page
+   (défilement horizontal de toute la page à 1024 px). Comme sur téléphone, seule l'étape en cours garde son
+   libellé ; la barre défile en interne en dernier recours, jamais la page. */
+@media(max-width:1279px){.stepper-h{max-width:100%;overflow-x:auto;scrollbar-width:none}}
+@media(min-width:961px) and (max-width:1279px){.stepper-h-step:not(.current) .label{display:none}.stepper-h-connector{margin:0 4px}}
+
+/* ===== Responsivité : panneaux sous la barre haute (priorités, résultats de recherche) =====
+   En paysage téléphone (390 px de haut), le panneau des priorités dépassait le bas de l'écran sans défiler. */
+@media(max-width:1279px){.topbar .search-results{max-height:calc(100dvh - var(--top-h) - 24px);overflow-y:auto;overscroll-behavior:contain}}
+
+/* ===== Responsivité : planning =====
+   Plaque : jamais étirée à la largeur de sa cellule de grille (chronologie, annuaire, liste de la carte).
+   Chronologie sur téléphone : colonne des camions réduite et figée à gauche, les jours défilent dessous. */
+@media(max-width:1279px){.plate{justify-self:start}}
+@media(max-width:700px){
+  .plan-grid{min-width:700px}
+  .plan-grid-head,.plan-row{grid-template-columns:140px minmax(0,1fr)}
+  .plan-grid-head>strong,.plan-label{position:sticky;left:0;z-index:2}
+  .plan-grid-head>strong{background:var(--surface-2);align-self:stretch;display:flex;align-items:center;padding-left:12px}
+  .plan-label{padding:10px 10px 10px 12px;box-shadow:1px 0 0 var(--border)}
+  .plan-label strong{font-size:13px}
+  .plan-label span,.plan-label small{overflow-wrap:anywhere}
+}
+
+/* ===== Responsivité : barres de filtres =====
+   Sur téléphone, les listes de choix des filtres (statistiques, caisse, incidents…) passent deux par ligne au lieu
+   d'une : six filtres tenaient sur près d'un écran entier. Les dates gardent toute la largeur (format jj/mm/aaaa). */
+@media(max-width:700px){
+  .st-filters .plan-pill:not(:has(.df)){flex:1 1 calc(50% - 5px);min-width:0}
+  .st-filters .plan-pill:not(:has(.df)) select{min-width:0;text-overflow:ellipsis}
+}
+/* Récapitulatif de l'assistant : sous 1100 px il passe au-dessus (téléphone) ou au-dessous (tablette) du formulaire,
+   sur une seule colonne ; son décalage de collage (top:96px) le faisait alors chevaucher le formulaire de 73 px
+   et laisser un vide au-dessus. */
+@media(max-width:1100px){.wizard>.live-recap{position:static;top:auto}}
+
+/* ===== Responsivité : centre d'actions =====
+   Sur téléphone, la barre d'outils empilait la case « Prioritaires » et les deux boutons à icône sur trois lignes
+   pleine largeur. La recherche garde toute la largeur ; la case et les boutons se rangent sur une ligne. */
+@media(max-width:700px){
+  .ac-toolbar{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .ac-toolbar>.ac-search{flex:1 1 100%}
+  .ac-toolbar>.ac-urgent{margin-right:auto}
+  .ac-toolbar>.ac-save{flex:none;width:auto}
+}
+
+/* ===== Responsivité : fiche DUT =====
+   Sur téléphone, les actions de la fiche se rangent en grille de deux : l'action principale sur toute la largeur,
+   les autres par paires de même largeur (au lieu de lignes irrégulières de une ou deux). */
+@media(max-width:700px){
+  .dd-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .dd-actions>.btn{width:100%;min-width:0;justify-content:center;white-space:normal;text-align:center}
+  .dd-actions>.btn-primary{grid-column:1/-1}
+  .dd-actions:has(>.btn-primary:first-child)>.btn:last-child:nth-child(even),.dd-actions:not(:has(>.btn-primary:first-child))>.btn:last-child:nth-child(odd){grid-column:1/-1}
+}
