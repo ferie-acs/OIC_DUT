@@ -156,8 +156,10 @@ const pending = new Set();
 const pendingBars = new Set();
 const pendingGrids = new Set();
 let frame = 0;
-// Seule une variation de LARGEUR du conteneur relance la mesure : le passage en fiches change sa hauteur,
-// ce qui ne doit pas déclencher de nouvelle évaluation.
+// Seule une variation de LARGEUR relance la mesure : le passage en fiches change la hauteur, ce qui ne doit pas
+// déclencher de nouvelle évaluation. On observe le conteneur (rotation, menu, fenêtre) et le tableau lui-même
+// (contenu chargé après coup, police web arrivée après la première mesure) ; l'évaluation ne dépend que de la
+// largeur du conteneur, elle converge en une passe.
 const lastWidth = new WeakMap();
 const resizeObserver = typeof ResizeObserver !== 'undefined'
   ? new ResizeObserver((entries) => {
@@ -165,7 +167,8 @@ const resizeObserver = typeof ResizeObserver !== 'undefined'
       const w = Math.round(e.contentRect.width);
       if (lastWidth.get(e.target) === w) continue;
       lastWidth.set(e.target, w);
-      e.target.querySelectorAll(':scope > table.data-table').forEach((t) => pending.add(t));
+      if (e.target.matches(SELECTOR)) pending.add(e.target);
+      else e.target.querySelectorAll(':scope > table.data-table').forEach((t) => pending.add(t));
     }
     if (pending.size) schedule();
   })
@@ -180,6 +183,7 @@ function flush() {
     labelTable(table);
     const box = table.parentElement;
     if (resizeObserver && box && !observed.has(box)) { observed.add(box); resizeObserver.observe(box); }
+    if (resizeObserver && !observed.has(table)) { observed.add(table); resizeObserver.observe(table); }
   }
   // Mesures groupées après l'étiquetage : une seule passe de mise en page par image.
   for (const table of tables) layoutTable(table);
@@ -227,6 +231,8 @@ export function watchTables(root = document.documentElement) {
   // Passage d'un seuil de fenêtre (rotation, redimensionnement) : réévaluer tous les tableaux visibles.
   window.addEventListener('resize', () => { document.querySelectorAll(SELECTOR).forEach((t) => pending.add(t)); document.querySelectorAll(TAB_BARS).forEach((b) => pendingBars.add(b)); document.querySelectorAll(GRIDS).forEach((gr) => pendingGrids.add(gr)); schedule(); }, { passive: true });
   enhanceAllTables(root);
+  // Police web chargée après la première mesure : les largeurs de texte changent.
+  document.fonts?.ready?.then(() => { document.querySelectorAll(SELECTOR).forEach((t) => pending.add(t)); schedule(); });
 }
 
 // Installation automatique dans le navigateur (une seule ligne d'import dans js/app.js).
