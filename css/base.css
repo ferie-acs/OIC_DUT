@@ -5,15 +5,15 @@ body{
   font-family:var(--font);
   background:var(--bg);
   color:var(--text);
-  font-size:13.5px;
+  font-size:var(--fs-base);
   line-height:1.5;
   -webkit-font-smoothing:antialiased;
 }
 img{max-width:100%;height:auto}
-h1,h2,h3,h4,h5,h6{margin:0;font-weight:600;color:var(--text);font-family:var(--font-serif)}
-h1{font-size:2rem;letter-spacing:-.3px}
-h2{font-size:1.25rem}
-h3{font-size:1.05rem}
+h1,h2,h3,h4,h5,h6{margin:0;font-weight:var(--fw-semibold);color:var(--text);font-family:var(--font-serif)}
+h1{font-size:var(--fs-3xl);letter-spacing:var(--ls-tight)}
+h2{font-size:var(--fs-xl)}
+h3{font-size:var(--fs-lg)}
 p{margin:0}
 a{color:var(--accent);text-decoration:none}
 a:hover{color:var(--accent-hover);text-decoration:underline}
@@ -37,12 +37,12 @@ table{border-collapse:collapse;width:100%}
 .text-accent{color:var(--accent-hover)}
 .text-right{text-align:right}
 .text-center{text-align:center}
-.fw-bold{font-weight:700}
-.fw-medium{font-weight:600}
+.fw-bold{font-weight:var(--fw-bold)}
+.fw-medium{font-weight:var(--fw-semibold)}
 .mono-num{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
 
 .overline{
-  font-size:.66rem;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--accent-hover);
+  font-size:var(--fs-xs);letter-spacing:var(--ls-caps);text-transform:uppercase;font-weight:var(--fw-bold);color:var(--accent-hover);
 }
 
 .stack{display:flex;flex-direction:column}

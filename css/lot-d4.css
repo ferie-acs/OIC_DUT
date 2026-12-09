@@ -1,7 +1,7 @@
 /* Lot d4 : incidents, remontées du terrain, équipements, échanges partenaires.
    Compléments minimes aux styles de Supervision ; variables existantes uniquement. */
 .d4-tools{flex-wrap:wrap;justify-content:flex-end}
-.d4-tools .select{width:auto;max-width:220px;padding-top:8px;padding-bottom:8px;font-size:13px}
+.d4-tools .select{width:auto;max-width:220px;padding-top:8px;padding-bottom:8px;font-size:var(--fs-base)}
 .d4-actions{flex-wrap:wrap;justify-content:flex-end}
 .d4-divider{border:0;border-top:1px solid var(--border);margin:var(--s3) 0}
 .d4-reply{display:grid;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--border)}
