@@ -299,7 +299,7 @@ h1,h2{color:var(--navy)}
 .plan-finder-search input::-webkit-search-cancel-button{cursor:pointer}
 /* Pilule de filtre : libellé discret au-dessus, valeur en dessous, flèche à droite ; le select natif couvre toute la pilule. */
 .plan-pill{position:relative;display:grid;grid-template-rows:auto auto;align-content:center;gap:2px;flex:0 1 190px;min-width:150px;min-height:46px;padding:6px 36px 6px 14px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-lg);cursor:pointer;box-shadow:var(--sh-1);transition:border-color .15s,box-shadow .15s}
-.plan-pill>span{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted);line-height:1}
+.plan-pill>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted);line-height:1}
 .plan-pill>span svg{color:var(--navy-2)}
 .plan-pill::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--text-muted);border-bottom:1.5px solid var(--text-muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .plan-pill:hover{border-color:var(--navy-ink)}
