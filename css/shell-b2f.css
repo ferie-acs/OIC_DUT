@@ -364,4 +364,10 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
   .d1-cell{min-width:44px;min-height:44px}
   .app-shell .leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}
   .sup-sort::after,.leaflet-marker-icon.ant-marker::after{inset:-14px}
+  /* Champs de recherche à conteneur : la cible est le conteneur bordé, pas le champ nu qu'il contient. */
+  .app-shell :is(.header-search,.search-input,.ac-search,.plan-finder-search,.ant-search){min-height:46px;padding-block:0;align-items:stretch}
+  :is(.app-shell,body:has(.app-shell)>.modal-overlay) :is(.header-search,.search-input,.ac-search,.plan-finder-search,.ant-search) input{min-height:44px;padding-block:0;align-self:stretch}
+  .app-shell :is(.header-search,.search-input,.ac-search,.plan-finder-search,.ant-search)>:not(input){align-self:center}
+  /* Les actions de ligne prennent 44 px : le nom du site passe à la ligne au lieu d'être tronqué. */
+  .ant-body strong{white-space:normal;overflow-wrap:anywhere}
 }
