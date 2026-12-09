@@ -1,0 +1,12 @@
+{
+  "duration": 76,
+  "lang": "fr",
+  "segments": [
+    { "id": "v1", "start": 1.0,  "text": "Port d'Abidjan. Depuis sa plateforme de supervision, l'Office Ivoirien des Chargeurs suit chaque Document Unique de Transport, de la validation à la sortie du port." },
+    { "id": "v2", "start": 14.8, "text": "Ce camion transporte trente-cinq tonnes de cacao vers Bouaké. Son DUT est validé et imprimé ; son code QR renvoie simplement au système, qui fait foi." },
+    { "id": "v3", "start": 27.0, "text": "Sur l'axe Abidjan–Bouaké, l'agent de contrôle scanne le QR. Le système répond en temps réel : document conforme. Le contrôle est inscrit au journal d'audit." },
+    { "id": "v4", "start": 39.6, "text": "Autre camion, autre document. Le papier affiche « validé », mais le système répond : retiré. C'est une copie. L'alerte part aussitôt au siège, et le camion est mis à l'écart." },
+    { "id": "v5", "start": 53.8, "text": "À Bouaké, le camion arrive. Le parcours du DUT est complet : de la création à l'arrivée, chaque étape est tracée et alimente les statistiques nationales." },
+    { "id": "v6", "start": 68.4, "text": "Office Ivoirien des Chargeurs. Le Document Unique de Transport : authentifié, tracé, supervisé." }
+  ]
+}

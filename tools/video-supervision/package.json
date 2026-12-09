@@ -1,0 +1,8 @@
+{
+  "name": "dut-video-supervision",
+  "private": true,
+  "type": "module",
+  "description": "Video de demonstration 'Supervision DUT' (scene 3D isometrique). Outil de developpement, hors application.",
+  "scripts": { "render": "node render.mjs" },
+  "devDependencies": { "playwright": "^1.48.2" }
+}

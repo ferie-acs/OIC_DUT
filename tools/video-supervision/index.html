@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Supervision DUT — démonstration vidéo</title>
+<meta name="viewport" content="width=1920, height=1080">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="anchors"></div>
+  <div id="scanfx"><span class="r1"></span><span class="r2"></span><b><i data-i="qrcode" id="scanIc"></i></b></div>
+
+  <!-- ===== Barre supérieure ===== -->
+  <header id="topbar" class="glass">
+    <div class="brand">
+      <img src="./img/logo-oic.jpg" alt="">
+      <div><strong>Supervision DUT</strong><span>Office Ivoirien des Chargeurs</span></div>
+    </div>
+    <div class="search"><i data-i="search"></i><span>Rechercher un DUT, un véhicule, un transporteur…</span><kbd>/</kbd></div>
+    <div id="site" class="site">
+      <b id="siteCode">VRI</b>
+      <div><strong id="siteName">Antenne Abidjan Vridi</strong><span id="siteSub">Port autonome · 3 DUT à valider</span></div>
+      <i data-i="chevronRight" class="muted"></i>
+      <span class="sep"></span>
+      <i data-i="chevronDown"></i>
+    </div>
+    <div class="live"><span class="dot"></span>En direct <b id="clock">08:38</b></div>
+    <div class="demo">Données de démonstration</div>
+    <div class="bell"><i data-i="bell"></i><span id="bellDot"></span></div>
+    <div class="user">
+      <span class="avatar">OIC</span>
+      <div><strong>Siège OIC</strong><span>Supervision nationale</span></div>
+      <i data-i="chevronDown" class="muted"></i>
+    </div>
+  </header>
+
+  <!-- Liste déroulante du sélecteur de site (avec champ de recherche) -->
+  <div id="dropdown" class="glass">
+    <div class="dd-search"><i data-i="search"></i><span id="ddQuery" class="ph">Rechercher une antenne, un poste…</span><span class="caret"></span></div>
+    <div class="dd-item" data-k="vri"><b>VRI</b><div><strong>Antenne Abidjan Vridi</strong><span>Port autonome d’Abidjan</span></div></div>
+    <div class="dd-item" data-k="ctl"><b>CTL</b><div><strong>Contrôle · Axe Abidjan – Bouaké</strong><span>Poste de contrôle routier</span></div></div>
+    <div class="dd-item" data-k="bke"><b>BKE</b><div><strong>Antenne de Bouaké</strong><span>Centre · Gbêkê</span></div></div>
+  </div>
+
+  <!-- ===== Indicateurs ===== -->
+  <section id="kpis">
+    <div class="kpi glass"><span class="kic"><i id="k1i" data-i="fileCheck"></i></span><div><label id="k1l">DUT validés aujourd’hui</label><p><b id="k1v">41</b><em id="k1c" class="up">↑ +6</em></p><small id="k1s">Antenne Vridi</small></div></div>
+    <div class="kpi glass"><span class="kic"><i id="k2i" data-i="truck"></i></span><div><label id="k2l">Sorties du port</label><p><b id="k2v">23</b><em id="k2c" class="up">↑ +3</em></p><small id="k2s">depuis 06:00</small></div></div>
+    <div class="kpi glass"><span class="kic"><i id="k3i" data-i="clock"></i></span><div><label id="k3l">Délai moyen de validation</label><p><b id="k3v">18 min</b><em id="k3c" class="up">↓ −4 min</em></p><small id="k3s">30 derniers jours</small></div></div>
+  </section>
+
+  <!-- ===== Contrôles de vue ===== -->
+  <nav id="viewctl" class="glass">
+    <i data-i="plus"></i><i data-i="minus"></i><span></span><i data-i="rotateCcw"></i><i data-i="rotateCw"></i><span></span><i data-i="house"></i>
+  </nav>
+
+  <!-- ===== Panneau de droite : variantes ===== -->
+  <aside class="panel glass" id="pPort">
+    <div class="ph-head"><span class="ph-ic"><i data-i="building"></i></span><div><small>ANTENNE OIC · VRI</small><h3>Abidjan Vridi</h3><p>Port autonome d’Abidjan · zone portuaire</p></div><i data-i="crosshair" class="hd-btn"></i></div>
+    <div class="ph-status"><span class="chip ok">Opérationnelle</span><span>3 à valider · 2 en impression · 4 agents</span></div>
+    <div class="tiles">
+      <div class="tile"><label>Numéros disponibles</label><b><span id="pPortNum">37</span> <small>/ 100</small></b><div class="bar"><i id="pPortBar" style="width:37%"></i></div></div>
+      <div class="tile"><label>Validés aujourd’hui</label><b>41 <small>DUT</small></b><div class="bar ok"><i style="width:82%"></i></div></div>
+      <div class="tile"><label>Sorties du port</label><b id="pPortOut">23 <small>camions</small></b></div>
+      <div class="tile"><label>Délai de validation</label><b>18 <small>min</small></b></div>
+    </div>
+    <div class="ph-list"><div class="ph-lh"><span>Marchandises du jour</span><span>tonnage</span></div>
+      <div class="pl-row"><span class="sw cacao"></span><span>Cacao</span><b>1 240 t</b><span class="chip ok">12 DUT</span></div>
+      <div class="pl-row"><span class="sw ciment"></span><span>Ciment</span><b>2 100 t</b><span class="chip ok">9 DUT</span></div>
+      <div class="pl-row"><span class="sw anac"></span><span>Anacarde</span><b>860 t</b><span class="chip warn">3 à valider</span></div>
+      <div class="pl-row"><span class="sw riz"></span><span>Riz</span><b>640 t</b><span class="chip ok">6 DUT</span></div>
+    </div>
+    <div class="ph-foot"><span>Dernière validation</span><b>DUT-CI-2026-001063</b><span class="muted">08:12</span></div>
+  </aside>
+
+  <aside class="panel glass" id="pDutA">
+    <div class="ph-head"><span class="ph-ic"><i data-i="fileText"></i></span><div><small>DUT · ABC TRANSPORT CI</small><h3>DUT-CI-2026-001063</h3><p>AB-1234-CD · semi-remorque</p></div><i data-i="arrowUpRight" class="hd-btn blue"></i><i data-i="x" class="hd-btn"></i></div>
+    <div class="ph-status"><span class="chip ok" id="dutAState">Validé · imprimé</span><span>Abidjan → Bouaké · 352 km</span></div>
+    <div class="rows">
+      <div><span>Conducteur</span><b>KOUASSI Jean</b></div>
+      <div><span>Marchandise</span><b>Cacao · 35 t</b></div>
+      <div><span>Expéditeur</span><b>Société Africaine de Négoce</b></div>
+      <div><span>Destinataire</span><b>Industries du Nord</b></div>
+      <div><span>Antenne de validation</span><b>Abidjan Vridi</b></div>
+      <div><span>Validé le</span><b>10/10/2026 · 08:12</b></div>
+      <div><span>Impression</span><b>1<sup>re</sup> génération</b></div>
+      <div><span>Jeton QR</span><b class="mono">oicdut://verify/••••7f3a</b></div>
+    </div>
+    <div class="ph-note"><i data-i="shieldCheck"></i><span>Le QR ne contient aucune donnée de transport : il renvoie au système, qui fait foi.</span></div>
+  </aside>
+
+  <aside class="panel glass" id="pCtlA">
+    <div class="ph-head"><span class="ph-ic"><i data-i="scanLine"></i></span><div><small>CONTRÔLE TERRAIN · CTL</small><h3>AB-1234-CD</h3><p>ABC TRANSPORT CI · agent C-07</p></div><i data-i="x" class="hd-btn"></i></div>
+    <div class="ctl-state" id="cAwait"><i data-i="truck"></i><div><b>Véhicule en approche</b><span>DUT attendu : DUT-CI-2026-001063</span></div></div>
+    <div class="ctl-state" id="cScan"><span class="spin"></span><div><b>Interrogation du système…</b><span>Scan du QR · jeton opaque transmis</span></div><div class="bar scan"><i id="cScanBar"></i></div></div>
+    <div class="ctl-state ok" id="cOk"><i data-i="checkCircle"></i><div><b>Conforme</b><span>Le système confirme le document présenté.</span></div></div>
+    <div class="cmp" id="cCmpA">
+      <div class="cmp-h"><span></span><span>Système</span><span>Présenté</span></div>
+      <div><span>N° DUT</span><b>…001063</b><b>…001063</b><i data-i="check" class="g"></i></div>
+      <div><span>Statut</span><b>Validé</b><b>Validé</b><i data-i="check" class="g"></i></div>
+      <div><span>Génération</span><b>1</b><b>1</b><i data-i="check" class="g"></i></div>
+      <div><span>Véhicule</span><b>AB-1234-CD</b><b>AB-1234-CD</b><i data-i="check" class="g"></i></div>
+      <div><span>Empreinte</span><b class="mono">a91c…e04</b><b class="mono">a91c…e04</b><i data-i="check" class="g"></i></div>
+    </div>
+    <div class="ph-foot"><span>Contrôle enregistré au journal d’audit</span><b id="cOkTime">11:05</b></div>
+  </aside>
+
+  <aside class="panel glass" id="pCtlB">
+    <div class="ph-head"><span class="ph-ic"><i data-i="scanLine"></i></span><div><small>CONTRÔLE TERRAIN · CTL</small><h3>CI-5521-AB</h3><p>LAGUNE CARGO · conteneur 40′</p></div><i data-i="x" class="hd-btn"></i></div>
+    <div class="ctl-state" id="bAwait"><i data-i="truck"></i><div><b>Véhicule en approche</b><span>Arrêt au poste demandé</span></div></div>
+    <div class="ctl-state" id="bScan"><span class="spin"></span><div><b>Interrogation du système…</b><span>Scan du QR · jeton opaque transmis</span></div><div class="bar scan"><i id="bScanBar"></i></div></div>
+    <div class="ctl-state bad" id="bBad"><i data-i="xCircle"></i><div><b>DUT retiré — document non valable</b><span>Le papier affiche « Validé ». Le système fait foi.</span></div></div>
+    <div class="cmp" id="cCmpB">
+      <div class="cmp-h"><span></span><span>Système</span><span>Présenté</span></div>
+      <div><span>N° DUT</span><b>…000418</b><b>…000418</b><i data-i="check" class="g"></i></div>
+      <div class="ko"><span>Statut</span><b class="r">Retiré</b><b>Validé</b><i data-i="x" class="r"></i></div>
+      <div class="ko"><span>Génération</span><b class="r">2</b><b>1</b><i data-i="x" class="r"></i></div>
+      <div><span>Retiré le</span><b>23/09/2026</b><b>—</b><i></i></div>
+    </div>
+    <div class="ph-foot bad"><i data-i="send"></i><span>Alerte transmise au siège OIC</span><b>11:07</b></div>
+  </aside>
+
+  <aside class="panel glass" id="pBke">
+    <div class="ph-head"><span class="ph-ic"><i data-i="warehouse"></i></span><div><small>ANTENNE OIC · BKE</small><h3>Bouaké</h3><p>Centre · Gbêkê · zone industrielle</p></div><i data-i="crosshair" class="hd-btn"></i></div>
+    <div class="ph-status"><span class="chip ok">Opérationnelle</span><span>6 camions sur site · 2 en approche</span></div>
+    <div class="tiles">
+      <div class="tile"><label>Arrivées aujourd’hui</label><b id="pBkeArr">19 <small>camions</small></b><div class="bar ok"><i style="width:76%"></i></div></div>
+      <div class="tile"><label>Quais occupés</label><b>4 <small>/ 6</small></b><div class="bar"><i style="width:66%"></i></div></div>
+      <div class="tile"><label>DUT clôturés</label><b>14</b></div>
+      <div class="tile"><label>Durée moyenne du trajet</label><b>5 h 41</b></div>
+    </div>
+    <div class="ph-list"><div class="ph-lh"><span>Marchandises reçues</span><span>tonnage</span></div>
+      <div class="pl-row"><span class="sw cacao"></span><span>Cacao</span><b id="pBkeCacao">700 t</b><span class="chip ok">20 DUT</span></div>
+      <div class="pl-row"><span class="sw ciment"></span><span>Ciment</span><b>480 t</b><span class="chip ok">12 DUT</span></div>
+      <div class="pl-row"><span class="sw riz"></span><span>Riz</span><b>210 t</b><span class="chip ok">7 DUT</span></div>
+    </div>
+    <div class="ph-foot"><span>Dernière arrivée</span><b id="pBkeLast">CI-9032-BC</b><span class="muted" id="pBkeLastT">13:58</span></div>
+  </aside>
+
+  <!-- ===== Suivi du DUT (bas gauche) ===== -->
+  <section class="track glass" id="trA">
+    <div class="tr-head"><span class="tr-ic"><i data-i="truck"></i></span><b>Suivi du DUT</b><span class="tr-ref">DUT-CI-2026-001063 · ABC TRANSPORT CI</span></div>
+    <div class="tr-body">
+      <div class="steps" id="stepsA"></div>
+      <div class="tr-card"><span class="tr-thumb"><i data-i="truck"></i></span><div><b>AB-1234-CD</b><span class="tr-to">Vers Bouaké · Industries du Nord</span><span class="chip" id="trAChip">Au portail</span><small id="trASub">Vridi · sortie prévue 08:41</small></div><i data-i="chevronRight" class="muted"></i></div>
+    </div>
+  </section>
+  <section class="track glass" id="trB">
+    <div class="tr-head"><span class="tr-ic red"><i data-i="fileText"></i></span><b>Historique du document</b><span class="tr-ref">DUT-CI-2026-000418 · LAGUNE CARGO</span></div>
+    <div class="tr-body">
+      <div class="steps" id="stepsB"></div>
+      <div class="tr-card"><span class="tr-thumb red"><i data-i="ban"></i></span><div><b>CI-5521-AB</b><span class="tr-to">Copie d’une impression antérieure</span><span class="chip bad">Mis à l’écart</span><small>Signalement transmis · 11:07</small></div><i data-i="chevronRight" class="muted"></i></div>
+    </div>
+  </section>
+
+  <!-- ===== Listes (bas droite) ===== -->
+  <section class="lists glass" id="lPort">
+    <div class="tabs"><span class="tab-ic"><i data-i="inbox"></i></span><span class="tab" id="lpT1">À valider <em>3</em></span><span class="tab">Impression <em>2</em></span><span class="tab" id="lpT3">Sorties <em id="lpOut">23</em></span><span class="tab-site">Abidjan Vridi</span></div>
+    <div class="rowsl" id="lpRowsA">
+      <div class="lr" id="lpr1"><div><b>D-2026-1187</b><small>IVOIRE FRET</small></div><span>Ciment · 40 t</span><span class="chip info">À valider</span><span class="t">6 min</span><i data-i="chevronRight"></i></div>
+      <div class="lr" id="lpr2"><div><b>D-2026-1190</b><small>SAHEL LOGISTIQUE</small></div><span>Anacarde · 28 t</span><span class="chip info">À valider</span><span class="t">11 min</span><i data-i="chevronRight"></i></div>
+      <div class="lr" id="lpr3"><div><b>D-2026-1192</b><small>ABC TRANSPORT CI</small></div><span>Riz · 30 t</span><span class="chip warn">Pièce manquante</span><span class="t">19 min</span><i data-i="chevronRight"></i></div>
+    </div>
+    <div class="rowsl" id="lpRowsB">
+      <div class="lr flash" id="lpNew"><div><b>AB-1234-CD</b><small>DUT-CI-2026-001063</small></div><span>Cacao · 35 t</span><span class="chip info">En route</span><span class="t">08:41</span><i data-i="chevronRight"></i></div>
+      <div class="lr"><div><b>CI-2207-AC</b><small>DUT-CI-2026-001058</small></div><span>Ciment · 40 t</span><span class="chip info">En route</span><span class="t">08:26</span><i data-i="chevronRight"></i></div>
+      <div class="lr"><div><b>CI-8812-BF</b><small>DUT-CI-2026-001061</small></div><span>Riz · 32 t</span><span class="chip info">En route</span><span class="t">08:19</span><i data-i="chevronRight"></i></div>
+    </div>
+  </section>
+  <section class="lists glass" id="lCtl">
+    <div class="tabs"><span class="tab-ic"><i data-i="scanLine"></i></span><span class="tab on">Contrôles <em id="lcN">57</em></span><span class="tab">Alertes <em id="lcA" class="r">1</em></span><span class="tab">En approche <em>4</em></span><span class="tab-site">Axe Abidjan – Bouaké</span></div>
+    <div class="rowsl">
+      <div class="lr bad flash" id="lcB"><div><b>CI-5521-AB</b><small>DUT-CI-2026-000418</small></div><span>Conteneur 40′</span><span class="chip bad">Retiré</span><span class="t">11:07</span><i data-i="chevronRight"></i></div>
+      <div class="lr" id="lcAr"><div><b>AB-1234-CD</b><small>DUT-CI-2026-001063</small></div><span>Cacao · 35 t</span><span class="chip info" id="lcAc">En approche</span><span class="t" id="lcAt">—</span><i data-i="chevronRight"></i></div>
+      <div class="lr"><div><b>CI-3310-AF</b><small>DUT-CI-2026-001049</small></div><span>Ciment · 40 t</span><span class="chip ok">Conforme</span><span class="t">10:58</span><i data-i="chevronRight"></i></div>
+      <div class="lr" id="lcLast"><div><b>CI-7841-BD</b><small>DUT-CI-2026-001044</small></div><span>Riz · 30 t</span><span class="chip ok">Conforme</span><span class="t">10:51</span><i data-i="chevronRight"></i></div>
+    </div>
+  </section>
+  <section class="lists glass" id="lBke">
+    <div class="tabs"><span class="tab-ic"><i data-i="warehouse"></i></span><span class="tab on">Arrivées <em id="lbN">19</em></span><span class="tab">Sur site <em>6</em></span><span class="tab">En approche <em>2</em></span><span class="tab-site">Bouaké</span></div>
+    <div class="rowsl">
+      <div class="lr" id="lbA"><div><b>AB-1234-CD</b><small>DUT-CI-2026-001063</small></div><span>Cacao · 35 t</span><span class="chip info" id="lbAc">En approche</span><span class="t" id="lbAt">2 min</span><i data-i="chevronRight"></i></div>
+      <div class="lr"><div><b>CI-9032-BC</b><small>DUT-CI-2026-001041</small></div><span>Cacao · 34 t</span><span class="chip warn">Déchargement</span><span class="t">13:58</span><i data-i="chevronRight"></i></div>
+      <div class="lr"><div><b>CI-4410-AA</b><small>DUT-CI-2026-001037</small></div><span>Ciment · 40 t</span><span class="chip ok">Arrivé</span><span class="t">13:21</span><i data-i="chevronRight"></i></div>
+    </div>
+  </section>
+
+  <div id="toast" class="glass"><span class="t-ic"><i data-i="alertTriangle"></i></span><div><b>Alerte · DUT retiré présenté au contrôle</b><span>CI-5521-AB · DUT-CI-2026-000418 — transmise au siège OIC</span></div></div>
+
+  <div id="veil"></div>
+
+  <div id="endcard">
+    <img src="./img/logo-oic.jpg" alt="">
+    <h1>Document Unique de Transport</h1>
+    <p>Chaque transport authentifié, tracé et supervisé en temps réel.</p>
+    <div class="flow"><span>Validation</span><i data-i="chevronRight"></i><span>QR code</span><i data-i="chevronRight"></i><span>Contrôle terrain</span><i data-i="chevronRight"></i><span>Pilotage national</span></div>
+    <small>Office Ivoirien des Chargeurs · Démonstration — données fictives</small>
+  </div>
+
+  <div id="cursor"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 2.5v17.2l4.3-4.1 2.8 6.4 2.9-1.3-2.8-6.3h6z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="ripple"></span></div>
+</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
