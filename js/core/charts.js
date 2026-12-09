@@ -17,6 +17,6 @@ export function lineChartSvg(series, { compact = false, label = 'Évolution des 
   return `<svg class="${compact?'sparkline':'trend-chart'}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${escapeHtml(description)}">
     ${compact?'': [0,1,2,3].map(i=>`<line class="chart-gridline" x1="0" x2="${width}" y1="${22+i*52}" y2="${22+i*52}"/>`).join('')}
     <path class="chart-area" d="${g.area}"/><path class="chart-stroke" pathLength="1" d="${g.line}"/>
-    ${compact?'':g.points.map((p,i)=>`<circle class="chart-point" cx="${p.x}" cy="${p.y}" r="4"><title>${escapeHtml(series[i].label)} : ${p.value} DUT</title></circle><text class="chart-value" x="${p.x}" y="${p.y-10}" text-anchor="${i===0?'start':i===g.points.length-1?'end':'middle'}">${p.value}</text>`).join('')}
-  </svg>`;
+    ${compact?'':g.points.map((p,i)=>`<circle class="chart-point" cx="${p.x}" cy="${p.y}" r="4"><title>${escapeHtml(series[i].label)} : ${p.value} DUT</title></circle>`).join('')}
+  </svg>${compact?'':`<div class="chart-labels" aria-hidden="true">${g.points.map((p,i)=>`<span class="${i===0?'is-first':i===g.points.length-1?'is-last':''}" style="left:${(p.x/width*100).toFixed(2)}%;top:${(p.y/height*100).toFixed(2)}%">${escapeHtml(String(format(p.value)))}</span>`).join('')}</div>`}`;
 }

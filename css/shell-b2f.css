@@ -84,6 +84,12 @@
   .app-shell .topbar-right{gap:6px}
 }
 
+/* ===== Notifications : en bas à droite, hors de la barre haute ===== */
+.toast-region{top:auto;bottom:var(--s4);right:var(--s4)}
+.toast{border-radius:12px;box-shadow:var(--sh-3)}
+.toast-icon{border-radius:8px}
+@media(max-width:700px){.toast-region{bottom:var(--s3)}}
+
 /* ===== En-tête de page : sur-titre, titre précédé de son icône, sous-titre ===== */
 .page-heading>.overline,.page-header .overline{display:block;margin-bottom:8px;font-size:11px;font-weight:700;letter-spacing:1.3px;line-height:1.6;text-transform:uppercase;color:var(--text-muted)}
 h1.page-title{display:flex;align-items:center;gap:12px;margin:0;font-size:26px;font-weight:700;letter-spacing:-.7px;line-height:1.2}
@@ -146,3 +152,9 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
   .kpi-compare svg{display:none}
 }
 
+/* ===== Graphiques : valeurs en étiquettes HTML, jamais posées sur la courbe ===== */
+.line-chart-wrap{position:relative}
+.chart-labels{position:absolute;inset:4px 5px 0;pointer-events:none}
+.chart-labels span{position:absolute;transform:translate(-50%,calc(-100% - 9px));padding:1px 6px;border-radius:999px;background:var(--surface);font-size:12px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--text-secondary);white-space:nowrap}
+.chart-labels span.is-first{transform:translate(0,calc(-100% - 9px))}
+.chart-labels span.is-last{transform:translate(-100%,calc(-100% - 9px))}
