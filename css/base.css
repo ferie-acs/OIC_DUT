@@ -55,6 +55,11 @@ table{border-collapse:collapse;width:100%}
 
 .visually-loading{opacity:.5;pointer-events:none}
 
-/* Motif de marque : liseré tricolore */
-/* Liseré tricolore retiré (charte : pas de liseré décoratif) ; l'élément reste dans le balisage. */
+/* Motif de marque : liseré tricolore retiré (charte : pas de liseré décoratif) ; l'élément reste dans le balisage. */
 .flag-strip{display:none}
+
+/* Échelle typographique : sans règle, le navigateur réduit <small> d'un sixième et rend <strong>/<b>
+   en « bolder » (900 sous un parent à 600), deux valeurs hors échelle. */
+b,strong{font-weight:var(--fw-bold)}
+:where(td,th,.admin-panel,.d1-message) small{font-size:var(--fs-xs)}
+.ops-metric strong small{font-size:var(--fs-xl)}
