@@ -370,7 +370,7 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
   :is(.app-shell,body:has(.app-shell)>.modal-overlay) :is(.header-search,.search-input,.ac-search,.plan-finder-search,.ant-search) input{min-height:44px;padding-block:0;align-self:stretch}
   .app-shell :is(.header-search,.search-input,.ac-search,.plan-finder-search,.ant-search)>:not(input){align-self:center}
   /* Listes logées dans une pastille à libellé : l'étiquette englobante (déjà ≥ 44 px) est la cible. */
-  .app-shell .plan-pill{min-height:44px}
+  .app-shell :is(.plan-pill,.ac-urgent,.checkbox-row){min-height:44px}
   :is(.app-shell,body:has(.app-shell)>.modal-overlay) .plan-pill :is(select,.select,.ss-trigger){min-height:0}
   /* Les actions de ligne prennent 44 px : le nom du site passe à la ligne au lieu d'être tronqué. */
   .ant-body strong{white-space:normal;overflow-wrap:anywhere}
