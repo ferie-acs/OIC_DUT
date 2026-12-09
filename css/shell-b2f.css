@@ -338,14 +338,11 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
    Les blocs secondaires (listes de liens, résumés chiffrés) perdent leur cadre et se posent sur le fond de page ;
    le cadre reste pour ce qui est un objet : tableau, courbe, cycle de traitement.
    (!important : nexlink.css impose une bordure aux .kpi-card avec !important.) */
-.main-content .kpi-grid,.main-content .charts-grid,.main-content .st-two,.main-content .admin-role-grid{gap:0;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--sh-1)}
-.main-content .kpi-grid>*,.main-content .charts-grid>*,.main-content .st-two>*,.main-content .admin-role-grid>*{min-width:0;border-width:0!important;border-radius:0;background:transparent;box-shadow:1px 0 0 var(--border),0 1px 0 var(--border);transform:none}
-.main-content .kpi-grid>*:hover,.main-content .charts-grid>*:hover,.main-content .st-two>*:hover,.main-content .admin-role-grid>*:hover{transform:none;box-shadow:1px 0 0 var(--border),0 1px 0 var(--border)}
-.main-content .kpi-grid>.kpi-trend-card:hover{background:var(--surface-2)}
-.main-content .kpi-grid>.kpi-trend-card:hover .kpi-compare{background:transparent}
+.main-content .charts-grid,.main-content .st-two,.main-content .admin-role-grid{gap:0;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--sh-1)}
+.main-content .charts-grid>*,.main-content .st-two>*,.main-content .admin-role-grid>*{min-width:0;border-width:0!important;border-radius:0;background:transparent;box-shadow:1px 0 0 var(--border),0 1px 0 var(--border);transform:none}
+.main-content .charts-grid>*:hover,.main-content .st-two>*:hover,.main-content .admin-role-grid>*:hover{transform:none;box-shadow:1px 0 0 var(--border),0 1px 0 var(--border)}
 /* Cellules sans courbe : la hauteur minimale prévue pour la courbe disparaît, le bandeau reste compact. */
 .main-content .kpi-grid>.kpi-card:not(.kpi-trend-card){min-height:0;padding-bottom:18px}
-.main-content .ops-grid>.card:not(:has(.line-chart-wrap,.flow-summary,.table-wrap,table,canvas)){padding-left:0;padding-right:0;border-color:transparent;background:transparent;box-shadow:none}
 /* ===== Cibles minimales (lot 3) : 32 px sur ordinateur, 44 px sous 700 px.
    Ces planchers sont en :where() (spécificité nulle) : ils relèvent ce qui est trop petit sans
    écraser les minimums plus grands déjà définis (pied de fenêtre, assistant, mode contrôle).
@@ -404,3 +401,29 @@ td>.plate.plate-sm+small{display:block;margin:4px 0 0}
 .plan-pill.is-set>span,.plan-pill.is-set>span svg{color:var(--navy)}
 /* Compteurs de l'administration : chiffres dans la couleur des autres indicateurs. */
 .admin-stats .card strong{color:var(--figure,var(--navy))}
+
+/* ===== Retours du 09/12 : indicateurs en cartes séparées, cadres rétablis, trajet schématisé ===== */
+.main-content .kpi-grid{gap:16px}
+.main-content .kpi-grid>.kpi-card{border-radius:var(--r-xl);overflow:hidden}
+/* Annuaire du planning : départ et arrivée reliés par un tracé. */
+.plan-directory-item .plan-dir-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.plan-directory-item .plan-dir-head b{font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan-route{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:center;gap:10px;margin:4px 0 2px}
+.plan-directory-item .plan-route b{font-size:var(--fs-base);font-weight:var(--fw-semibold);color:var(--navy);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plan-route i{position:relative;height:0;border-top:2px dashed var(--border-strong)}
+.plan-route i::before,.plan-route i::after{content:"";position:absolute;top:-6px;width:10px;height:10px;border-radius:50%;box-sizing:border-box;background:var(--surface);border:2px solid var(--navy-2)}
+.plan-route i::before{left:-2px}
+.plan-route i::after{right:-2px;background:var(--navy-2)}
+/* Assistant DUT entre 700 et 1200 px : une seule colonne, étapes sans libellé sauf l'étape en cours. */
+@media(max-width:1200px){
+  .wizard{grid-template-columns:1fr}
+  .live-recap{position:static;order:0}
+  .stepper-h{overflow-x:auto}
+  .stepper-h-step:not(.current) .label{display:none}
+  .stepper-h-connector{min-width:12px}
+}
+/* Largeurs intermédiaires (700 à 1200 px, menu ouvert) : indicateurs par deux plutôt que trois
+   plus un orphelin. */
+@media(min-width:701px) and (max-width:1200px){
+  .main-content .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
