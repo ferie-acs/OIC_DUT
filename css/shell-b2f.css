@@ -347,31 +347,34 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .main-content .kpi-grid>.kpi-card:not(.kpi-trend-card){min-height:0;padding-bottom:18px}
 .main-content .ops-grid>.card:not(:has(.line-chart-wrap,.flow-summary,.table-wrap,table,canvas)){padding-left:0;padding-right:0;border-color:transparent;background:transparent;box-shadow:none}
 /* ===== Cibles minimales (lot 3) : 32 px sur ordinateur, 44 px sous 700 px.
-   Les tableaux denses gardent leur visuel : on agrandit la zone cliquable
-   (étiquette englobante ou pseudo-élément) plutôt que le contrôle lui-même. ===== */
-:is(.app-shell,body:has(.app-shell)>.modal-overlay) :is(.btn,a.btn){min-height:32px}
-.app-shell .icon-btn-ghost{min-width:32px;min-height:32px;align-items:center;justify-content:center}
+   Ces planchers sont en :where() (spécificité nulle) : ils relèvent ce qui est trop petit sans
+   écraser les minimums plus grands déjà définis (pied de fenêtre, assistant, mode contrôle).
+   Les tableaux denses gardent leur visuel : on agrandit la zone cliquable (étiquette englobante
+   ou pseudo-élément) plutôt que le contrôle lui-même. ===== */
+:where(.app-shell,body:has(.app-shell)>.modal-overlay) :where(.btn){min-height:32px}
+:where(.app-shell) :where(.icon-btn-ghost){min-width:32px;min-height:32px;align-items:center;justify-content:center}
 /* Matrice des habilitations : la case reste à 16 px, l'étiquette qui l'englobe devient la cible. */
 .d1-cell{min-width:32px;min-height:32px;justify-content:center}
-/* Tri des colonnes et repères de carte : zone de clic élargie sans changer la mise en page. */
+/* Tri des colonnes : zone de clic élargie surtout en hauteur, sans changer la mise en page du tableau. */
 .sup-sort{position:relative}
-.sup-sort::after,.leaflet-marker-icon.ant-marker::after{content:"";position:absolute;inset:-8px}
+.sup-sort::after{content:"";position:absolute;inset:-8px -4px}
 @media(max-width:700px){
-  :is(.app-shell,body:has(.app-shell)>.modal-overlay) :is(.btn,a.btn,.input,.select,select,.ss-trigger,
-    .plan-nav-btn,.plan-seg-btn,.tab-btn,.tab-count-btn,.ant-near,.explainer-chapter,
+  :where(.app-shell,body:has(.app-shell)>.modal-overlay) :where(.btn,.input,.select,select,.ss-trigger,
+    .plan-nav-btn,.plan-seg-btn,.tab-btn,.tab-count-btn,.ant-near,.explainer-chapter,.link-action,
+    .plan-pill,.ac-urgent,.checkbox-row,
     input:is([type=text],[type=email],[type=password],[type=tel],[type=date],[type=search],[type=number])){min-height:44px}
-  .app-shell .icon-btn-ghost{min-width:44px;min-height:44px}
-  .app-shell .link-action{min-height:44px}
+  :where(.app-shell) :where(.icon-btn-ghost){min-width:44px;min-height:44px}
   .d1-cell{min-width:44px;min-height:44px}
   .app-shell .leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}
-  .sup-sort::after,.leaflet-marker-icon.ant-marker::after{inset:-14px}
-  /* Champs de recherche à conteneur : la cible est le conteneur bordé, pas le champ nu qu'il contient. */
+  .sup-sort::after{inset:-14px -4px}
+  /* Minimums plus petits définis ailleurs pour le mobile, relevés à 44 px. */
+  .plan-controls .btn,.admin-tabs .btn{min-height:44px}
+  /* Champs de recherche à conteneur : la cible est le conteneur bordé (46 px), que le champ remplit. */
   .app-shell :is(.header-search,.search-input,.ac-search,.plan-finder-search,.ant-search){min-height:46px;padding-block:0;align-items:stretch}
-  :is(.app-shell,body:has(.app-shell)>.modal-overlay) :is(.header-search,.search-input,.ac-search,.plan-finder-search,.ant-search) input{min-height:44px;padding-block:0;align-self:stretch}
+  .app-shell :is(.header-search,.search-input,.ac-search,.plan-finder-search,.ant-search) input{padding-block:0;align-self:stretch}
   .app-shell :is(.header-search,.search-input,.ac-search,.plan-finder-search,.ant-search)>:not(input){align-self:center}
-  /* Listes logées dans une pastille à libellé : l'étiquette englobante (déjà ≥ 44 px) est la cible. */
-  .app-shell :is(.plan-pill,.ac-urgent,.checkbox-row){min-height:44px}
-  :is(.app-shell,body:has(.app-shell)>.modal-overlay) .plan-pill :is(select,.select,.ss-trigger){min-height:0}
+  /* Listes logées dans une pastille à libellé : l'étiquette englobante (44 px) est la cible. */
+  .app-shell .plan-pill :is(select,.select,.ss-trigger){min-height:0}
   /* Les actions de ligne prennent 44 px : le nom du site passe à la ligne au lieu d'être tronqué. */
   .ant-body strong{white-space:normal;overflow-wrap:anywhere}
 }
