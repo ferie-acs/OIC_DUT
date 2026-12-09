@@ -122,7 +122,7 @@ function stockTab(body, data, rerender) {
   body.querySelectorAll('[data-sell]').forEach((b) => b.addEventListener('click', () => openTransferModal({ antennaId: b.dataset.sell, onDone: rerender })));
   body.querySelectorAll('[data-revoke]').forEach((b) => b.addEventListener('click', () => {
     const o = partnerRanges.find((x) => x.id === b.dataset.revoke);
-    promptAction({ title: `Reprendre la plage ${o.code}`, text: `${n(o.quantity - o.used)} ${plural(o.quantity - o.used, 'numéro non utilisé', 'numéros non utilisés')} ${o.stockId ? 'retourneront au stock de l’antenne d’origine' : 'seront retirés'}. Les numéros déjà utilisés restent attachés aux DUT.`, label: 'Motif de la reprise', confirmLabel: 'Reprendre', danger: true,
+    promptAction({ title: `Reprendre la plage ${o.code}`, text: `${n(o.quantity - o.used)} ${plural(o.quantity - o.used, 'numéro non utilisé', 'numéros non utilisés')} ${o.stockId ? plural(o.quantity - o.used, 'retournera au stock de l’antenne d’origine', 'retourneront au stock de l’antenne d’origine') : plural(o.quantity - o.used, 'sera retiré', 'seront retirés')}. Les numéros déjà utilisés restent attachés aux DUT.`, label: 'Motif de la reprise', confirmLabel: 'Reprendre', danger: true,
       onConfirm: (reason) => { try { R.revokeRange(o.id, reason); toast({ type: 'success', title: 'Plage reprise' }); rerender(); } catch (ex) { toast({ type: 'error', title: 'Reprise impossible', desc: ex.message }); } } });
   }));
   body.querySelectorAll('[data-revoke-alloc]').forEach((b) => b.addEventListener('click', () => promptAction({
