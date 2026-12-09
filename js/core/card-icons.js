@@ -1,11 +1,12 @@
 // Filigrane des cartes d'indicateurs : l'icône propre à la carte, en grand et grisée, posée dans le coin.
 // Si la carte n'a pas d'icône, on lui en attribue une d'après son titre.
-// Réservé aux compteurs du planning et du centre d'actions : indicateurs à courbe, graphiques, tableaux, listes, cartes et bandeaux n'en portent pas.
+// Porté par les compteurs du planning, du centre d'actions et les cartes d'indicateurs des tableaux de bord (comme sur la B2F) ;
+// graphiques, tableaux, listes, cartes et bandeaux n'en portent pas.
 import { icon } from './icons.js';
 import { upgradeCardIcons } from './icon-art.js';
 
-const CARD_SELECTOR = '.plan-summary > div, .ac-metric';
-const OWN_ICON = '.kpi-icon svg, .ac-icon svg, .card-header svg, .chart-head svg, .ant-pin svg, .sup-avatar svg, :scope > svg, h3 svg, h2 svg';
+const CARD_SELECTOR = '.plan-summary > div, .ac-metric, .kpi-trend-card';
+const OWN_ICON = '.kpi-icon img, .ac-icon img, .plan-summary-icon img, .kpi-icon svg, .ac-icon svg, .plan-summary-icon svg, .card-header svg, .chart-head svg, .ant-pin svg, .sup-avatar svg, :scope > svg, h3 svg, h2 svg';
 const RULES = [
   [/→|d[ée]lai|transit|expir/i, 'clock'],
   [/rejet|refus/i, 'xCircle'],
@@ -46,6 +47,7 @@ export function decorateCard(card) {
   const mark = document.createElement('span');
   mark.className = 'card-watermark'; mark.setAttribute('aria-hidden', 'true');
   mark.innerHTML = own ? own.outerHTML : icon(guessIcon(card), { size: 140 });
+  if (own instanceof HTMLImageElement) mark.classList.add('is-art'); // illustration déjà posée : le filigrane la reprend telle quelle
   card.appendChild(mark);
 }
 

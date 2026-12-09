@@ -6,12 +6,12 @@
 :root{
   --rail-w:60px;--side-w:302px;--top-h:80px;
   --rail-bg:#0B3D6F;--rail-ink:#C6DAF1;--rail-active:rgba(255,255,255,.16);--rail-logo-bg:#fff;--rail-logo-ink:#0B3D6F;
-  --figure:var(--accent-hover);
+  --figure:var(--navy);
   --tag-bg:var(--success-soft);--tag-ink:#0A6E34;
 }
 :root[data-theme="dark"]{
   --rail-bg:#0A1626;--rail-ink:#9FB8D6;--rail-active:rgba(143,192,240,.2);--rail-logo-bg:#1E3550;--rail-logo-ink:#CFE2F7;
-  --figure:var(--accent);
+  --figure:var(--text);
   --tag-ink:var(--success);
 }
 
@@ -186,3 +186,17 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .actions-page .ac-resource{background:linear-gradient(160deg,#0B3D6F 0%,#14508C 100%)}
 .actions-page .ac-resource>p{color:#C6DAF1}
 :root[data-theme="dark"] .actions-page .ac-resource{box-shadow:none;border:1px solid var(--border)}
+
+/* ===== Cartes d'indicateurs : une seule famille de couleurs, comme sur la B2F =====
+   Chiffre en bleu marine (rouge seulement si la variation est une baisse), courbe et flèche en bleu,
+   bordure neutre ; vert et rouge restent réservés au sens du badge. Illustration reprise en filigrane. */
+.kpi-trend-card,.kpi-trend-card:hover{border-color:var(--border)!important}
+.kpi-trend-card:hover{border-color:var(--navy-ink)!important}
+.kpi-trend-card .kpi-mini-chart .chart-stroke{stroke:var(--navy-2)}
+.kpi-trend-card .kpi-mini-chart .chart-area{fill:var(--navy-2);fill-opacity:.08}
+.kpi-trend-card .kpi-compare svg{color:var(--navy-2)}
+.kpi-trend-card:has(.kpi-change.negative) .kpi-value{color:var(--error)!important}
+.kpi-trend-card>.card-watermark{top:54px;bottom:auto;right:12px;width:84px;height:84px;transform:none!important;opacity:.13;color:var(--navy)}
+.kpi-trend-card>.card-watermark.is-art{opacity:.14}
+:root[data-theme="dark"] .kpi-trend-card>.card-watermark.is-art{opacity:.2}
+@media(max-width:700px){.kpi-trend-card>.card-watermark{width:56px;height:56px;top:46px;right:8px}}
