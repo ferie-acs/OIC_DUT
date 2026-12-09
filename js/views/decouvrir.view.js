@@ -143,6 +143,16 @@ function shell(chapters, options, currentId) {
 }
 
 /**
+ * Scènes dont la voix off existe vraiment. `js/data/storyboard.timing.json` est écrit par
+ * scripts/tts.mjs avec la durée MESURÉE de chaque piste présente : c'est le manifeste des voix.
+ * Une scène absente du manifeste n'a pas de piste : on ne la demande pas (pas de requête en 404).
+ */
+export function voicedSceneIds(rawTimings) {
+  if (!rawTimings || typeof rawTimings !== 'object') return new Set();
+  return new Set(Object.keys(rawTimings).filter((id) => Number(rawTimings[id]) > 0));
+}
+
+/**
  * Joue les pistes de voix par scène en les recalant sur l'horloge.
  * Aucune piste pour une scène, ou un fichier absent : silence, jamais d'erreur.
  */
@@ -173,7 +183,7 @@ function createVoice(cues, doc) {
       if (!cue) { stopAll(); return; }
 
       const audio = elements.get(cue.sceneId);
-      if (!audio) return;
+      if (!audio) { stopAll(); return; }
 
       if (currentId !== cue.sceneId) {
         stopAll();
@@ -244,7 +254,8 @@ export async function render(container, params = {}) {
   stage.appendChild(subtitle);
 
   const cues = buildCues(chapter, timings.byScene);
-  const voice = createVoice(cues, document);
+  const voiced = voicedSceneIds(rawTimings);
+  const voice = createVoice(cues.filter((cue) => voiced.has(cue.sceneId)), document);
   const clock = createClock({ duration: built.duration });
 
   let frame = null;
@@ -364,7 +375,9 @@ export async function render(container, params = {}) {
     });
   }
 
-  if (!voice.hasAnyTrack()) {
+  if (!cues.some((cue) => voiced.has(cue.sceneId))) {
+    notice.textContent = 'Voix off non disponible pour le moment : la lecture se fait en silence, avec les sous-titres.';
+  } else if (!voice.hasAnyTrack()) {
     notice.textContent = 'Voix off en cours de chargement. Si elle reste absente, la lecture se fait en silence avec les sous-titres.';
   }
 
