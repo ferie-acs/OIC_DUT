@@ -590,3 +590,7 @@ td>.plate.plate-sm+small{display:block;margin:4px 0 0}
 @media(max-width:1279px){
   .data-table.tc-stacked .badge{max-width:100%;white-space:normal;height:auto;text-align:left}
 }
+/* Largeurs intermédiaires : les paires de panneaux trop étroites (moins de 400 px chacune) s'empilent. */
+@media(min-width:701px) and (max-width:1200px){
+  .main-content :is(.ops-grid,.lc-two-cols,.d4-two,.st-two.d2-two){grid-template-columns:minmax(0,1fr)}
+}
