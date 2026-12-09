@@ -7,6 +7,7 @@ import { DUT_STATUS, DUT_STATUS_LABELS } from '../core/constants.js';
 import * as dutService from '../services/dut.service.js';
 import { staggerIn } from '../core/motion.js?v=oic-blue';
 import { pendingMissions, createDutFromMission } from '../services/b2f-link.service.js';
+import { plate } from '../core/plate.js';
 
 const FILTERS = [
   { key: 'ALL', label: 'Tous' },
@@ -98,7 +99,7 @@ function renderTable(container, user) {
           <td>${escapeHtml(d.general.transporterName || '—')}</td>
           <td>${escapeHtml(d.expediteur.raisonSociale || '—')}</td>
           <td>${escapeHtml(d.destinataire.raisonSociale || '—')}</td>
-          <td>${escapeHtml(d.general.immatriculation || '—')}</td>
+          <td>${plate(d.general.immatriculation)}</td>
           <td><span class="badge status-${d.status}"><span class="badge-dot"></span>${DUT_STATUS_LABELS[d.status]}</span>${d.canary ? ' <span class="badge badge-warning">Piège</span>' : ''}</td>
           <td class="text-right"><span class="link-action">Ouvrir</span></td>
         </tr>

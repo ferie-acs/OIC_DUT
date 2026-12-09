@@ -6,6 +6,7 @@ import { getCurrentUser } from '../core/auth.js';
 import { can } from '../core/permissions.js';
 import { DUT_STATUS_LABELS } from '../core/constants.js';
 import { DRIVER_CRITERIA, searchByDriver, myControls } from '../services/road-control.service.js';
+import { plate } from '../core/plate.js';
 
 const TABS = [
   { path: '/control', label: 'Scanner un QR', icon: 'scan', permission: 'control.scan' },
@@ -83,7 +84,7 @@ function renderResults(target, results, total) {
         <div class="recap-grid" style="margin-top:var(--s3)">
           <div class="recap-item"><span>Conducteur en charge</span><strong>${escapeHtml([dut.general.driverNom, dut.general.driverPrenoms].filter(Boolean).join(' ') || '—')}</strong></div>
           <div class="recap-item"><span>Permis · pièce</span><strong>${escapeHtml(dut.general.driverPermis || '—')} · ${escapeHtml(dut.general.driverPiece || '—')}</strong></div>
-          <div class="recap-item"><span>Véhicule</span><strong>${escapeHtml(dut.general.immatriculation || '—')}</strong></div>
+          <div class="recap-item"><span>Véhicule</span>${plate(dut.general.immatriculation)}</div>
           <div class="recap-item"><span>Transporteur</span><strong>${escapeHtml(dut.general.transporterName || '—')}</strong></div>
           <div class="recap-item"><span>Trajet</span><strong>${escapeHtml(dut.trajet?.chargement?.ville || '—')} → ${escapeHtml(dut.trajet?.dechargement?.ville || '—')}</strong></div>
           <div class="recap-item"><span>Validé le</span><strong>${formatDate(dut.validatedAt)}</strong></div>

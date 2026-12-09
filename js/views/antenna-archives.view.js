@@ -8,6 +8,7 @@ import * as lifecycle from '../services/dut-lifecycle.service.js';
 import { listAntennasForSubmission } from '../services/dut-lifecycle.service.js';
 import { openArchiveModal } from './dut-lifecycle.view.js';
 import { getDut } from '../services/dut.service.js';
+import { plate } from '../core/plate.js';
 
 const iso = (d) => d.toISOString().slice(0, 10);
 function monthBounds(offset = 0) {
@@ -89,7 +90,7 @@ export function render(container) {
           <td class="fw-medium ta-nowrap">${escapeHtml(d.dutNumber)}</td>
           <td>${formatDate(d.validatedAt)}</td>
           <td>${escapeHtml(d.partnerName || '—')}</td>
-          <td class="ta-nowrap">${escapeHtml(d.general?.immatriculation || '—')}</td>
+          <td class="ta-nowrap">${plate(d.general?.immatriculation)}</td>
           <td><span class="badge status-${d.status}"><span class="badge-dot"></span>${DUT_STATUS_LABELS[d.status]}</span></td>
           <td class="text-right"><button type="button" class="btn btn-secondary btn-sm" data-archive>${icon('archive', { size: 14 })} Contrôler et archiver</button></td>
         </tr>`).join('')}</tbody>`

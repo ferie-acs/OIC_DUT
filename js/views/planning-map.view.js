@@ -1,5 +1,6 @@
 import { findCity, routePoints } from '../data/cities.js';
 import { escapeHtml as esc } from '../core/utils.js';
+import { plate } from '../core/plate.js';
 
 const CI_CENTER = [7.54, -5.55];
 const durationOf = (a, b) => { const h = Math.round((Date.parse(b) - Date.parse(a)) / 36e5); if (!Number.isFinite(h) || h <= 0) return ''; const d = Math.floor(h / 24), r = h % 24; return d ? (r ? `${d} j ${r} h` : `${d} j`) : `${h} h`; };
@@ -30,7 +31,7 @@ export function mountTripMap(container, rows, { colorOf, selectedId = null, onSe
   listEl.innerHTML = trips.length ? trips.map((t) => `
     <button type="button" class="plan-map-item" data-trip="${esc(t.id)}" aria-pressed="false">
       <i class="plan-dot ${t.colorName === 'blue' ? '' : t.colorName}"></i>
-      <span><strong>${esc(t.row.dut.general?.immatriculation || 'Camion à préciser')}</strong><small>${esc(t.from.name)} → ${esc(t.to.name)}</small><small class="plan-map-when">${esc(when(t.row.start))} → ${esc(when(t.row.end))}${durationOf(t.row.start, t.row.end) ? ` · <b>${esc(durationOf(t.row.start, t.row.end))}</b>` : ''}</small></span>
+      <span>${plate(t.row.dut.general?.immatriculation, { fallback: 'Camion à préciser' })}<small>${esc(t.from.name)} → ${esc(t.to.name)}</small><small class="plan-map-when">${esc(when(t.row.start))} → ${esc(when(t.row.end))}${durationOf(t.row.start, t.row.end) ? ` · <b>${esc(durationOf(t.row.start, t.row.end))}</b>` : ''}</small></span>
     </button>`).join('') : '<p class="plan-map-empty">Aucun trajet avec deux villes connues sur cette période.</p>';
 
   if (!window.L || !mapEl) {

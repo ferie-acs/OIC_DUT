@@ -8,6 +8,7 @@ import { DUT_STATUS_LABELS } from '../core/constants.js';
 import * as S from '../services/supervision.service.js';
 import { verdictOf } from '../services/supervision.service.js';
 import { mountComparator } from './comparator.component.js';
+import { plate } from '../core/plate.js';
 
 const ACTOR_INTRO = { antennes: ['map', 'Chaque antenne : dossiers de son périmètre, relecture, contrôles à son poste.'], partenaires: ['layers', 'Les émetteurs de DUT : volumes, numéros consommés, taux de rejet, anomalies.'], controleurs: ['shield', 'Les agents de terrain : scans, verdicts, dérogations, poste habituel.'], transporteurs: ['truck', 'Les transporteurs et leurs véhicules : DUT transportés, contrôles subis, incidents.'] };
 const MAIN_METRIC = { antennes: 'duts', partenaires: 'duts', controleurs: 'scans', transporteurs: 'duts' };
@@ -218,7 +219,7 @@ function renderProfile(container, actor, id) {
           <div class="card"><div class="card-header"><h3>Journal d’audit</h3></div>${journalHtml(p.journal)}</div>
         </div>
         <aside class="sup-side">
-          <div class="card"><div class="card-header"><h3>Véhicules</h3></div>${p.vehicules.length ? `<ul class="sup-list">${p.vehicules.map((v) => `<li><span>${esc(v.immatriculation)}<small>${esc(v.type || '')}${Number(v.capaciteTonnes) > 0 ? ` · ${num(Number(v.capaciteTonnes), 1)} t` : ''}</small></span></li>`).join('')}</ul>` : '<p class="sup-empty">Aucun véhicule.</p>'}</div>
+          <div class="card"><div class="card-header"><h3>Véhicules</h3></div>${p.vehicules.length ? `<ul class="sup-list">${p.vehicules.map((v) => `<li><span>${plate(v.immatriculation)}<small>${esc(v.type || '')}${Number(v.capaciteTonnes) > 0 ? ` · ${num(Number(v.capaciteTonnes), 1)} t` : ''}</small></span></li>`).join('')}</ul>` : '<p class="sup-empty">Aucun véhicule.</p>'}</div>
         </aside>
       </div>`, exportBtn);
   }

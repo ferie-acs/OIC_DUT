@@ -8,6 +8,7 @@ import { vehicles } from '../services/referentials.service.js';
 import { animateCountUps, staggerIn } from '../core/motion.js?v=oic-blue';
 import * as workspace from '../services/workspace.service.js';
 import { transportActionsHtml, bindTransportActions, currentStage, stageLabel } from './transport-actions.js';
+import { plate } from '../core/plate.js';
 
 export function render(container) {
   const user = getCurrentUser();
@@ -48,7 +49,7 @@ export function render(container) {
         <div class="stack gap-2">
           ${myVehicles.map((v) => `
             <div class="card-flat" style="padding:12px 14px">
-              <div class="row-between"><strong>${escapeHtml(v.immatriculation)}</strong><span class="text-muted" style="font-size:.75rem">${escapeHtml(v.type || '')}</span></div>
+              <div class="row-between">${plate(v.immatriculation)}<span class="text-muted" style="font-size:.75rem">${escapeHtml(v.type || '')}</span></div>
               <div class="text-muted" style="font-size:.72rem;margin-top:2px">PTAC ${v.ptac || '—'} t · Carte transport ${escapeHtml(v.carteTransport || '—')}</div>
             </div>
           `).join('') || '<p class="text-muted" style="font-size:.85rem">Aucun véhicule rattaché.</p>'}
@@ -68,7 +69,7 @@ export function render(container) {
           <tr data-id="${d.id}">
             <td>${formatDate(d.createdAt)}</td>
             <td class="fw-medium ta-nowrap">${escapeHtml(d.dutNumber || '—')}</td>
-            <td class="ta-nowrap">${escapeHtml(d.general.immatriculation || '—')}</td>
+            <td class="ta-nowrap">${plate(d.general.immatriculation)}</td>
             <td>${escapeHtml(d.trajet.chargement.ville || '—')} → ${escapeHtml(d.trajet.dechargement.ville || '—')}</td>
             <td><span class="badge status-${d.status}"><span class="badge-dot"></span>${DUT_STATUS_LABELS[d.status]}</span></td>
             <td><span class="badge stage-${stages[d.id]}">${escapeHtml(stageLabel(d.id))}</span></td>

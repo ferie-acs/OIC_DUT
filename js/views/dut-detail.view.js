@@ -18,6 +18,7 @@ import { transportActionsHtml, bindTransportActions, stageLabel, nextStage } fro
 // Lot d3 : cycle de vie du DUT et contrôle
 import { lifecycleActionsHtml, bindLifecycleActions, lifecycleCardsHtml, openWithdrawModal, withdrawnAlertHtml, canWithdraw } from './dut-lifecycle.view.js';
 import { billingDetail } from '../services/dut-billing.service.js';
+import { plate } from '../core/plate.js';
 
 const DONE_ACTIONS = ['DUT_VALIDATED', 'DUT_UNSUSPENDED'];
 const ACCOUNT_LABELS = { PROPRE: 'Compte propre', AUTRUI: 'Pour autrui', SOUS_TRAITANCE: 'Sous-traitance' };
@@ -196,7 +197,7 @@ function renderDetailTab(container, dut) {
         <article class="card dd-card">
           <header class="dd-card-head">${icon('truck', { size: 18 })}<h3>Véhicule et conducteur</h3></header>
           <div class="dd-vehicle">
-            <div class="dd-plate" aria-label="Immatriculation">${escapeHtml(dut.general.immatriculation || '—')}</div>
+            <div class="dd-plate plate" aria-label="Immatriculation">${escapeHtml(dut.general.immatriculation || '—')}</div>
             <dl class="dd-list">
               ${dlRow('Transporteur', dut.general.transporterName)}
               ${dlRow('Conducteur', driver)}
@@ -295,7 +296,7 @@ function heroHtml(dut, totalsM) {
       </div>
       <dl class="dd-facts">
         <div><dt>Transporteur</dt><dd>${escapeHtml(dut.general.transporterName || '—')}</dd></div>
-        <div><dt>Véhicule</dt><dd>${escapeHtml(dut.general.immatriculation || '—')}</dd></div>
+        <div><dt>Véhicule</dt><dd>${plate(dut.general.immatriculation)}</dd></div>
         <div><dt>Marchandise</dt><dd>${escapeHtml(goods || '—')}${totalsM.poidsTonnes ? ` · ${formatNumber(totalsM.poidsTonnes, 1)} t` : ''}</dd></div>
         <div><dt>Valeur déclarée</dt><dd>${formatMoney(totalsM.valeur)}</dd></div>
       </dl>

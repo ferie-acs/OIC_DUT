@@ -9,6 +9,7 @@ import { animateCountUps, staggerIn } from '../core/motion.js?v=oic-blue';
 import { antennaSynthesis } from '../services/synthesis.service.js';
 import { kpi as tile, kpis as tiles } from './direction-ui.js';
 import { sectionHeading, opsCard, linkList, barList, summaryLines, badge, footnote, num, pct, hours, fcfa } from './synthesis-ui.js';
+import { plate } from '../core/plate.js';
 
 export function render(container) {
   const user = getCurrentUser();
@@ -58,7 +59,7 @@ export function render(container) {
             <td>${formatDate(d.submittedAt)}</td>
             <td>${escapeHtml(d.partnerName)}</td>
             <td>${escapeHtml(d.general.transporterName || '—')}</td>
-            <td>${escapeHtml(d.general.immatriculation || '—')}</td>
+            <td>${plate(d.general.immatriculation)}</td>
             <td><span class="badge status-${d.status}"><span class="badge-dot"></span>${DUT_STATUS_LABELS[d.status]}</span></td>
             <td class="text-right"><span class="link-action">Examiner</span></td>
           </tr>

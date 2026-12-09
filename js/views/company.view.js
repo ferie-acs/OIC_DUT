@@ -11,6 +11,7 @@ import { listCompanyUsers, companyRoles, createCompanyUser, updateCompanyUser, s
 import { agentActivity, PERIODS } from '../services/agent-activity.service.js';
 import { myFleet, declareVehicle, cancelDeclaration, VEHICLE_TYPES, KIND_LABELS, DECL_STATUS_LABELS, ECHEANCES } from '../services/vehicle-declarations.service.js';
 import { esc, formatDate, formatDateTime, pageHeader, tabsNav, kpis, identity, field, formModal, reasonModal, fail, accountBadge, orgBadge, empty, readFile, stateHistory } from './d1-ui.js';
+import { plate } from '../core/plate.js';
 
 const isTransporter = (u) => u.role === ROLES.TRANSPORTEUR;
 function companyTabs(user, active) {
@@ -205,13 +206,13 @@ export function renderFleet(root) {
     <section class="card sup-table-card">
       <div class="sup-table-head"><div><h2>Ma flotte</h2><p>Carte grise, PTAC, carte de transport et échéances.</p></div><div class="sup-table-tools"><button type="button" class="btn btn-primary" id="add-vehicle">${icon('plus', { size: 15 })} Déclarer un véhicule</button></div></div>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Immatriculation</th><th>Type</th><th class="num">PTAC</th><th>Carte grise</th><th>Carte de transport</th><th>Échéances</th><th>Actions</th></tr></thead><tbody>
-      ${vehicles.length ? vehicles.map((v) => `<tr><td><strong>${esc(v.immatriculation)}</strong></td><td>${esc(v.type || '—')}</td><td class="num">${esc(String(v.ptac ?? '—'))} t</td><td>${esc(v.cartegrise || '—')}</td><td>${esc(v.carteTransport || '—')}</td><td>${deadlineBadges(v) || '<span class="text-muted">Non renseignées</span>'}</td><td>${v.pending ? `<span class="badge badge-warning">${esc(KIND_LABELS[v.pending.kind])} en attente</span>` : `<div class="admin-actions"><button class="btn btn-secondary btn-sm" data-update="${esc(v.id)}">Mettre à jour</button><button class="btn btn-ghost btn-sm" data-retire="${esc(v.id)}">Retirer</button></div>`}</td></tr>`).join('') : `<tr><td class="table-empty" colspan="7">Aucun véhicule validé.</td></tr>`}
+      ${vehicles.length ? vehicles.map((v) => `<tr><td>${plate(v.immatriculation)}</td><td>${esc(v.type || '—')}</td><td class="num">${esc(String(v.ptac ?? '—'))} t</td><td>${esc(v.cartegrise || '—')}</td><td>${esc(v.carteTransport || '—')}</td><td>${deadlineBadges(v) || '<span class="text-muted">Non renseignées</span>'}</td><td>${v.pending ? `<span class="badge badge-warning">${esc(KIND_LABELS[v.pending.kind])} en attente</span>` : `<div class="admin-actions"><button class="btn btn-secondary btn-sm" data-update="${esc(v.id)}">Mettre à jour</button><button class="btn btn-ghost btn-sm" data-retire="${esc(v.id)}">Retirer</button></div>`}</td></tr>`).join('') : `<tr><td class="table-empty" colspan="7">Aucun véhicule validé.</td></tr>`}
       </tbody></table></div>
     </section>
     <section class="card sup-table-card">
       <div class="sup-table-head"><div><h2>Mes déclarations</h2><p>Suivi des demandes transmises à l’OIC.</p></div></div>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Véhicule</th><th>Nature</th><th>État</th><th>Décision</th><th></th></tr></thead><tbody>
-      ${fleet.declarations.length ? fleet.declarations.map((d) => `<tr><td>${formatDate(d.createdAt)}</td><td><strong>${esc(d.data.immatriculation)}</strong></td><td>${esc(KIND_LABELS[d.kind])}</td><td><span class="badge ${declTone[d.status]}">${esc(DECL_STATUS_LABELS[d.status])}</span></td><td>${d.decidedBy ? `${esc(d.decidedBy)}${d.decisionMotif ? `<br><small>${esc(d.decisionMotif)}</small>` : ''}` : '—'}</td><td>${d.status === 'EN_ATTENTE' ? `<button class="btn btn-ghost btn-sm" data-cancel="${esc(d.id)}">Annuler</button>` : ''}</td></tr>`).join('') : '<tr><td class="table-empty" colspan="6">Aucune déclaration.</td></tr>'}
+      ${fleet.declarations.length ? fleet.declarations.map((d) => `<tr><td>${formatDate(d.createdAt)}</td><td>${plate(d.data.immatriculation)}</td><td>${esc(KIND_LABELS[d.kind])}</td><td><span class="badge ${declTone[d.status]}">${esc(DECL_STATUS_LABELS[d.status])}</span></td><td>${d.decidedBy ? `${esc(d.decidedBy)}${d.decisionMotif ? `<br><small>${esc(d.decisionMotif)}</small>` : ''}` : '—'}</td><td>${d.status === 'EN_ATTENTE' ? `<button class="btn btn-ghost btn-sm" data-cancel="${esc(d.id)}">Annuler</button>` : ''}</td></tr>`).join('') : '<tr><td class="table-empty" colspan="6">Aucune déclaration.</td></tr>'}
       </tbody></table></div>
     </section>`;
   const refresh = () => renderFleet(root);

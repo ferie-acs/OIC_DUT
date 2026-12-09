@@ -11,6 +11,7 @@ import { listAntennas } from '../services/directory.service.js';
 import { getAllDuts } from '../repositories/dut.repository.js';
 import { buildSignedUri } from '../services/qr.service.js';
 import { controlTabsHtml, bindControlTabs } from './control-driver.view.js'; // Lot d3 : recherche par conducteur, historique
+import { plate } from '../core/plate.js';
 
 let html5QrInstance = null;
 let lastGeo = null;
@@ -218,7 +219,7 @@ async function renderResult(container, rawToken) {
       <div class="card">
         <div class="recap-grid">
           <div class="recap-item"><span>Transporteur</span><strong>${escapeHtml(dut.general?.transporterName || '—')}</strong></div>
-          <div class="recap-item"><span>Véhicule</span><strong>${escapeHtml(dut.general?.immatriculation || '—')}</strong></div>
+          <div class="recap-item"><span>Véhicule</span>${plate(dut.general?.immatriculation)}</div>
           <div class="recap-item"><span>Trajet</span><strong>${escapeHtml(dut.trajet?.chargement?.ville || '—')} → ${escapeHtml(dut.trajet?.dechargement?.ville || '—')}</strong></div>
           <div class="recap-item"><span>Date validation</span><strong>${formatDateTime(dut.validatedAt)}</strong></div>
         </div>

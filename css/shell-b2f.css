@@ -241,6 +241,11 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 /* ===== Plaque d'immatriculation : gabarit ivoirien =====
    Fond blanc, caractères noirs étroits, bandeau noir à gauche, cartouche « CI » à droite.
    La plaque reste blanche en thème sombre : c'est la représentation d'un objet réel. */
-.dd-plate,:root[data-theme="dark"] .dd-plate{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 46px 4px 34px;border:1px solid #1A1A1A;border-radius:7px;background:#F7F7F5;color:#1D1D1B;font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-stretch:condensed;font-size:27px;font-weight:700;line-height:1;letter-spacing:1px;white-space:nowrap;overflow:hidden;box-shadow:0 1px 2px rgba(11,31,58,.18)}
-.dd-plate::before{content:"";position:absolute;inset:0 auto 0 0;width:24px;background:#1D1D1B}
-.dd-plate::after{content:"CI";position:absolute;top:0;right:0;width:36px;height:56%;display:grid;place-items:center;background:#1D1D1B;color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px;border-left:1px solid #1D1D1B}
+.plate,.dd-plate,:root[data-theme="dark"] .dd-plate{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 46px 4px 34px;border:1px solid #1A1A1A;border-radius:7px;background:#F7F7F5;color:#1D1D1B;font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-stretch:condensed;font-size:27px;font-weight:700;line-height:1;letter-spacing:1px;white-space:nowrap;overflow:hidden;box-shadow:0 1px 2px rgba(11,31,58,.18)}
+.plate::before,.dd-plate::before{content:"";position:absolute;inset:0 auto 0 0;width:24px;background:#1D1D1B}
+.plate::after,.dd-plate::after{content:"CI";position:absolute;top:0;right:0;width:36px;height:56%;display:grid;place-items:center;background:#1D1D1B;color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px;border-left:1px solid #1D1D1B}
+/* Version réduite : tableaux, listes, planning. Mêmes proportions, même gabarit. */
+.plate.plate-sm{min-height:24px;padding:2px 28px 2px 16px;border-radius:4px;font-size:14px;letter-spacing:.4px;vertical-align:middle;box-shadow:none}
+.plate.plate-sm::before{width:9px}
+.plate.plate-sm::after{width:20px;height:58%;font-size:8.5px;letter-spacing:0}
+.plate.plate-sm+small,.plate.plate-sm+span{margin-left:8px}
