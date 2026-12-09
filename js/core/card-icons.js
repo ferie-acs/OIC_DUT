@@ -2,6 +2,7 @@
 // Si la carte n'a pas d'icône, on lui en attribue une d'après son titre.
 // Réservé aux compteurs du planning et du centre d'actions : indicateurs à courbe, graphiques, tableaux, listes, cartes et bandeaux n'en portent pas.
 import { icon } from './icons.js';
+import { upgradeCardIcons } from './icon-art.js';
 
 const CARD_SELECTOR = '.plan-summary > div, .ac-metric';
 const OWN_ICON = '.kpi-icon svg, .ac-icon svg, .card-header svg, .chart-head svg, .ant-pin svg, .sup-avatar svg, :scope > svg, h3 svg, h2 svg';
@@ -56,7 +57,8 @@ export function decorateCards(root = document) {
 export function watchCards(root) {
   if (!root || !('MutationObserver' in window)) return;
   let pending = null;
-  const schedule = () => { if (pending) return; pending = requestAnimationFrame(() => { pending = null; decorateCards(root); }); };
+  const schedule = () => { if (pending) return; pending = requestAnimationFrame(() => { pending = null; decorateCards(root); upgradeCardIcons(root); }); };
   new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
   decorateCards(root);
+  upgradeCardIcons(root);
 }
