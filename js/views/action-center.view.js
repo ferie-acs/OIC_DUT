@@ -26,10 +26,7 @@ export function mountActionSummary(container, user) {
   const urgentCount = actions.filter(a => a.urgent).length;
   const incidentCount = actions.filter(a => a.category === 'INCIDENT').length;
   const node = document.createElement('section'); node.className = 'dash-welcome'; node.setAttribute('aria-label', 'Votre journée');
-  // Bandeau compact : les trois chiffres du jour et l'accès au centre d'actions (plus d'image d'illustration).
-  const figure = (n, one, many) => `<div class="dash-day-figure"><strong>${n}</strong><span>${plural(n, one, many)}</span></div>`;
-  node.className = 'dash-day';
-  node.innerHTML = `<div class="dash-day-figures">${figure(actions.length, 'action à suivre', 'actions à suivre')}${figure(urgentCount, 'prioritaire', 'prioritaires')}${figure(incidentCount, 'incident ouvert', 'incidents ouverts')}</div><a class="btn btn-primary" href="#/actions">Ouvrir le centre d’actions ${icon('arrowRight', {size:16})}</a>`;
+  node.innerHTML = `<div class="dash-welcome-copy"><h2><span class="dash-welcome-count">${actions.length}</span> ${plural(actions.length, 'action à suivre', 'actions à suivre')}</h2><p>${urgentCount} ${plural(urgentCount, 'prioritaire', 'prioritaires')} · ${incidentCount} ${plural(incidentCount, 'incident ouvert', 'incidents ouverts')}</p><a class="btn btn-primary" href="#/actions">Ouvrir le centre d’actions ${icon('arrowRight', {size:16})}</a></div><img src="assets/images/dut-transport-illustration.png" alt="" width="1536" height="1024">`;
   const anchor = container.querySelector('.page-header-rule');
   if (anchor) anchor.after(node); else container.prepend(node);
 }

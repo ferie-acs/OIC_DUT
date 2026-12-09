@@ -379,18 +379,3 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
   /* Les actions de ligne prennent 44 px : le nom du site passe à la ligne au lieu d'être tronqué. */
   .ant-body strong{white-space:normal;overflow-wrap:anywhere}
 }
-/* ===== Bandeau du jour : trois chiffres et l'accès au centre d'actions (remplace l'image d'accueil) ===== */
-.dash-day{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:24px;padding:20px 24px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
-.dash-day-figures{display:flex;flex-wrap:wrap;gap:0;min-width:0}
-.dash-day-figure{display:flex;flex-direction:column;gap:2px;padding:0 28px;border-left:1px solid var(--border)}
-.dash-day-figure:first-child{padding-left:0;border-left:0}
-.dash-day-figure strong{font-size:var(--fs-3xl);font-weight:var(--fw-bold);letter-spacing:var(--ls-tight);line-height:1.1;color:var(--figure);font-variant-numeric:tabular-nums}
-.dash-day-figure span{font-size:var(--fs-base);color:var(--text-secondary)}
-@media (max-width:700px){
-.dash-day{padding:16px;gap:16px}
-.dash-day-figures{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.dash-day-figure{padding:0 10px}
-.dash-day-figure strong{font-size:var(--fs-2xl)}
-.dash-day-figure span{font-size:var(--fs-sm)}
-.dash-day .btn{width:100%;justify-content:center}
-}
