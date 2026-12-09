@@ -1,6 +1,7 @@
 // Lot d5 : contrats d'objectifs (préparer, attribuer, valider), saisie des résultats, écarts et taux d'atteinte,
 // actions correctives et catalogue d'indicateurs. Même écran pour l'antenne, limité à ses objectifs.
 import { getCurrentUser } from '../core/auth.js';
+import { plural } from '../core/utils.js';
 import { filterOptions } from '../services/statistics.service.js';
 import { listAgents } from '../services/agents.service.js';
 import * as O from '../services/objectives.service.js';
@@ -42,9 +43,9 @@ function renderContracts(container) {
   const lines = inForce.flatMap((c) => c.lines);
   container.innerHTML = `${header(`${base()}/objectifs`, allowed('objectives.manage') ? `<button type="button" class="btn btn-primary" id="co-new">${icon('plus', { size: 15 })} Nouveau contrat</button>` : '')}
     ${kpis([
-      kpi('Contrats en vigueur', num(inForce.length), `${num(lines.length)} objectif(s) attribué(s)`, 'green'),
+      kpi('Contrats en vigueur', num(inForce.length), `${num(lines.length)} ${plural(lines.length, 'objectif attribué', 'objectifs attribués')}`, 'green'),
       kpi('Taux d’atteinte moyen', pct(O.globalAttainment(lines.map((l) => l.taux))), 'contrats en vigueur', 'navy'),
-      kpi('Objectifs non atteints', num(lines.filter((l) => l.statut === 'NON_ATTEINT').length), `${num(lines.filter((l) => l.statut === 'PROCHE').length)} proche(s) de la cible`, 'rose'),
+      kpi('Objectifs non atteints', num(lines.filter((l) => l.statut === 'NON_ATTEINT').length), `${num(lines.filter((l) => l.statut === 'PROCHE').length)} ${plural(lines.filter((l) => l.statut === 'PROCHE').length, 'proche', 'proches')} de la cible`, 'rose'),
       isAntenna() ? kpi('Sans résultat', num(lines.filter((l) => l.statut === 'SANS_RESULTAT').length), 'résultat à saisir', 'amber') : kpi('À valider', num(list.filter((c) => c.status === 'SOUMIS').length), 'soumis par le pilotage', 'amber'),
     ])}
     ${tableCard({ title: 'Contrats', intro: 'Cliquez sur un contrat pour voir les objectifs, saisir les résultats et suivre les écarts.', rows: list, empty: 'Aucun contrat d’objectifs.', link: (c) => `${base()}/objectifs/${c.id}`,
@@ -79,7 +80,7 @@ function renderContract(container, id) {
     ${c.status === 'BROUILLON' && c.rejection ? `<div class="st-alerts"><span class="st-alert is-warning">${icon('alertCircle', { size: 14 })} Renvoyé par ${esc(c.rejection.by)} le ${formatDate(c.rejection.at)} : ${esc(c.rejection.reason)}</span></div>` : ''}
     ${selfBlocked ? `<div class="st-alerts"><span class="st-alert is-info">${icon('info', { size: 14 })} Vous avez préparé ou soumis ce contrat : sa validation revient à une autre personne habilitée.</span></div>` : ''}
     ${kpis([
-      kpi('Objectifs', num(c.lines.length), `${num(new Set(c.lines.map((l) => l.assignee.id)).size)} bénéficiaire(s)`),
+      kpi('Objectifs', num(c.lines.length), `${num(new Set(c.lines.map((l) => l.assignee.id)).size)} ${plural(new Set(c.lines.map((l) => l.assignee.id)).size, 'bénéficiaire', 'bénéficiaires')}`),
       kpi('Atteints', num(c.lines.filter((l) => l.statut === 'ATTEINT').length), '', 'green'),
       kpi('Proches de la cible', num(c.lines.filter((l) => l.statut === 'PROCHE').length), 'entre 80 et 100 %', 'amber'),
       kpi('Non atteints', num(c.nonAtteints), 'moins de 80 %', 'rose'),

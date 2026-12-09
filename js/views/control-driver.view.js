@@ -1,6 +1,6 @@
 // Lot d3 : contrôle sur route — recherche d'un DUT par conducteur et historique des contrôles de l'agent.
 import { icon } from '../core/icons.js';
-import { escapeHtml, formatDate, formatDateTime } from '../core/utils.js';
+import { escapeHtml, formatDate, formatDateTime, plural } from '../core/utils.js';
 import { navigate } from '../core/router.js';
 import { getCurrentUser } from '../core/auth.js';
 import { can } from '../core/permissions.js';
@@ -73,7 +73,7 @@ function renderResults(target, results, total) {
     return;
   }
   target.innerHTML = `
-    <p class="text-muted lc-result-count">${total} DUT trouvé(s)${total > results.length ? ` · ${results.length} affichés` : ''} · le statut affiché est celui du système</p>
+    <p class="text-muted lc-result-count">${total} DUT ${plural(total, 'trouvé', 'trouvés')}${total > results.length ? ` · ${results.length} affichés` : ''} · le statut affiché est celui du système</p>
     <div class="stack gap-3">${results.map(({ dut, matchedOn, rang, conducteur }) => `
       <div class="card">
         <div class="row-between" style="gap:var(--s2);flex-wrap:wrap">

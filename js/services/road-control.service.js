@@ -5,7 +5,7 @@
  * - Chaque recherche est une vérification journalisée (agent, critère, résultats, date, poste).
  * - L'agent consulte l'historique de ses propres contrôles (scans de QR et recherches).
  */
-import { uuid, nowIso } from '../core/utils.js';
+import { uuid, nowIso, plural } from '../core/utils.js';
 import { getCurrentUser } from '../core/auth.js';
 import { requirePermission } from '../core/permissions.js';
 import { AUDIT_ACTIONS, DUT_STATUS } from '../core/constants.js';
@@ -71,7 +71,7 @@ export function searchByDriver(critere, valeur) {
   });
   auditService.log(AUDIT_ACTIONS.CONTROL_DRIVER_SEARCH, {
     newValue: String(results.length),
-    note: `${DRIVER_CRITERIA[critere]} « ${value} » — ${results.length} DUT trouvé(s)${post ? ` — poste ${post.name}` : ''}`,
+    note: `${DRIVER_CRITERIA[critere]} « ${value} » — ${results.length} DUT ${plural(results.length, 'trouvé', 'trouvés')}${post ? ` — poste ${post.name}` : ''}`,
   });
   return { entry, results: shown, total: results.length };
 }
@@ -94,9 +94,9 @@ export function myControls(user = getCurrentUser(), { from = '', to = '' } = {})
     detail: c.mode === 'HORS_LIGNE' ? 'Scan du QR · hors ligne' : 'Scan du QR · en ligne', postName: c.postName || '',
   }));
   const searches = getAllControlSearches().filter((s) => s.agentId === user.id).map((s) => ({
-    id: s.id, type: 'RECHERCHE', date: s.date, dutId: s.dutIds[0] || null, dutNumber: s.dutNumbers.length > 1 ? `${s.dutNumbers[0]} et ${s.resultCount - 1} autre(s)` : (s.dutNumbers[0] || ''),
+    id: s.id, type: 'RECHERCHE', date: s.date, dutId: s.dutIds[0] || null, dutNumber: s.dutNumbers.length > 1 ? `${s.dutNumbers[0]} et ${s.resultCount - 1} ${plural(s.resultCount - 1, 'autre', 'autres')}` : (s.dutNumbers[0] || ''),
     verdict: searchVerdict(s.statuses),
-    detail: `${DRIVER_CRITERIA[s.critere]} « ${s.valeur} » · ${s.resultCount} résultat(s)`, postName: s.postName || '',
+    detail: `${DRIVER_CRITERIA[s.critere]} « ${s.valeur} » · ${s.resultCount} ${plural(s.resultCount, 'résultat', 'résultats')}`, postName: s.postName || '',
   }));
   return [...scans, ...searches]
     .filter((x) => (!from || (x.date || '').slice(0, 10) >= from) && (!to || (x.date || '').slice(0, 10) <= to))

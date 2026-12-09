@@ -1,7 +1,7 @@
 // Lot d2 : encaissements (caisse et comptabilité OIC, antenne au guichet, administration OIC).
 // Saisie de l'encaissement, puis validation ou rejet par une autre personne que la saisie.
 import { icon } from '../core/icons.js';
-import { escapeHtml as esc, formatDate, formatDateTime } from '../core/utils.js';
+import { escapeHtml as esc, formatDate, formatDateTime, plural } from '../core/utils.js';
 import { getCurrentUser } from '../core/auth.js';
 import { can } from '../core/permissions.js';
 import { openModal, toast, promptAction, confirmAction } from '../core/ui.js';
@@ -37,9 +37,9 @@ export function render(container) {
     rows = P.listPayments(filters);
     const sum = P.summarize(rows);
     container.querySelector('#pay-kpis').innerHTML = [
-      kpi('À encaisser', fcfa(sum.aEncaisser.amount), `${n(sum.aEncaisser.count)} créance(s)`, 'rose', 'wallet'),
-      kpi('Encaissés à valider', fcfa(sum.aValider.amount), `${n(sum.aValider.count)} saisie(s)`, 'amber', 'clock'),
-      kpi('Paiements validés', fcfa(sum.valides.amount), `${n(sum.valides.count)} paiement(s)`, 'green', 'checkCircle'),
+      kpi('À encaisser', fcfa(sum.aEncaisser.amount), `${n(sum.aEncaisser.count)} ${plural(sum.aEncaisser.count, 'créance', 'créances')}`, 'rose', 'wallet'),
+      kpi('Encaissés à valider', fcfa(sum.aValider.amount), `${n(sum.aValider.count)} ${plural(sum.aValider.count, 'saisie', 'saisies')}`, 'amber', 'clock'),
+      kpi('Paiements validés', fcfa(sum.valides.amount), `${n(sum.valides.count)} ${plural(sum.valides.count, 'paiement', 'paiements')}`, 'green', 'checkCircle'),
       kpi('Opérations', n(rows.length), 'dans la sélection', 'navy', 'receipt'),
     ].join('');
     container.querySelector('#pay-rows').innerHTML = rows.length ? rows.map((p) => {
@@ -52,7 +52,7 @@ export function render(container) {
       return `<tr>
         <td><button type="button" class="link-action d2-link" data-detail="${esc(p.id)}">${esc(p.ref)}</button><small class="d2-sub">${formatDate(p.createdAt)}</small></td>
         <td><strong>${esc(p.partnerName)}</strong><small class="d2-sub">${esc(P.CLIENT_TYPE_LABELS[p.clientType || 'PARTENAIRE'])} · ${esc(p.antennaName || '')}</small></td>
-        <td>${esc(P.PAYMENT_KINDS[p.kind])}<small class="d2-sub">${p.kind === 'PLAGE' ? esc(p.operationCode || '') : `${n((p.dutIds || []).length)} DUT`} · ${n(p.quantity)} numéro(s)</small></td>
+        <td>${esc(P.PAYMENT_KINDS[p.kind])}<small class="d2-sub">${p.kind === 'PLAGE' ? esc(p.operationCode || '') : `${n((p.dutIds || []).length)} DUT`} · ${n(p.quantity)} ${plural(p.quantity, 'numéro', 'numéros')}</small></td>
         <td class="num"><strong>${fcfa(p.ttc)}</strong><small class="d2-sub">HT ${fcfa(p.ht)} · TVA ${fcfa(p.tva)} · timbre ${fcfa(p.stamp)}</small></td>
         <td>${p.method ? esc(P.PAYMENT_METHODS[p.method]) : '<span class="text-muted">—</span>'}<small class="d2-sub">${p.receiptNo ? `Reçu ${esc(p.receiptNo)}` : p.transactionRef ? `Transaction ${esc(p.transactionRef)}` : ''}${p.recordedBy ? ` · ${esc(p.recordedBy.name)}` : ''}</small></td>
         <td>${payBadge(p.status)}${p.validatedBy ? `<small class="d2-sub">par ${esc(p.validatedBy.name)}</small>` : ''}</td>

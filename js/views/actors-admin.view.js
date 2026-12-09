@@ -1,5 +1,6 @@
 // Lot d1 : administrateur OIC — partenaires habilités, transporteurs, demandes à valider, import de l'existant.
 import { icon } from '../core/icons.js';
+import { plural } from '../core/utils.js';
 import { navigate } from '../core/router.js';
 import { toast, openModal } from '../core/ui.js';
 import { ORG_STATUS_LABELS, ROLE_LABELS } from '../core/constants.js';
@@ -281,7 +282,7 @@ function drawReport(root) {
   target.querySelector('#report-csv').addEventListener('click', () => downloadCsv(`rapport-import-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(result.report.map((r) => ({ ligne: r.line, transporteur: r.name, rccm: r.rccm, vehicule: r.immatriculation, resultat: r.ok ? 'Accepté' : 'Rejeté', detail: r.result })))));
   target.querySelector('#apply')?.addEventListener('click', async (e) => {
     e.target.disabled = true;
-    try { lastImport.result = await importTransporters(lastImport.content, { apply: true }); toast({ type: 'success', title: 'Import enregistré', desc: `${lastImport.result.summary.transporters} transporteur(s), ${lastImport.result.summary.vehicles} véhicule(s).` }); drawReport(root); }
+    try { lastImport.result = await importTransporters(lastImport.content, { apply: true }); toast({ type: 'success', title: 'Import enregistré', desc: `${lastImport.result.summary.transporters} ${plural(lastImport.result.summary.transporters, 'transporteur', 'transporteurs')}, ${lastImport.result.summary.vehicles} ${plural(lastImport.result.summary.vehicles, 'véhicule', 'véhicules')}.` }); drawReport(root); }
     catch (err) { e.target.disabled = false; fail(err); }
   });
 }

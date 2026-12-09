@@ -1,5 +1,5 @@
 import { getCurrentUser } from '../core/auth.js';
-import { uuid, nowIso } from '../core/utils.js';
+import { uuid, nowIso, plural } from '../core/utils.js';
 import { AUDIT_ACTIONS } from '../core/constants.js';
 import { getAllOperations, addOperation, saveOperations } from '../repositories/operations.repository.js';
 import * as auditService from './audit.service.js';
@@ -70,7 +70,7 @@ export function decideRange(id, accepted, reason = '') {
   if (accepted) createForOperation(op, { by: user });
   auditService.log(AUDIT_ACTIONS.RANGE_DECIDED, { newValue: op.code, note: accepted ? `${op.code} · ${op.partnerName} · plage ${op.rangeStart} à ${op.rangeEnd} attribuée` : `${op.code} · refusée : ${reason.trim()}` });
   // Messagerie unique (lot d1) : les administrateurs du partenaire sont informés de la décision.
-  if (op.partnerId) aviser({ roles: ['PARTNER_ADMIN'], partnerId: op.partnerId }, { objet: `Demande de plage ${op.code} ${accepted ? 'acceptée' : 'refusée'}`, corps: accepted ? `Votre demande de ${op.quantity} numéro(s) est acceptée : plage ${op.rangeStart} à ${op.rangeEnd}. La créance est transmise à la caisse.` : `Votre demande de ${op.quantity} numéro(s) est refusée : ${reason.trim()}.`, origine: 'Plages de numéros', lien: '#/partner/operations', entite: op.id });
+  if (op.partnerId) aviser({ roles: ['PARTNER_ADMIN'], partnerId: op.partnerId }, { objet: `Demande de plage ${op.code} ${accepted ? 'acceptée' : 'refusée'}`, corps: accepted ? `Votre demande de ${op.quantity} ${plural(op.quantity, 'numéro', 'numéros')} est acceptée : plage ${op.rangeStart} à ${op.rangeEnd}. La créance est transmise à la caisse.` : `Votre demande de ${op.quantity} ${plural(op.quantity, 'numéro', 'numéros')} est refusée : ${reason.trim()}.`, origine: 'Plages de numéros', lien: '#/partner/operations', entite: op.id });
   return op;
 }
 

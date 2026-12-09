@@ -3,7 +3,7 @@
 // Une demande d'inscription reste hors du référentiel des transporteurs tant qu'elle n'est pas validée :
 // un transporteur non validé n'est donc jamais proposé à la saisie d'un DUT.
 import { AUDIT_ACTIONS, ORG_STATUS, ROLES } from '../core/constants.js';
-import { nowIso, uuid } from '../core/utils.js';
+import { nowIso, uuid, plural } from '../core/utils.js';
 import { applicationsRepo, transportersStore, vehiclesStore, usersStore, auditStore, declarationsRepo } from '../repositories/actors.repository.js';
 import { createPendingAccount } from './account.service.js';
 import { sendMessage } from './messaging.service.js';
@@ -297,7 +297,7 @@ export async function importTransporters(csvText, { apply = false } = {}) {
     for (const t of created.values()) {
       try { await createPendingAccount({ name: t.contactName, email: t.email, phone: t.phone, role: ROLES.TRANSPORTEUR, transporterId: t.id, transporterName: t.name, companyAdmin: true }, { actor, reasonLabel: `Votre entreprise « ${t.name} » est reprise sur la nouvelle plateforme DUT de l’OIC.` }); } catch (err) { report.push({ line: '—', name: t.name, rccm: t.rccm, result: `Compte non créé : ${err.message}`, ok: false }); }
     }
-    trace(AUDIT_ACTIONS.TRANSPORTERS_IMPORTED, { actor, entity: 'TRANSPORTER', note: `${summary.transporters} transporteur(s), ${summary.vehicles} véhicule(s), ${summary.rejected} ligne(s) rejetée(s) sur ${summary.lines}` });
+    trace(AUDIT_ACTIONS.TRANSPORTERS_IMPORTED, { actor, entity: 'TRANSPORTER', note: `${summary.transporters} ${plural(summary.transporters, 'transporteur', 'transporteurs')}, ${summary.vehicles} ${plural(summary.vehicles, 'véhicule', 'véhicules')}, ${summary.rejected} ${plural(summary.rejected, 'ligne rejetée', 'lignes rejetées')} sur ${summary.lines}` });
   }
   return { applied: apply, summary, report };
 }

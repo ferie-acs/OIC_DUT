@@ -1,5 +1,5 @@
 import { AUDIT_ACTIONS, DUT_STATUS } from '../core/constants.js';
-import { nowIso } from '../core/utils.js';
+import { nowIso, plural } from '../core/utils.js';
 import { getAllDuts } from '../repositories/dut.repository.js';
 import { getCrl, saveCrl } from '../repositories/revocations.repository.js';
 import { getControlSettings } from '../repositories/control-settings.repository.js';
@@ -30,7 +30,7 @@ export function sync() {
   // Lot d3 : l'ancien QR d'un DUT transbordé est révoqué (un nouveau document a été émis).
   getAllDuts().forEach((d) => (d.replacedTokens || []).forEach((r) => entries.push({ uid: r.token, status: 'REMPLACE', at: r.at })));
   const crl = saveCrl({ syncedAt: nowIso(), entries });
-  auditService.log(AUDIT_ACTIONS.CRL_SYNCED, { note: `${entries.length} entrée(s)` });
+  auditService.log(AUDIT_ACTIONS.CRL_SYNCED, { note: `${entries.length} ${plural(entries.length, 'entrée', 'entrées')}` });
   return crl;
 }
 

@@ -3,7 +3,7 @@
 import { getCurrentUser } from '../core/auth.js';
 import { can } from '../core/permissions.js';
 import { AUDIT_ACTIONS } from '../core/constants.js';
-import { uuid, nowIso } from '../core/utils.js';
+import { uuid, nowIso, plural } from '../core/utils.js';
 import { getAllPayments, savePayments } from '../repositories/payments.repository.js';
 import { getAllOperations } from '../repositories/operations.repository.js';
 import { findPartnerById, getAllPartners } from '../repositories/partners.repository.js';
@@ -93,7 +93,7 @@ export function adjustForRevocation(op) {
   list.filter((p) => p.operationId === op.id && p.status === 'A_ENCAISSER').forEach((p) => {
     if (!op.used) { p.status = 'ANNULE'; p.cancelledAt = nowIso(); p.cancelReason = 'Plage reprise sans numéro utilisé'; }
     else Object.assign(p, amountsFor(op.used, { unitHT: p.unitHT, tvaRate: p.tvaRate, stamp: p.stamp }));
-    p.history = [...(p.history || []), { at: nowIso(), by: getCurrentUser()?.name || 'Système', text: op.used ? `Montant ramené à ${op.used} numéro(s) utilisé(s) après reprise` : 'Annulé : plage reprise sans numéro utilisé' }];
+    p.history = [...(p.history || []), { at: nowIso(), by: getCurrentUser()?.name || 'Système', text: op.used ? `Montant ramené à ${op.used} ${plural(op.used, 'numéro utilisé', 'numéros utilisés')} après reprise` : 'Annulé : plage reprise sans numéro utilisé' }];
   });
   savePayments(list);
 }

@@ -4,7 +4,7 @@ import { getCurrentUser } from '../core/auth.js';
 import { can } from '../core/permissions.js';
 import { navigate } from '../core/router.js';
 import { openModal, promptAction } from '../core/ui.js';
-import { formatDate, formatDateTime, formatNumber } from '../core/utils.js';
+import { formatDate, formatDateTime, formatNumber, plural } from '../core/utils.js';
 import * as S from '../services/incidents.service.js';
 import { esc, badge, kpis, pageHeader, options, tableCard, wireTable, cell2, identity, timeline, card, field, selectCtl, inputCtl, textareaCtl, attempt, hoursLabel, secondsLabel, notFound } from './support-ui.js';
 
@@ -50,7 +50,7 @@ function renderList(container) {
         : 'Signalez un problème rencontré sur la plateforme et suivez son traitement. Un incident survenu pendant un transport se déclare dans le dossier du DUT.',
       actions: `${manage ? `<a class="btn btn-secondary" href="#/lenteurs">${icon('gauge', { size: 15 })} Suivi des lenteurs</a>` : ''}${can(user, 'incidents.declare') ? `<button type="button" class="btn btn-primary" id="btn-declare">${icon('plus', { size: 15 })} Déclarer un incident</button>` : ''}`,
     })}
-    ${overdue.length ? `<div class="alert-banner error" role="alert">${icon('alertTriangle')}<div class="alert-text"><strong>${overdue.length} incident(s) ont dépassé leur délai cible de résolution</strong>${overdue.slice(0, 4).map((i) => `<a href="#/incidents/${esc(i.id)}">${esc(i.reference)}</a> · ${esc(i.title)}`).join('<br>')}</div></div>` : ''}
+    ${overdue.length ? `<div class="alert-banner error" role="alert">${icon('alertTriangle')}<div class="alert-text"><strong>${overdue.length} ${plural(overdue.length, 'incident a dépassé son', 'incidents ont dépassé leur')} délai cible de résolution</strong>${overdue.slice(0, 4).map((i) => `<a href="#/incidents/${esc(i.id)}">${esc(i.reference)}</a> · ${esc(i.title)}`).join('<br>')}</div></div>` : ''}
     ${kpis(metrics)}
     ${tableCard({
       title: manage ? 'Tous les incidents' : user.role.startsWith('PARTNER_') ? 'Incidents de votre entreprise' : user.role === 'ANTENNA_AGENT' ? 'Incidents de votre antenne' : 'Mes incidents',
@@ -156,7 +156,7 @@ function renderDetail(container, id) {
       <div class="sup-main">
         ${card('Description', `<p class="preserve-lines">${esc(incident.description)}</p>${perf ? `<hr class="d4-divider">${identity([['Écran concerné', esc(S.PERFORMANCE_SCREENS[perf.screen])], ['Durée constatée', esc(secondsLabel(perf.durationSec))], ['Constatée le', formatDateTime(perf.observedAt)]])}` : ''}${incident.attachments?.length ? `<hr class="d4-divider"><dl class="sup-identity"><div><dt>Pièces jointes (métadonnées)</dt><dd>${incident.attachments.map((f) => `${icon('paperclip', { size: 13 })} ${esc(f.name)} · ${formatNumber(Math.max(1, Math.round(f.size / 1024)))} Ko`).join('<br>')}</dd></div></dl>` : ''}${incident.equipmentId ? `<p style="margin-top:12px"><a href="#/equipements/${esc(incident.equipmentId)}">${icon('monitor', { size: 14 })} Voir l’équipement concerné</a></p>` : ''}`)}
         ${incident.cause || incident.solution ? card('Résolution', identity([['Cause', `<span class="preserve-lines">${esc(incident.cause)}</span>`], ['Solution', `<span class="preserve-lines">${esc(incident.solution)}</span>`], ['Proposée par', incident.resolvedBy ? `${esc(incident.resolvedBy.name)} · ${formatDateTime(incident.resolvedAt)}` : ''], ['Clôture', incident.closedAt ? `${esc(incident.closedBy?.name || '')} · ${formatDateTime(incident.closedAt)}` : '']])) : ''}
-        ${card('Historique', timeline([...incident.history].reverse().map((h) => ({ title: h.label, at: h.at, by: h.by, note: h.note })), 'Aucune action enregistrée.'), `<span class="text-muted">${incident.history.length} étape(s)</span>`)}
+        ${card('Historique', timeline([...incident.history].reverse().map((h) => ({ title: h.label, at: h.at, by: h.by, note: h.note })), 'Aucune action enregistrée.'), `<span class="text-muted">${incident.history.length} ${plural(incident.history.length, 'étape', 'étapes')}</span>`)}
       </div>
       <div class="sup-side">
         ${card('Suivi', identity([

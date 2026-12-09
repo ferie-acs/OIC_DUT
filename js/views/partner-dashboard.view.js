@@ -1,7 +1,7 @@
 import { getCurrentUser } from '../core/auth.js';
 import { navigate } from '../core/router.js';
 import { icon } from '../core/icons.js';
-import { escapeHtml, formatDateTime, formatNumber, segmentedProgressHtml } from '../core/utils.js';
+import { escapeHtml, formatDateTime, formatNumber, segmentedProgressHtml, plural } from '../core/utils.js';
 import * as dashboardService from '../services/dashboard.service.js';
 import * as dutService from '../services/dut.service.js';
 import * as auditService from '../services/audit.service.js';
@@ -41,7 +41,7 @@ export function render(container) {
     <div class="page-header-rule"></div>
 
     <div class="kpi-grid">
-      ${kpi('Documents de transport', stats.duts.length, 'file', 'blue', `${stats.creesMois} créé(s) ce mois`)}
+      ${kpi('Documents de transport', stats.duts.length, 'file', 'blue', `${stats.creesMois} ${plural(stats.creesMois, 'créé', 'créés')} ce mois`)}
       ${kpi('À traiter', stats.enEdition + stats.enAttente + stats.rejetes, 'clock', 'violet', `${stats.enAttente} en attente de validation`)}
       ${kpi('DUT validés', stats.valides, 'checkCircle', 'green', 'Documents actifs')}
       ${kpi('Numéros disponibles', stats.disponibles, 'layers', 'teal', op ? `${op.used} utilisés sur ${op.quantity}` : 'Demander une plage')}

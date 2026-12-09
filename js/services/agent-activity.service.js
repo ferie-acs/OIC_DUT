@@ -1,6 +1,7 @@
 // Lot d1 : suivi de l'activité des agents d'un partenaire habilité (volume de DUT par agent et par
 // période, anomalies simples). Données du seul partenaire de l'utilisateur connecté.
 import { AUDIT_ACTIONS, DUT_STATUS, ROLES } from '../core/constants.js';
+import { plural } from '../core/utils.js';
 import { usersStore, dutsStore, auditStore } from '../repositories/actors.repository.js';
 import { actorWith } from './d1-common.service.js';
 
@@ -51,8 +52,8 @@ export function agentActivity({ days = 30 } = {}) {
       const staleDrafts = mine.filter((d) => d.status === DUT_STATUS.EN_EDITION && Date.now() - Date.parse(d.createdAt) > 7 * DAY).length;
       const anomalies = [];
       if (mine.length >= 3 && rejected / mine.length >= 0.3) anomalies.push(`Taux de rejet élevé (${Math.round((rejected / mine.length) * 100)} %)`);
-      if (sanctioned) anomalies.push(`${sanctioned} DUT suspendu(s) ou retiré(s) par l’OIC`);
-      if (offHours) anomalies.push(`${offHours} DUT créé(s) entre 20 h et 6 h`);
+      if (sanctioned) anomalies.push(`${sanctioned} DUT ${plural(sanctioned, 'suspendu ou retiré', 'suspendus ou retirés')} par l’OIC`);
+      if (offHours) anomalies.push(`${offHours} DUT ${plural(offHours, 'créé', 'créés')} entre 20 h et 6 h`);
       if (peak > 8) anomalies.push(`Pic de ${peak} DUT le même jour`);
       if (staleDrafts >= 3) anomalies.push(`${staleDrafts} brouillons abandonnés depuis plus de 7 jours`);
       if (!agent.active && mine.length) anomalies.push('Activité enregistrée sur un compte aujourd’hui désactivé');

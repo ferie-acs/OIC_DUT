@@ -1,7 +1,7 @@
 // Lot d5 : données de démonstration du pilotage de la Direction générale. Idempotent : relancé sans doublon.
 // Le compte Direction est (re)créé s'il manque, y compris après une réinitialisation de la démonstration.
 import { ROLES, STORAGE_KEYS, AUDIT_LABELS } from './core/constants.js';
-import { uuid } from './core/utils.js';
+import { uuid, plural } from './core/utils.js';
 import { readCollection, writeCollection } from './core/storage.js';
 import { getAllAntennas } from './repositories/antennas.repository.js';
 import { getAllPartners } from './repositories/partners.repository.js';
@@ -173,7 +173,7 @@ export function seedLotD5() {
   });
   meetings.forEach((m) => {
     trace('MEETING_SAVED', 'REUNION', m.id, m.reference, admin, m.createdAt, { newValue: m.title });
-    (m.convocations || []).forEach((cv) => trace('MEETING_CONVENED', 'REUNION', m.id, m.reference, admin, cv.at, { note: `${cv.count} participant(s) — message simulé, aucun envoi réel` }));
+    (m.convocations || []).forEach((cv) => trace('MEETING_CONVENED', 'REUNION', m.id, m.reference, admin, cv.at, { note: `${cv.count} ${plural(cv.count, 'participant', 'participants')} — message simulé, aucun envoi réel` }));
     if (m.heldAt) trace('MEETING_HELD', 'REUNION', m.id, m.reference, admin, m.heldAt);
     m.decisions.forEach((dc) => trace('DECISION_SAVED', 'REUNION', m.id, m.reference, admin, dc.createdAt, { newValue: dc.text, note: `Responsable : ${dc.responsible}` }));
   });

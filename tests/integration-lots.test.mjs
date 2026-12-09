@@ -99,7 +99,7 @@ const agent = users().find((u) => u.email === 'antenne.agent@demo.oic.ci');
   as('oic.admin@demo.oic.ci');
   R.decideTransfer(sale.id, true);
   assert.ok(inbox('antenne.agent@demo.oic.ci').some((m) => m.subject.includes(`${sale.code} validée`)), 'l’agent est informé de la validation');
-  assert.ok(inbox('transporteur@demo.oic.ci').some((m) => m.subject.includes('référence(s) DUT disponibles')), 'le transporteur est informé');
+  assert.ok(inbox('transporteur@demo.oic.ci').some((m) => m.subject.includes('DUT disponible')), 'le transporteur est informé');
 
   as('transporteur@demo.oic.ci');
   const stockT = L.referenceStock(abc.id);

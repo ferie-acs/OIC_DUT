@@ -1,7 +1,7 @@
 // Statistiques de la plateforme (admin OIC) : filtres communs, alertes, huit domaines en onglets.
 import { icon } from '../core/icons.js';
 import { iconForLabel } from '../core/card-icons.js';
-import { escapeHtml as esc, formatDate, formatDateTime, formatNumber } from '../core/utils.js';
+import { escapeHtml as esc, formatDate, formatDateTime, formatNumber, plural } from '../core/utils.js';
 import { DUT_STATUS_LABELS } from '../core/constants.js';
 import { barChart, lineChart, doughnutChart, cssColor } from '../core/chartjs.js';
 
@@ -116,7 +116,7 @@ const SECTIONS = {
       <div class="kpi-grid sup-kpis">${kpi('Couverture', pc(c.couverture.tauxValidesControles), `DUT valides contrôlés ≥ 1 fois · ${n(c.couverture.jamaisControles)} jamais contrôlés`, 'teal')}${kpi('Contrôles par DUT', n(c.couverture.controlesParDut, 2), `${n(c.couverture.postesInactifs)} postes sans activité`)}${kpi('Dérogations', n(c.derogations.total), `${pc(c.derogations.ratioRefus)} des refus`, c.derogations.ratioRefus > 20 ? 'rose' : 'violet')}${kpi('Récidive 90 j', n(c.recidive.partenaires.length + c.recidive.vehicules.length), 'partenaires et véhicules à ≥ 2 refus', 'rose')}</div>
       <div class="dash-grid charts-grid">${chart('st-s1', 'Scans par jour', '30 derniers jours')}${chart('st-s2', 'Verdicts')}${chart('st-s3', 'Motifs de refus')}${chart('st-s4', 'Scans par poste')}${chart('st-s5', 'Scans par agent')}${chart('st-s6', 'Scans par heure', 'Pics d’activité')}</div>
       <div class="sup-grid st-two">${card('Dérogations par motif', pairs(c.derogations.parMotif))}${card('Récidive (≥ 2 refus sur 90 j)', pairs([...c.recidive.partenaires, ...c.recidive.vehicules], (v) => `${v} refus`))}</div>
-      ${card('Carte des contrôles', `<div id="st-map" class="st-map"></div><p class="text-muted" style="font-size:12px;margin-top:8px">${n(c.points.length)} contrôle(s) géolocalisé(s) · vert = autorisé, orange = partiel, rouge = refus</p>`)}`; },
+      ${card('Carte des contrôles', `<div id="st-map" class="st-map"></div><p class="text-muted" style="font-size:12px;margin-top:8px">${n(c.points.length)} ${plural(c.points.length, 'contrôle géolocalisé', 'contrôles géolocalisés')} · vert = autorisé, orange = partiel, rouge = refus</p>`)}`; },
     charts: (s) => { const c = s.controle; charts.push(
       lineChart('st-s1', c.parJour.map((x) => x.label.slice(5)), c.parJour.map((x) => x.value)),
       doughnutChart('st-s2', ['Vert', 'Orange', 'Rouge', 'Non opposable'], [c.parVerdict.VERT, c.parVerdict.ORANGE, c.parVerdict.ROUGE, c.parVerdict.INCONNU], { colors: ['--success', '--warning', '--error', '--text-muted'].map(cssColor) }),

@@ -4,7 +4,7 @@ import { getCurrentUser } from '../core/auth.js';
 import { can } from '../core/permissions.js';
 import { navigate } from '../core/router.js';
 import { openModal } from '../core/ui.js';
-import { formatDateTime } from '../core/utils.js';
+import { formatDateTime, plural } from '../core/utils.js';
 import * as S from '../services/partner-exchanges.service.js';
 import { esc, badge, kpis, pageHeader, options, tableCard, wireTable, cell2, identity, timeline, card, field, selectCtl, inputCtl, textareaCtl, attempt, notFound } from './support-ui.js';
 
@@ -41,7 +41,7 @@ function renderList(container) {
   wireTable(container, {
     rows,
     columns: [
-      (t) => `${cell2(t.subject, `${t.reference} · ${t.messages.length} message(s)`)}${t.unread ? ` ${badge('badge-accent', 'Nouveau', false)}` : ''}`,
+      (t) => `${cell2(t.subject, `${t.reference} · ${t.messages.length} ${plural(t.messages.length, 'message', 'messages')}`)}${t.unread ? ` ${badge('badge-accent', 'Nouveau', false)}` : ''}`,
       (t) => esc(S.ALL_NATURES[t.nature]),
       (t) => esc(directionLabel(t)),
       ...(oic ? [(t) => esc(t.partnerName)] : []),
@@ -77,7 +77,7 @@ function renderThread(container, id) {
     })}
     <div class="sup-grid">
       <div class="sup-main">
-        ${card('Conversation', `${timeline(thread.messages.map((m) => ({ title: `${m.side === 'OIC' ? 'OIC' : thread.partnerName} · ${m.by}`, at: m.at, note: m.text, done: m.side === 'OIC' })))}${allowed.reply ? `<form id="reply-form" class="d4-reply">${field('reply-text', 'Votre réponse', textareaCtl('reply-text', '', 3))}<p class="text-muted" style="font-size:12px">${esc(SIMULATED)}</p><div class="row gap-2"><button type="submit" class="btn btn-primary">${icon('send', { size: 15 })} Envoyer</button></div></form>` : `<p class="text-muted" style="margin-top:12px">Cet échange est clos${thread.closingNote ? ` : ${esc(thread.closingNote)}` : ''}.</p>`}`, `<span class="text-muted">${thread.messages.length} message(s)</span>`)}
+        ${card('Conversation', `${timeline(thread.messages.map((m) => ({ title: `${m.side === 'OIC' ? 'OIC' : thread.partnerName} · ${m.by}`, at: m.at, note: m.text, done: m.side === 'OIC' })))}${allowed.reply ? `<form id="reply-form" class="d4-reply">${field('reply-text', 'Votre réponse', textareaCtl('reply-text', '', 3))}<p class="text-muted" style="font-size:12px">${esc(SIMULATED)}</p><div class="row gap-2"><button type="submit" class="btn btn-primary">${icon('send', { size: 15 })} Envoyer</button></div></form>` : `<p class="text-muted" style="margin-top:12px">Cet échange est clos${thread.closingNote ? ` : ${esc(thread.closingNote)}` : ''}.</p>`}`, `<span class="text-muted">${thread.messages.length} ${plural(thread.messages.length, 'message', 'messages')}</span>`)}
       </div>
       <div class="sup-side">
         ${card('Dossier du partenaire', `${identity([['Partenaire', `<strong>${esc(thread.partnerName)}</strong>`], ['Ouvert le', `${formatDateTime(thread.createdAt)}<br><small class="text-muted">par ${esc(thread.createdBy?.name || '')}</small>`], ['État', statusBadge(thread)], ['Clos le', thread.closedAt ? `${formatDateTime(thread.closedAt)}<br><small class="text-muted">par ${esc(thread.closedBy?.name || '')}</small>` : '']])}${oic ? `<p style="margin-top:12px"><a href="#/oic/supervision/partenaires/${esc(thread.partnerId)}">${icon('layers', { size: 14 })} Ouvrir la fiche du partenaire</a></p>` : ''}`)}

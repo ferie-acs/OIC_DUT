@@ -1,6 +1,7 @@
 // Statistiques de la plateforme : tout est calculé à partir des dépôts existants, rien n'est inventé.
 // `computeStatistics(filters)` rend huit domaines ; `filterOptions()` alimente la barre de filtres.
 import { DUT_STATUS, CONTROL_POLICY, AUDIT_ACTIONS } from '../core/constants.js';
+import { plural } from '../core/utils.js';
 import { readObject, readCollection } from '../core/storage.js';
 import { getAllDuts } from '../repositories/dut.repository.js';
 import { getAllControlLogs, getAllDerogations } from '../repositories/controls.repository.js';
@@ -229,12 +230,12 @@ export function computeStatistics(filters = {}) {
   // ---------------------------------------------------------------- Alertes
   const alertes = [];
   if (last7.length >= 5 && controle.tauxRefus7j > 10) alertes.push({ niveau: 'error', texte: `Taux de refus à ${controle.tauxRefus7j} % sur 7 jours` });
-  economie.projection.filter((p) => p.restants > 0 && p.restants < 10).forEach((p) => alertes.push({ niveau: 'warning', texte: `${p.label} : ${p.restants} numéro(s) restant(s)` }));
-  if (logistique.suivi.enRouteSansNouvelles) alertes.push({ niveau: 'warning', texte: `${logistique.suivi.enRouteSansNouvelles} transport(s) en route sans nouvelles depuis 48 h` });
-  if (controle.fraude.pieges) alertes.push({ niveau: 'error', texte: `${controle.fraude.pieges} DUT piège scanné(s) sur la période` });
+  economie.projection.filter((p) => p.restants > 0 && p.restants < 10).forEach((p) => alertes.push({ niveau: 'warning', texte: `${p.label} : ${p.restants} ${plural(p.restants, 'numéro restant', 'numéros restants')}` }));
+  if (logistique.suivi.enRouteSansNouvelles) alertes.push({ niveau: 'warning', texte: `${logistique.suivi.enRouteSansNouvelles} ${plural(logistique.suivi.enRouteSansNouvelles, 'transport', 'transports')} en route sans nouvelles depuis 48 h` });
+  if (controle.fraude.pieges) alertes.push({ niveau: 'error', texte: `${controle.fraude.pieges} DUT piège ${plural(controle.fraude.pieges, 'scanné', 'scannés')} sur la période` });
   if (rouges.length >= 5 && controle.derogations.ratioRefus > 20) alertes.push({ niveau: 'warning', texte: `Dérogations : ${controle.derogations.ratioRefus} % des refus` });
-  if (economie.anomalies.length) alertes.push({ niveau: 'info', texte: `${economie.anomalies.length} partenaire(s) avec une consommation anormale` });
-  if (documentaire.expiresJamaisControles) alertes.push({ niveau: 'info', texte: `${documentaire.expiresJamaisControles} DUT expiré(s) jamais contrôlé(s)` });
+  if (economie.anomalies.length) alertes.push({ niveau: 'info', texte: `${economie.anomalies.length} ${plural(economie.anomalies.length, 'partenaire', 'partenaires')} avec une consommation anormale` });
+  if (documentaire.expiresJamaisControles) alertes.push({ niveau: 'info', texte: `${documentaire.expiresJamaisControles} DUT ${plural(documentaire.expiresJamaisControles, 'expiré jamais contrôlé', 'expirés jamais contrôlés')}` });
 
   return { filters: f, period, documentaire, logistique, corridors, controle, economie, acteurs, usage, qualite, alertes };
 }

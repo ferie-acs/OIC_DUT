@@ -1,7 +1,7 @@
 import { accessibleDut, dossier } from '../services/workspace.service.js';
 import { renderWorkspace } from './dossier-workspace.view.js';
 import { icon } from '../core/icons.js';
-import { escapeHtml, uuid, formatMoney, formatNumber } from '../core/utils.js';
+import { escapeHtml, uuid, formatMoney, formatNumber, plural } from '../core/utils.js';
 import { navigate } from '../core/router.js';
 import { toast, confirmAction } from '../core/ui.js';
 import { getCurrentUser } from '../core/auth.js';
@@ -623,7 +623,7 @@ function stepSummary(dut) {
     </div>
     <div class="recap-section">
       <h3>Annexes <button type="button" class="btn btn-ghost btn-sm" data-jump="6">${icon('edit', { size: 13 })} Modifier</button></h3>
-      <p class="text-muted" style="font-size:.85rem">${dossier(dut.id).files.length} fichier(s) enregistré(s) localement · ${dut.annexes.pieces?.length || 0} ancienne(s) référence(s)</p>
+      <p class="text-muted" style="font-size:.85rem">${dossier(dut.id).files.length} ${plural(dossier(dut.id).files.length, 'fichier enregistré', 'fichiers enregistrés')} localement · ${dut.annexes.pieces?.length || 0} ${plural(dut.annexes.pieces?.length, 'ancienne référence', 'anciennes références')}</p>
     </div>
 
     <div class="wizard-footer">

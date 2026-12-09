@@ -5,6 +5,7 @@ import { attainmentByAntenna } from '../services/objectives.service.js';
 import { indicator } from '../services/comparison.service.js';
 import { buildReportPdf } from '../services/direction-report.service.js';
 import { mountComparator } from './comparator.component.js';
+import { plural } from '../core/utils.js';
 import { esc, icon, num, pct, kpi, kpis, pageHeader, options, allowed, downloadText, toast, formatDate } from './direction-ui.js';
 
 const PRESETS = [['mois', 'Ce mois'], ['mois-precedent', 'Mois précédent'], ['trimestre', 'Ce trimestre'], ['annee', 'Cette année'], ['30j', '30 j'], ['90j', '90 j']];
@@ -44,7 +45,7 @@ export function render(container) {
     const bar = (r, k) => `<div class="sup-cell"><b>${num(r.values[k])}</b><i style="width:${Math.round((r.values[k] / max[k]) * 100)}%"></i></div>`;
     const inactive = perf.rows.length - perf.actives;
     container.querySelector('#da-table').innerHTML = `<section class="card sup-table-card">
-      <div class="sup-table-head"><div><h2>Classement des antennes</h2><p>Trié par « ${esc(indicator(perf.rankBy).label)} » (${indicator(perf.rankBy).better === 'low' ? 'le plus bas en tête' : 'le plus haut en tête'}) · ${perf.actives} antenne(s) active(s) sur ${perf.rows.length}.</p></div>
+      <div class="sup-table-head"><div><h2>Classement des antennes</h2><p>Trié par « ${esc(indicator(perf.rankBy).label)} » (${indicator(perf.rankBy).better === 'low' ? 'le plus bas en tête' : 'le plus haut en tête'}) · ${perf.actives} ${plural(perf.actives, 'antenne active', 'antennes actives')} sur ${perf.rows.length}.</p></div>
         <div class="sup-table-tools"><label class="search-input ant-search">${icon('search', { size: 16 })}<input type="search" id="da-query" placeholder="Rechercher une antenne…" autocomplete="off" value="${esc(state.query)}"></label>
         ${inactive ? `<button type="button" class="btn btn-ghost btn-sm" id="da-inactive">${state.showInactive ? 'Masquer' : 'Afficher'} les ${inactive} sans activité</button>` : ''}</div></div>
       <div class="table-wrap"><table class="data-table sup-table"><thead><tr><th class="num">#</th><th>Antenne</th><th class="num">DUT édités</th><th class="num">Validés</th><th class="num">Rejetés</th><th class="num">Taux de rejet</th><th class="num">Délai de validation</th><th class="num">Contrôles</th><th class="num">Objectifs</th></tr></thead>
@@ -57,7 +58,7 @@ export function render(container) {
         <td class="num">${r.actif ? pct(r.values.tauxRejet) : '—'}</td>
         <td class="num">${hours(r.values.delaiValidationH)}${r.actif && r.values.delaiValidationH ? `<small>${pct(r.values.validesSous24h)} sous 24 h</small>` : ''}</td>
         <td class="num">${bar(r, 'scans')}</td>
-        <td class="num">${a ? `<b>${pct(a.taux)}</b><small>${a.atteints} / ${a.objectifs} atteint(s)</small>` : '<small>—</small>'}</td></tr>`; }).join('') : '<tr><td class="table-empty" colspan="9">Aucune antenne ne correspond.</td></tr>'}</tbody></table></div></section>`;
+        <td class="num">${a ? `<b>${pct(a.taux)}</b><small>${a.atteints} / ${a.objectifs} ${plural(a.atteints, 'atteint', 'atteints')}</small>` : '<small>—</small>'}</td></tr>`; }).join('') : '<tr><td class="table-empty" colspan="9">Aucune antenne ne correspond.</td></tr>'}</tbody></table></div></section>`;
     container.querySelector('#da-query').addEventListener('input', (e) => { state.query = e.target.value; const pos = e.target.selectionStart; drawTable(); const input = container.querySelector('#da-query'); input.focus(); input.setSelectionRange(pos, pos); });
     container.querySelector('#da-inactive')?.addEventListener('click', () => { state.showInactive = !state.showInactive; save(); drawTable(); });
   };
@@ -78,10 +79,10 @@ export function render(container) {
       kpi('Antennes actives', `${num(perf.actives)} / ${num(perf.rows.length)}`, 'au moins un DUT sur la période', 'blue'),
     ]);
     const p = attentionPoints();
-    const chip = (count, label, href, level) => (count ? `<a class="st-alert is-${level}" href="#${href}">${icon(level === 'error' ? 'alertTriangle' : level === 'warning' ? 'alertCircle' : 'info', { size: 14 })} ${count} ${esc(label)}</a>` : '');
-    const chips = [chip(p.contratsAValider, 'contrat(s) d’objectifs à valider', '/direction/objectifs', 'info'), chip(p.actionsEnRetard, 'action(s) corrective(s) en retard', '/direction/actions', 'error'),
-      chip(p.documentsAValider, 'document(s) à valider', '/direction/documents', 'info'), chip(p.decisionsEnRetard, 'décision(s) de réunion en retard', '/direction/reunions', 'warning'),
-      chip(p.contratsEcheance, 'contrat(s) à échéance', '/direction/contrats', 'warning'), chip(p.contratsEnCircuit, 'contrat(s) en circuit de validation', '/direction/contrats', 'info')].join('');
+    const chip = (count, label, href, level) => (count ? `<a class="st-alert is-${level}" href="#${href}">${icon(level === 'error' ? 'alertTriangle' : level === 'warning' ? 'alertCircle' : 'info', { size: 14 })} ${count} ${esc(Array.isArray(label) ? plural(count, ...label) : label)}</a>` : '');
+    const chips = [chip(p.contratsAValider, ['contrat d’objectifs à valider', 'contrats d’objectifs à valider'], '/direction/objectifs', 'info'), chip(p.actionsEnRetard, ['action corrective en retard', 'actions correctives en retard'], '/direction/actions', 'error'),
+      chip(p.documentsAValider, ['document à valider', 'documents à valider'], '/direction/documents', 'info'), chip(p.decisionsEnRetard, ['décision de réunion en retard', 'décisions de réunion en retard'], '/direction/reunions', 'warning'),
+      chip(p.contratsEcheance, ['contrat à échéance', 'contrats à échéance'], '/direction/contrats', 'warning'), chip(p.contratsEnCircuit, ['contrat en circuit de validation', 'contrats en circuit de validation'], '/direction/contrats', 'info')].join('');
     container.querySelector('#da-attention').innerHTML = chips || `<span class="st-alert is-ok">${icon('checkCircle', { size: 14 })} Aucun point d’attention</span>`;
     drawTable();
   };

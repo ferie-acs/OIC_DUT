@@ -1,5 +1,6 @@
 // Lot d5 : réunions de pilotage — planification, convocation (simulée), compte rendu, décisions suivies.
 import * as M from '../services/meetings.service.js';
+import { plural } from '../core/utils.js';
 import {
   esc, icon, num, formatDate, formatDateTime, kpi, kpis, pageHeader, badge, identity, journalHtml,
   tableCard, plainTable, bindRowLinks, options, field, formModal, run, allowed, notFound,
@@ -59,7 +60,7 @@ function renderMeeting(container, id) {
   }
   if (manage && m.status === 'TENUE') acts.push(`<button type="button" class="btn btn-primary" data-do="decision">${icon('plus', { size: 15 })} Ajouter une décision</button>`);
   container.innerHTML = `${pageHeader({ back: { href: '/direction/reunions', label: 'Réunions et décisions' }, title: m.title, subtitle: `${esc(m.reference)} · ${when(m.date)} · ${esc(m.place)}`, badges: badge(M.MEETING_STATUS_LABELS[m.status], TONE[m.status]), actions: acts.join('') })}
-    ${(m.convocations || []).length ? `<div class="st-alerts"><span class="st-alert is-info">${icon('bell', { size: 14 })} Convocation simulée envoyée le ${formatDateTime(m.convocations[m.convocations.length - 1].at)} à ${m.convocations[m.convocations.length - 1].count} participant(s) — aucun message réel n’est envoyé dans la démonstration.</span></div>` : ''}
+    ${(m.convocations || []).length ? `<div class="st-alerts"><span class="st-alert is-info">${icon('bell', { size: 14 })} Convocation simulée envoyée le ${formatDateTime(m.convocations[m.convocations.length - 1].at)} à ${m.convocations[m.convocations.length - 1].count} ${plural(m.convocations[m.convocations.length - 1].count, 'participant', 'participants')} — aucun message réel n’est envoyé dans la démonstration.</span></div>` : ''}
     ${m.status === 'ANNULEE' ? `<div class="st-alerts"><span class="st-alert is-warning">${icon('alertCircle', { size: 14 })} Annulée par ${esc(m.cancelledBy)} : ${esc(m.cancelReason)}</span></div>` : ''}
     <div class="sup-grid">
       <div class="sup-main">

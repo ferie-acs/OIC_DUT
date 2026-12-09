@@ -2,7 +2,7 @@ import { settings } from '../services/settings.service.js';
 import { lineChartSvg } from '../core/charts.js';
 import { computeInsights, visibleDuts, documentUrl, insightsCsv } from '../services/insights.service.js';
 import { getCurrentUser } from '../core/auth.js';
-import { escapeHtml as e, formatNumber as n } from '../core/utils.js';
+import { escapeHtml as e, formatNumber as n, plural } from '../core/utils.js';
 import { icon } from '../core/icons.js';
 import { DUT_STATUS_LABELS } from '../core/constants.js';
 
@@ -37,7 +37,7 @@ export function mountInsights(container) {
         </article>
         <article class="card ops-corridor-card"><div class="card-header"><h3>Principaux corridors</h3>${icon('map')}</div>
           <div class="corridor-list">${s.corridors.slice(0,6).map(c=>`<div class="corridor"><div class="corridor-label"><strong>${e(c.name)}</strong><span>${n(c.tonnes,1)} t</span></div><div class="corridor-track"><div class="corridor-fill" style="width:${c.tonnes/Math.max(1,s.corridors[0].tonnes)*100}%"></div></div></div>`).join('') || '<p class="priority-empty">Les corridors apparaîtront après validation des DUT.</p>'}</div>
-          <p class="ops-footnote">Tonnage déclaré sur les DUT actuellement validés · ${Math.min(6,s.corridors.length)} sur ${s.corridors.length} corridor(s).</p>
+          <p class="ops-footnote">Tonnage déclaré sur les DUT actuellement validés · ${Math.min(6,s.corridors.length)} sur ${s.corridors.length} ${plural(s.corridors.length, 'corridor', 'corridors')}.</p>
         </article>
       </div>`;
     section.querySelector('select').addEventListener('change',event=>{days=Number(event.target.value);render();});

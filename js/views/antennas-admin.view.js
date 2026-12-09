@@ -1,7 +1,7 @@
 // Lot d2 : gestion des antennes (administrateur OIC) — liste, création, fiche complète,
 // encadrement pris dans les comptes, ouverture de comptes, désactivation et fermeture.
 import { icon } from '../core/icons.js';
-import { escapeHtml as esc, formatDate } from '../core/utils.js';
+import { escapeHtml as esc, formatDate, plural } from '../core/utils.js';
 import { navigate } from '../core/router.js';
 import { openModal, toast, promptAction } from '../core/ui.js';
 import { listAntennas } from '../services/directory.service.js';
@@ -201,14 +201,14 @@ function bindAside(container, { antenna: a, allAgents }) {
       icon: 'users', title: 'Réaffecter les agents', text: 'Tous les comptes d’agent de cette antenne rejoindront l’antenne choisie.', confirmLabel: 'Réaffecter',
       bodyHtml: `<label class="field">Antenne d’accueil<select class="select" id="mv-target">${targets.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></label><p role="alert" class="error-msg" id="mv-error"></p>`,
       onConfirm: async ({ root, close }) => {
-        try { const moved = await A.reassignAgents(a.id, root.querySelector('#mv-target').value); close(); toast({ type: 'success', title: `${moved} agent(s) réaffecté(s)` }); rerender(); }
+        try { const moved = await A.reassignAgents(a.id, root.querySelector('#mv-target').value); close(); toast({ type: 'success', title: `${moved} ${plural(moved, 'agent réaffecté', 'agents réaffectés')}` }); rerender(); }
         catch (ex) { root.querySelector('#mv-error').textContent = ex.message; }
       },
     });
   });
   container.querySelector('#st-stock')?.addEventListener('click', () => promptAction({
     title: 'Reprendre le stock de l’antenne', text: 'Les numéros non vendus seront retirés ; les plages déjà vendues restent aux partenaires.', label: 'Motif de la reprise', confirmLabel: 'Reprendre', danger: true,
-    onConfirm: (reason) => { try { const done = revokeAntennaStock(a.id, reason); toast({ type: 'success', title: `${done.length} stock(s) repris` }); rerender(); } catch (ex) { toast({ type: 'error', title: 'Reprise impossible', desc: ex.message }); } },
+    onConfirm: (reason) => { try { const done = revokeAntennaStock(a.id, reason); toast({ type: 'success', title: `${done.length} ${plural(done.length, 'stock repris', 'stocks repris')}` }); rerender(); } catch (ex) { toast({ type: 'error', title: 'Reprise impossible', desc: ex.message }); } },
   }));
   container.querySelectorAll('[data-status]').forEach((btn) => btn.addEventListener('click', () => {
     const status = btn.dataset.status;

@@ -4,7 +4,7 @@
 import { getCurrentUser } from '../core/auth.js';
 import { can } from '../core/permissions.js';
 import { AUDIT_ACTIONS, ROLES } from '../core/constants.js';
-import { uuid, nowIso } from '../core/utils.js';
+import { uuid, nowIso, plural } from '../core/utils.js';
 import { getAllAntennas, saveAntennas, findAntennaById } from '../repositories/antennas.repository.js';
 import { getAllUsers, saveUsers } from '../repositories/users.repository.js';
 import { getAllPartners, savePartners } from '../repositories/partners.repository.js';
@@ -202,17 +202,17 @@ export function closureChecks(id) {
   const duts = getAllDuts();
   const blocking = [];
   const agents = agentsOf(id);
-  if (agents.length) blocking.push({ code: 'AGENTS', label: `${agents.length} compte(s) d’agent encore rattaché(s)`, action: 'Réaffectez les agents vers une autre antenne.' });
+  if (agents.length) blocking.push({ code: 'AGENTS', label: `${agents.length} ${plural(agents.length, 'compte d’agent encore rattaché', 'comptes d’agent encore rattachés')}`, action: 'Réaffectez les agents vers une autre antenne.' });
   const stock = availableStock(id);
-  if (stock) blocking.push({ code: 'STOCK', label: `${stock} numéro(s) encore en stock`, action: 'Reprenez le stock de l’antenne.' });
+  if (stock) blocking.push({ code: 'STOCK', label: `${stock} ${plural(stock, 'numéro', 'numéros')} encore en stock`, action: 'Reprenez le stock de l’antenne.' });
   const pending = getAllOperations().filter((o) => o.antennaId === id && o.status === 'TRANSFER_PENDING').length;
-  if (pending) blocking.push({ code: 'TRANSFERTS', label: `${pending} vente(s) de plage en attente de validation`, action: 'Validez ou refusez ces transferts.' });
+  if (pending) blocking.push({ code: 'TRANSFERTS', label: `${pending} ${plural(pending, 'vente', 'ventes')} de plage en attente de validation`, action: 'Validez ou refusez ces transferts.' });
   const dossiers = duts.filter((d) => d.antennaId === id && d.status === 'TERMINE').length;
   if (dossiers) blocking.push({ code: 'DUT', label: `${dossiers} DUT en attente de validation`, action: 'Traitez ces dossiers avant la fermeture.' });
   const sites = getAllSites().filter((s) => s.antennaId === id && s.status !== 'INACTIVE').length;
-  if (sites) blocking.push({ code: 'SITES', label: `${sites} site(s) actif(s) rattaché(s)`, action: 'Rattachez ces sites à une autre antenne ou désactivez-les.' });
+  if (sites) blocking.push({ code: 'SITES', label: `${sites} ${plural(sites, 'site actif rattaché', 'sites actifs rattachés')}`, action: 'Rattachez ces sites à une autre antenne ou désactivez-les.' });
   const partners = getAllPartners().filter((p) => p.antennaId === id).length;
-  const warnings = partners ? [{ code: 'PARTENAIRES', label: `${partners} partenaire(s) rattaché(s) à cette antenne`, action: 'Leur rattachement se modifie dans la gestion des partenaires.' }] : [];
+  const warnings = partners ? [{ code: 'PARTENAIRES', label: `${partners} ${plural(partners, 'partenaire rattaché', 'partenaires rattachés')} à cette antenne`, action: 'Leur rattachement se modifie dans la gestion des partenaires.' }] : [];
   return { blocking, warnings, canClose: blocking.length === 0 };
 }
 

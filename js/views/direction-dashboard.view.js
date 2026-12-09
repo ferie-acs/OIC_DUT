@@ -5,7 +5,7 @@
 // répartition dans la tuile, puis graphiques détaillés par thème. Tous les chiffres et toutes les séries viennent
 // de direction-charts.service.js (qui s'appuie sur synthesis.service.js) ; la vue ne calcule rien.
 import { icon } from '../core/icons.js';
-import { escapeHtml as esc, formatDate } from '../core/utils.js';
+import { escapeHtml as esc, formatDate, plural } from '../core/utils.js';
 import { lineChartSvg } from '../core/charts.js';
 import { barChart, lineChart, cssColor } from '../core/chartjs.js';
 import { iconForLabel } from '../core/card-icons.js';
@@ -78,15 +78,15 @@ export function render(container) {
   const periode = d.periode;
   const sumAll = (list) => list.reduce((x, y) => x + (Number(y) || 0), 0);
 
-  const chip = (count, label, href, level) => (count ? `<a class="st-alert is-${level}" href="#${href}">${icon(level === 'error' ? 'alertTriangle' : level === 'warning' ? 'alertCircle' : 'info', { size: 14 })} ${num(count)} ${esc(label)}</a>` : '');
+  const chip = (count, label, href, level) => (count ? `<a class="st-alert is-${level}" href="#${href}">${icon(level === 'error' ? 'alertTriangle' : level === 'warning' ? 'alertCircle' : 'info', { size: 14 })} ${num(count)} ${esc(Array.isArray(label) ? plural(count, ...label) : label)}</a>` : '');
   const chips = [
-    chip(v.contratsObjectifs, 'contrat(s) d’objectifs à valider', '/direction/objectifs', 'info'),
-    chip(v.documents, 'document(s) à valider', '/direction/documents', 'info'),
-    chip(v.contratsJuridiques, 'contrat(s) ou convention(s) à valider', '/direction/contrats', 'info'),
-    chip(o.actionsEnRetard, 'action(s) corrective(s) en retard', '/direction/actions', 'error'),
-    chip(inc.enRetard, 'incident(s) hors délai', '/incidents', 'error'),
-    chip(v.decisionsEnRetard, 'décision(s) de réunion en retard', '/direction/reunions', 'warning'),
-    chip(v.contratsEcheance, 'contrat(s) à échéance', '/direction/contrats', 'warning'),
+    chip(v.contratsObjectifs, ['contrat d’objectifs à valider', 'contrats d’objectifs à valider'], '/direction/objectifs', 'info'),
+    chip(v.documents, ['document à valider', 'documents à valider'], '/direction/documents', 'info'),
+    chip(v.contratsJuridiques, ['contrat ou convention à valider', 'contrats ou conventions à valider'], '/direction/contrats', 'info'),
+    chip(o.actionsEnRetard, ['action corrective en retard', 'actions correctives en retard'], '/direction/actions', 'error'),
+    chip(inc.enRetard, ['incident hors délai', 'incidents hors délai'], '/incidents', 'error'),
+    chip(v.decisionsEnRetard, ['décision de réunion en retard', 'décisions de réunion en retard'], '/direction/reunions', 'warning'),
+    chip(v.contratsEcheance, ['contrat à échéance', 'contrats à échéance'], '/direction/contrats', 'warning'),
   ].join('');
 
   const antennaRows = s.antennes.slice(0, 8).map((x) => `<tr data-href="/direction/antennes" tabindex="0">
@@ -97,7 +97,7 @@ export function render(container) {
       <td class="text-right">${pct(x.objectifs)}</td>
       <td class="text-right">${num(x.incidentsOuverts)}${x.incidentsEnRetard ? `<small class="text-muted"> dont ${num(x.incidentsEnRetard)} hors délai</small>` : ''}</td></tr>`).join('');
   const comparison = s.antennes.length
-    ? `<div class="table-wrap"><table class="data-table sup-table"><thead><tr><th scope="col">Antenne</th><th scope="col" class="text-right">DUT validés</th><th scope="col" class="text-right">Taux de rejet</th><th scope="col" class="text-right">Délai médian</th><th scope="col" class="text-right">Objectifs</th><th scope="col" class="text-right">Incidents</th></tr></thead><tbody>${antennaRows}</tbody></table></div>${footnote(`${num(s.antennesActives)} antenne(s) active(s) sur ${num(s.antennesTotal)} · classement par DUT validés ; pannes et évolutions détaillées dans le suivi des antennes.`)}`
+    ? `<div class="table-wrap"><table class="data-table sup-table"><thead><tr><th scope="col">Antenne</th><th scope="col" class="text-right">DUT validés</th><th scope="col" class="text-right">Taux de rejet</th><th scope="col" class="text-right">Délai médian</th><th scope="col" class="text-right">Objectifs</th><th scope="col" class="text-right">Incidents</th></tr></thead><tbody>${antennaRows}</tbody></table></div>${footnote(`${num(s.antennesActives)} ${plural(s.antennesActives, 'antenne active', 'antennes actives')} sur ${num(s.antennesTotal)} · classement par DUT validés ; pannes et évolutions détaillées dans le suivi des antennes.`)}`
     : `<p class="priority-empty">${icon('info')} Aucune activité d’antenne sur la période.</p>`;
 
   const fmtN = (x) => num(x), fmtPct = (x) => pct(x), fmtH = (x) => hours(x), fmtF = (x) => fcfa(x);
@@ -118,18 +118,18 @@ export function render(container) {
     <div class="kpi-grid sup-kpis dg-kpis">
       ${trendTile({ label: 'DUT édités', value: num(n.dutCrees), hint: `du ${formatDate(s.period.from)} au ${formatDate(s.period.to)}`, tone: 'navy', months: mois, values: t.dutCrees, fmt: fmtN, caption: 'DUT édités' })}
       ${trendTile({ label: 'DUT validés', value: num(n.dutValides), hint: `${pct(n.validesSous24h)} validés sous 24 h`, tone: 'green', months: mois, values: t.dutValides, fmt: fmtN, caption: 'DUT validés' })}
-      ${trendTile({ label: 'Taux de rejet', value: pct(n.tauxRejet), hint: `${num(n.dutRejetes)} DUT rejeté(s)`, tone: 'rose', months: mois, values: t.tauxRejet, fmt: fmtPct, caption: 'Taux de rejet' })}
+      ${trendTile({ label: 'Taux de rejet', value: pct(n.tauxRejet), hint: `${num(n.dutRejetes)} DUT ${plural(n.dutRejetes, 'rejeté', 'rejetés')}`, tone: 'rose', months: mois, values: t.tauxRejet, fmt: fmtPct, caption: 'Taux de rejet' })}
       ${trendTile({ label: 'Délai de validation', value: hours(n.delaiValidationH), hint: 'médiane nationale', tone: 'amber', months: mois, values: t.delaiValidationH, fmt: fmtH, caption: 'Délai médian' })}
       ${trendTile({ label: 'Contrôles', value: num(n.scans), hint: 'DUT contrôlés sur la route', tone: 'teal', months: mois, values: t.scans, fmt: fmtN, caption: 'Contrôles routiers' })}
       ${trendTile({ label: 'Antennes actives', value: `${num(s.antennesActives)} / ${num(s.antennesTotal)}`, hint: 'au moins un DUT sur la période', tone: 'blue', months: mois, values: t.antennesActives, fmt: fmtN, caption: 'Antennes actives' })}
     </div>
     <div class="kpi-grid sup-kpis dg-kpis">
-      ${splitTile({ label: 'Atteinte des objectifs', value: pct(o.tauxNational), hint: `${num(o.parAntenne.length)} antenne(s) sous contrat`, tone: 'blue', comp: d.objectifs, empty: 'Aucun objectif en vigueur.' })}
+      ${splitTile({ label: 'Atteinte des objectifs', value: pct(o.tauxNational), hint: `${num(o.parAntenne.length)} ${plural(o.parAntenne.length, 'antenne', 'antennes')} sous contrat`, tone: 'blue', comp: d.objectifs, empty: 'Aucun objectif en vigueur.' })}
       ${splitTile({ label: 'Actions en retard', value: num(o.actionsEnRetard), hint: 'actions correctives non closes', tone: o.actionsEnRetard ? 'rose' : 'teal', comp: d.actions.repartition, empty: 'Aucune action corrective.' })}
-      ${trendTile({ label: 'Incidents ouverts', value: num(inc.ouverts), hint: `${num(inc.enRetard)} hors délai · ${num(inc.critiques)} critique(s)`, tone: inc.enRetard ? 'rose' : 'navy', months: mois, values: t.incidentsDeclares, fmt: fmtN, caption: 'Incidents déclarés' })}
-      ${trendTile({ label: 'Équipements en panne', value: num(eq.enPanne), hint: `sur ${num(eq.total)} recensé(s)`, tone: eq.enPanne ? 'amber' : 'teal', months: mois, values: t.pannes, fmt: fmtN, caption: 'Pannes déclarées' })}
-      ${ve && t.ventesTTC ? trendTile({ label: 'Ventes de références', value: fcfa(ve.ttc), hint: `${num(ve.quantite)} numéro(s) · TTC`, tone: 'violet', months: mois, values: t.ventesTTC, fmt: fmtF, caption: 'Ventes TTC' }) : splitTile({ label: 'Ventes de références', value: '—', hint: '', tone: 'violet', comp: null, empty: 'Ventes non consultables.' })}
-      ${splitTile({ label: 'Écarts de rapprochement', value: rec ? num(rec.ecartsOuverts) : '—', hint: rec ? `${num(rec.partenairesConcernes)} partenaire(s) concerné(s)` : '', tone: rec?.ecartsOuverts ? 'amber' : 'teal', comp: d.rapprochement?.repartition, empty: rec ? 'Aucun écart sur la période.' : 'Rapprochement non consultable.' })}
+      ${trendTile({ label: 'Incidents ouverts', value: num(inc.ouverts), hint: `${num(inc.enRetard)} hors délai · ${num(inc.critiques)} ${plural(inc.critiques, 'critique', 'critiques')}`, tone: inc.enRetard ? 'rose' : 'navy', months: mois, values: t.incidentsDeclares, fmt: fmtN, caption: 'Incidents déclarés' })}
+      ${trendTile({ label: 'Équipements en panne', value: num(eq.enPanne), hint: `sur ${num(eq.total)} ${plural(eq.total, 'recensé', 'recensés')}`, tone: eq.enPanne ? 'amber' : 'teal', months: mois, values: t.pannes, fmt: fmtN, caption: 'Pannes déclarées' })}
+      ${ve && t.ventesTTC ? trendTile({ label: 'Ventes de références', value: fcfa(ve.ttc), hint: `${num(ve.quantite)} ${plural(ve.quantite, 'numéro', 'numéros')} · TTC`, tone: 'violet', months: mois, values: t.ventesTTC, fmt: fmtF, caption: 'Ventes TTC' }) : splitTile({ label: 'Ventes de références', value: '—', hint: '', tone: 'violet', comp: null, empty: 'Ventes non consultables.' })}
+      ${splitTile({ label: 'Écarts de rapprochement', value: rec ? num(rec.ecartsOuverts) : '—', hint: rec ? `${num(rec.partenairesConcernes)} ${plural(rec.partenairesConcernes, 'partenaire concerné', 'partenaires concernés')}` : '', tone: rec?.ecartsOuverts ? 'amber' : 'teal', comp: d.rapprochement?.repartition, empty: rec ? 'Aucun écart sur la période.' : 'Rapprochement non consultable.' })}
     </div>
 
     ${section('Activité du réseau', `Évolution mensuelle, de ${span}. Le mois en cours est partiel.`, `
@@ -153,7 +153,7 @@ export function render(container) {
     ${section('Recettes, partenaires et décisions', 'Ventes de références, stock de numéros, rapprochement, groupements et validations en attente.', `
       ${t.ventesTTC ? chartCard('dg-c-ventes', 'Ventes de références', `Montant vendu TTC et montant encaissé et validé en caisse, par mois · paiements simulés`, { empty: !sumAll(t.ventesTTC), cls: 'dg-span-2', aria: describe('Ventes TTC par mois', moisTitres, t.ventesTTC, fmtF), foot: footnote('<a href="#/caisse/ventes">Rapport des ventes</a> · <a href="#/rapprochement">Rapprochement</a>') }) : chartCard('dg-c-ventes', 'Ventes de références', '', { empty: true, emptyText: 'Ventes non consultables.', cls: 'dg-span-2' })}
       ${chartCard('dg-c-stock', 'Numéros de DUT par état', 'Stock national, situation du jour', { empty: !stockTotal, emptyText: d.stock ? 'Aucun numéro en stock.' : 'Stock non consultable.', total: num(stockTotal), aria: d.stock ? describe('Numéros par état', d.stock.map((x) => x.label), d.stock.map((x) => x.value), fmtN) : '' })}
-      ${chartCard('dg-c-ecarts', 'Écarts de rapprochement par partenaire', `Écarts relevés sur ${periode}`, { empty: !recRows.length, emptyText: rec ? 'Aucun écart sur la période.' : 'Rapprochement non consultable.', aria: `Écarts par partenaire : ${recRows.map((r) => `${r.name} ${r.bloquants} bloquant(s), ${r.aExaminer} à examiner, ${r.justifies} justifié(s)`).join(' ; ')}` })}
+      ${chartCard('dg-c-ecarts', 'Écarts de rapprochement par partenaire', `Écarts relevés sur ${periode}`, { empty: !recRows.length, emptyText: rec ? 'Aucun écart sur la période.' : 'Rapprochement non consultable.', aria: `Écarts par partenaire : ${recRows.map((r) => `${r.name} ${r.bloquants} ${plural(r.bloquants, 'bloquant', 'bloquants')}, ${r.aExaminer} à examiner, ${r.justifies} ${plural(r.justifies, 'justifié', 'justifiés')}`).join(' ; ')}` })}
       ${chartCard('dg-c-groupements', 'Partenaires et transporteurs par état', 'Situation du jour', { empty: !groupTotal, emptyText: 'Aucun groupement enregistré.', total: num(groupTotal), aria: `Groupements par état : ${d.groupements.series.map((x) => `${x.label} ${x.values.join(' et ')}`).join(', ')}`, foot: s.groupements.suspendus.length ? footnote(`Suspendus : ${s.groupements.suspendus.map((x) => `${esc(x.name)} (${esc(x.type.toLowerCase())})`).join(', ')}`) : '' })}
       ${chartCard('dg-c-validations', 'Validations en attente', 'Dossiers qui attendent une décision, par type', { empty: !sumAll(d.validations.map((x) => x.value)), emptyText: 'Aucun dossier en attente.', aria: describe('Validations en attente', d.validations.map((x) => x.label), d.validations.map((x) => x.value), fmtN), foot: footnote('<a href="#/direction/objectifs">Contrats d’objectifs</a> · <a href="#/direction/documents">Documents</a> · <a href="#/direction/contrats">Contrats et conventions</a>') })}`)}
 
@@ -161,7 +161,7 @@ export function render(container) {
       <div class="ops-heading"><div><h2>À traiter</h2><p>Incidents ouverts et actions correctives en retard, du plus urgent au plus récent.</p></div></div>
       <div class="ops-grid">
         ${opsCard('Incidents ouverts', linkList(inc.liste.map((i) => ({ href: `/incidents/${i.id}`, icon: i.overdue ? 'alertTriangle' : 'alertCircle', title: `${i.reference} · ${i.title}`, badge: i.overdue ? badge('Délai dépassé', 'error') : badge(i.statusLabel, 'neutral'), detail: `Gravité ${i.severity.toLowerCase()} · ${i.antennaName}` })), 'Aucun incident ouvert.'), { aside: `<a href="#/incidents">Tous les incidents</a>` })}
-        ${opsCard('Actions correctives en retard', `${linkList(o.actionsListe.map((x) => ({ href: '/direction/actions', icon: 'clock', title: x.title, badge: badge(`échéance ${formatDate(x.dueDate)}`, 'error'), detail: `${x.responsible} · ${x.antennaName}` })), 'Aucune action corrective en retard.')}${footnote(`${num(o.contratsAValider)} contrat(s) d’objectifs en attente de validation.`)}`, { aside: `<a href="#/direction/actions">Toutes les actions</a>` })}
+        ${opsCard('Actions correctives en retard', `${linkList(o.actionsListe.map((x) => ({ href: '/direction/actions', icon: 'clock', title: x.title, badge: badge(`échéance ${formatDate(x.dueDate)}`, 'error'), detail: `${x.responsible} · ${x.antennaName}` })), 'Aucune action corrective en retard.')}${footnote(`${num(o.contratsAValider)} ${plural(o.contratsAValider, 'contrat d’objectifs', 'contrats d’objectifs')} en attente de validation.`)}`, { aside: `<a href="#/direction/actions">Toutes les actions</a>` })}
       </div>
     </section>`;
 

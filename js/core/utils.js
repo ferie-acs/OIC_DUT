@@ -45,6 +45,15 @@ export function formatNumber(value, decimals = 0) {
   return n.toLocaleString('fr-FR', { maximumFractionDigits: decimals, minimumFractionDigits: decimals });
 }
 
+/**
+ * Accord en nombre d'un libellé d'interface, selon la règle française : 0 et 1 au singulier, 2 et plus au pluriel.
+ * Passer les deux formes complètes quand le groupe contient un adjectif ou un participe
+ * (« incident ouvert » / « incidents ouverts ») ; par défaut, le pluriel ajoute un « s ».
+ */
+export function plural(count, singular, pluralForm = `${singular}s`) {
+  return Math.abs(Number(count) || 0) < 2 ? singular : pluralForm;
+}
+
 export function escapeHtml(str) {
   if (str === null || str === undefined) return '';
   return String(str)

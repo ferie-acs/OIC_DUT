@@ -1,5 +1,6 @@
 // Lot d5 : fiches agents (affectation, fonction, responsabilités, compte rattaché), suivi et évaluations périodiques.
 import { filterOptions } from '../services/statistics.service.js';
+import { plural } from '../core/utils.js';
 import * as A from '../services/agents.service.js';
 import { ATTAINMENT_LABELS } from '../services/objectives.service.js';
 import {
@@ -28,7 +29,7 @@ function renderList(container) {
         kpi('Agents', num(all.length), `${num(all.filter((a) => a.active !== false).length)} en poste`),
         kpi('Antennes couvertes', num(new Set(all.filter((a) => a.active !== false).map((a) => a.antennaId)).size), `sur ${num(antennas.length)}`, 'blue'),
         kpi('Comptes rattachés', num(all.filter((a) => a.userId).length), 'activité mesurée sur la plateforme', 'teal'),
-        kpi('Note moyenne', notes.length ? `${num(notes.reduce((s, x) => s + x, 0) / notes.length, 1)} / 5` : '—', `${num(notes.length)} agent(s) évalué(s)`, 'green'),
+        kpi('Note moyenne', notes.length ? `${num(notes.reduce((s, x) => s + x, 0) / notes.length, 1)} / 5` : '—', `${num(notes.length)} ${plural(notes.length, 'agent évalué', 'agents évalués')}`, 'green'),
       ])}
       ${tableCard({ title: 'Annuaire des agents', intro: 'Cliquez sur un agent pour ouvrir sa fiche.', rows: list, empty: 'Aucun agent ne correspond.', link: (a) => `/direction/agents/${a.id}`,
         tools: `<label class="search-input ant-search">${icon('search', { size: 16 })}<input type="search" id="ag-query" placeholder="Nom, matricule, fonction…" autocomplete="off" value="${esc(state.query)}"></label><label class="plan-pill ${state.antennaId ? 'is-set' : ''}"><span>Antenne</span><select class="plan-pill-select" id="ag-antenna">${options(antennas.map((a) => [a.id, a.name]), state.antennaId, 'Toutes')}</select></label>`,
@@ -75,8 +76,8 @@ function renderAgent(container, id) {
     ${kpis([
       kpi('Dernière note', last ? `${num(last.note, 1)} / 5` : '—', last ? `${esc(last.appreciation)} · ${esc(last.period)}` : 'jamais évalué', 'green'),
       kpi('Évaluations', num(d.evaluations.length), 'historique conservé', 'navy'),
-      kpi('DUT validés', d.activity ? num(d.activity.valides) : '—', d.activity ? `${num(d.activity.rejetes)} rejeté(s)` : 'aucun compte rattaché', 'blue'),
-      kpi('Objectifs personnels', num(d.objectives.length), d.objectives.length ? `${num(d.objectives.filter((o) => o.statut === 'ATTEINT').length)} atteint(s)` : '', 'amber'),
+      kpi('DUT validés', d.activity ? num(d.activity.valides) : '—', d.activity ? `${num(d.activity.rejetes)} ${plural(d.activity.rejetes, 'rejeté', 'rejetés')}` : 'aucun compte rattaché', 'blue'),
+      kpi('Objectifs personnels', num(d.objectives.length), d.objectives.length ? `${num(d.objectives.filter((o) => o.statut === 'ATTEINT').length)} ${plural(d.objectives.filter((o) => o.statut === 'ATTEINT').length, 'atteint', 'atteints')}` : '', 'amber'),
     ])}
     <div class="sup-grid">
       <div class="sup-main">

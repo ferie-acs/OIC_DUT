@@ -1,5 +1,6 @@
 // Lot d5 : registre des contrats et conventions — échéances, circuit de validation, évaluation des partenaires.
 import { filterOptions } from '../services/statistics.service.js';
+import { plural } from '../core/utils.js';
 import * as L from '../services/legal-contracts.service.js';
 import { getCurrentUser } from '../core/auth.js';
 import {
@@ -79,9 +80,9 @@ function renderContract(container, id) {
   if (c.status === 'EN_VIGUEUR' && c.type === 'PARTENARIAT' && allowed('partners.evaluate')) acts.push(`<button type="button" class="btn btn-primary" data-do="evaluate">${icon('checkCircle', { size: 15 })} Évaluer le partenaire</button>`);
   const reached = CIRCUIT.indexOf(c.status === 'ECHU' ? 'EN_VIGUEUR' : c.status);
   container.innerHTML = `${pageHeader({ back: { href: '/direction/contrats', label: 'Contrats et conventions' }, title: c.counterparty, subtitle: `${esc(c.reference)} · ${esc(c.typeLabel)} · ${esc(c.object)}`, badges: statusBadge(c.status), actions: acts.join('') })}
-    ${['EN_VIGUEUR', 'ECHU'].includes(c.status) && c.expiry.level !== 'NORMAL' ? `<div class="st-alerts"><span class="st-alert is-${c.expiry.level === 'ECHU' ? 'error' : 'warning'}">${icon('alertTriangle', { size: 14 })} ${c.expiry.level === 'ECHU' ? `Contrat échu depuis le ${formatDate(c.endDate)}` : `Échéance le ${formatDate(c.endDate)}, dans ${c.expiry.daysLeft} jour(s) : préparez le renouvellement ou la clôture.`}</span></div>` : ''}
+    ${['EN_VIGUEUR', 'ECHU'].includes(c.status) && c.expiry.level !== 'NORMAL' ? `<div class="st-alerts"><span class="st-alert is-${c.expiry.level === 'ECHU' ? 'error' : 'warning'}">${icon('alertTriangle', { size: 14 })} ${c.expiry.level === 'ECHU' ? `Contrat échu depuis le ${formatDate(c.endDate)}` : `Échéance le ${formatDate(c.endDate)}, dans ${c.expiry.daysLeft} ${plural(c.expiry.daysLeft, 'jour', 'jours')} : préparez le renouvellement ou la clôture.`}</span></div>` : ''}
     ${c.status === 'VALIDATION_DG' && allowed('legal.validate_final') && blocked ? `<div class="st-alerts"><span class="st-alert is-info">${icon('info', { size: 14 })} Vous avez rédigé ou visé ce contrat : la validation finale revient à une autre personne.</span></div>` : ''}
-    ${c.indicateurs ? kpis([kpi('DUT émis sur la période', num(c.indicateurs.dutCrees), `depuis le ${formatDate(c.startDate)}`), kpi('DUT validés', num(c.indicateurs.dutValides), '', 'green'), kpi('Taux de rejet', pct(c.indicateurs.tauxRejet), 'mesuré sur la plateforme', 'rose'), kpi('Note moyenne', c.evaluations?.length ? `${num(c.evaluations.reduce((s, e) => s + e.note, 0) / c.evaluations.length, 1)} / 5` : '—', `${num(c.evaluations?.length || 0)} évaluation(s)`, 'navy')]) : ''}
+    ${c.indicateurs ? kpis([kpi('DUT émis sur la période', num(c.indicateurs.dutCrees), `depuis le ${formatDate(c.startDate)}`), kpi('DUT validés', num(c.indicateurs.dutValides), '', 'green'), kpi('Taux de rejet', pct(c.indicateurs.tauxRejet), 'mesuré sur la plateforme', 'rose'), kpi('Note moyenne', c.evaluations?.length ? `${num(c.evaluations.reduce((s, e) => s + e.note, 0) / c.evaluations.length, 1)} / 5` : '—', `${num(c.evaluations?.length || 0)} ${plural(c.evaluations?.length, 'évaluation', 'évaluations')}`, 'navy')]) : ''}
     <div class="sup-grid">
       <div class="sup-main">
         <div class="card"><div class="card-header"><h3>Circuit de validation</h3></div>

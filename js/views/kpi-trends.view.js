@@ -1,4 +1,5 @@
 import { lineChartSvg } from '../core/charts.js';
+import { plural } from '../core/utils.js';
 import { visibleDuts, computeInsights, periodTrend } from '../services/insights.service.js';
 import { icon } from '../core/icons.js';
 import { can } from '../core/permissions.js';
@@ -15,7 +16,7 @@ function trendBadge({ current, previous, change }) {
   badge.className = `kpi-change ${tone}`;
   badge.innerHTML = `${icon(symbol, { size: 12 })}<span></span>`;
   badge.querySelector('span').textContent = text;
-  badge.title = `${current} création(s) sur les ${TREND_DAYS} derniers jours, ${previous} sur les ${TREND_DAYS} jours précédents`;
+  badge.title = `${current} ${plural(current, 'création', 'créations')} sur les ${TREND_DAYS} derniers jours, ${previous} sur les ${TREND_DAYS} jours précédents`;
   return badge;
 }
 

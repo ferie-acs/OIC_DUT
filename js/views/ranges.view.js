@@ -1,7 +1,7 @@
 // Lot d2 : plages de numéros — vue nationale OIC (stock par état, approvisionnement, transferts,
 // validation, reprise, tarifs) et vue antenne (stock, vente au guichet vers un transporteur).
 import { icon } from '../core/icons.js';
-import { escapeHtml as esc, formatDate, formatDateTime, segmentedProgressHtml } from '../core/utils.js';
+import { escapeHtml as esc, formatDate, formatDateTime, segmentedProgressHtml, plural } from '../core/utils.js';
 import { getCurrentUser } from '../core/auth.js';
 import { openModal, toast, promptAction, confirmAction } from '../core/ui.js';
 import { listAntennas } from '../services/directory.service.js';
@@ -44,7 +44,7 @@ function renderAntenna(container, user) {
     <div class="kpi-grid sup-kpis">
       ${kpi('Numéros disponibles', n(s.disponible), s.firstAvailable ? `prochain : ${R.numberLabel(s.year, s.firstAvailable)}` : 'stock épuisé', 'green', 'layers')}
       ${kpi('En attente de validation', n(s.enAttente), 'ventes soumises à l’OIC', 'amber', 'clock')}
-      ${kpi('Numéros vendus', n(s.vendus), `${n(sales.ventes)} vente(s) validée(s)`, 'navy', 'arrowLeftRight')}
+      ${kpi('Numéros vendus', n(s.vendus), `${n(sales.ventes)} ${plural(sales.ventes, 'vente validée', 'ventes validées')}`, 'navy', 'arrowLeftRight')}
       ${kpi('Encaissements à valider', n(sales.aValider), 'par la caisse OIC', 'blue', 'wallet')}
     </div>
     <div class="sup-grid d2-top">
@@ -102,7 +102,7 @@ function stockTab(body, data, rerender) {
     .map((o) => ({ ...o, holder: R.holderOf(o) }))
     .sort((a, b) => String(b.validatedAt || b.requestedAt).localeCompare(String(a.validatedAt || a.requestedAt)));
   body.innerHTML = `
-    <div class="card st-card"><div class="card-header"><h3>Stock des antennes</h3><span class="text-muted">${n(stocked.length)} antenne(s) approvisionnée(s)</span></div>
+    <div class="card st-card"><div class="card-header"><h3>Stock des antennes</h3><span class="text-muted">${n(stocked.length)} ${plural(stocked.length, 'antenne approvisionnée', 'antennes approvisionnées')}</span></div>
       ${table([
         ['Antenne', (a) => `<strong>${esc(a.name)}</strong><small class="d2-sub">${esc(a.city)}</small>`],
         ['Plages', (a) => a.allocations.map((x) => `<span class="d2-line"><span class="d2-mono">${esc(x.code)}</span> ${x.status === 'ACTIVE' ? '' : badge('neutral', 'Reprise')}<small class="d2-sub d2-mono">${esc(x.label)}</small></span>`).join('')],
@@ -122,7 +122,7 @@ function stockTab(body, data, rerender) {
   body.querySelectorAll('[data-sell]').forEach((b) => b.addEventListener('click', () => openTransferModal({ antennaId: b.dataset.sell, onDone: rerender })));
   body.querySelectorAll('[data-revoke]').forEach((b) => b.addEventListener('click', () => {
     const o = partnerRanges.find((x) => x.id === b.dataset.revoke);
-    promptAction({ title: `Reprendre la plage ${o.code}`, text: `${n(o.quantity - o.used)} numéro(s) non utilisé(s) ${o.stockId ? 'retourneront au stock de l’antenne d’origine' : 'seront retirés'}. Les numéros déjà utilisés restent attachés aux DUT.`, label: 'Motif de la reprise', confirmLabel: 'Reprendre', danger: true,
+    promptAction({ title: `Reprendre la plage ${o.code}`, text: `${n(o.quantity - o.used)} ${plural(o.quantity - o.used, 'numéro non utilisé', 'numéros non utilisés')} ${o.stockId ? 'retourneront au stock de l’antenne d’origine' : 'seront retirés'}. Les numéros déjà utilisés restent attachés aux DUT.`, label: 'Motif de la reprise', confirmLabel: 'Reprendre', danger: true,
       onConfirm: (reason) => { try { R.revokeRange(o.id, reason); toast({ type: 'success', title: 'Plage reprise' }); rerender(); } catch (ex) { toast({ type: 'error', title: 'Reprise impossible', desc: ex.message }); } } });
   }));
   body.querySelectorAll('[data-revoke-alloc]').forEach((b) => b.addEventListener('click', () => promptAction({

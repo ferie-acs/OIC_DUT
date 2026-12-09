@@ -1,7 +1,7 @@
 // Supervision (admin OIC) : liste classée par acteur, puis fiche détaillée avec statistiques et journal.
 import { icon } from '../core/icons.js';
 import { iconForLabel } from '../core/card-icons.js';
-import { escapeHtml as esc, formatDate, formatDateTime, formatNumber } from '../core/utils.js';
+import { escapeHtml as esc, formatDate, formatDateTime, formatNumber, plural } from '../core/utils.js';
 import { navigate } from '../core/router.js';
 import { openModal, toast } from '../core/ui.js';
 import { DUT_STATUS_LABELS } from '../core/constants.js';
@@ -140,8 +140,8 @@ function renderProfile(container, actor, id) {
         ${kpiCard('Validés', num(st.duts.parStatut.VALIDE), 'green', `${num(st.duts.parStatut.REJETE)} rejetés`)}
         ${kpiCard('À relire', num(st.relecture.aRelire), 'amber', `délai moyen ${hours(st.relecture.delaiMoyenH)}`)}
         ${kpiCard('Contrôles au poste', num(st.controles.total), 'blue', `${num(st.controles.horsLigne)} hors ligne`)}
-        ${kpiCard('Refus', num(st.controles.parVerdict.ROUGE), 'rose', `${num(st.controles.pieges)} piège(s)`)}
-        ${kpiCard('Dérogations', num(st.controles.derogations), 'violet', `${num(st.controles.voyagesImpossibles)} voyage(s) impossible(s)`)}
+        ${kpiCard('Refus', num(st.controles.parVerdict.ROUGE), 'rose', `${num(st.controles.pieges)} ${plural(st.controles.pieges, 'piège', 'pièges')}`)}
+        ${kpiCard('Dérogations', num(st.controles.derogations), 'violet', `${num(st.controles.voyagesImpossibles)} ${plural(st.controles.voyagesImpossibles, 'voyage impossible', 'voyages impossibles')}`)}
       </div>
       <div class="sup-grid">
         <div class="sup-main">
@@ -187,8 +187,8 @@ function renderProfile(container, actor, id) {
       `<div class="kpi-grid sup-kpis">
         ${kpiCard('Scans', num(st.scans), 'navy', `${num(st.scansSemaine)} sur 7 j`)}
         ${kpiCard('Verts', num(st.controles.parVerdict.VERT), 'green')}
-        ${kpiCard('Refus', num(st.controles.parVerdict.ROUGE), 'rose', `${num(st.controles.pieges)} piège(s)`)}
-        ${kpiCard('Hors ligne', num(st.controles.horsLigne), 'amber', `${num(st.controles.parVerdict.INCONNU)} non opposable(s)`)}
+        ${kpiCard('Refus', num(st.controles.parVerdict.ROUGE), 'rose', `${num(st.controles.pieges)} ${plural(st.controles.pieges, 'piège', 'pièges')}`)}
+        ${kpiCard('Hors ligne', num(st.controles.horsLigne), 'amber', `${num(st.controles.parVerdict.INCONNU)} ${plural(st.controles.parVerdict.INCONNU, 'non opposable', 'non opposables')}`)}
         ${kpiCard('Dérogations', num(st.controles.derogations), 'violet')}
         ${kpiCard('Voyages impossibles', num(st.controles.voyagesImpossibles), 'blue')}
       </div>

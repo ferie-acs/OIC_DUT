@@ -2,7 +2,7 @@ import { icon } from '../core/icons.js';
 import { directory, history, saveUser, setActive, resetAccess, saveSettings, requireAdmin, settings } from '../services/admin.service.js';
 import { ROLE_LABELS } from '../core/constants.js';
 import { getCurrentUser } from '../core/auth.js';
-import { escapeHtml as e } from '../core/utils.js';
+import { escapeHtml as e, plural } from '../core/utils.js';
 import { openModal, toast } from '../core/ui.js';
 import { resetDemo } from '../seed.js';
 // Lot d1 : comptes et acteurs
@@ -34,7 +34,7 @@ export function render(root,{section='users'}={}){
  body.onclick=ev=>{const actBtn=ev.target.closest('[data-activation]');if(actBtn){resendActivation(actBtn.dataset.activation).then(()=>{toast({type:'success',title:'Lien d’activation renvoyé',desc:'Message simulé, visible dans « Messages envoyés ».'});render(root,{section});}).catch(error);return;} /* Lot d1 */
  const editBtn=ev.target.closest('[data-edit]');if(editBtn)edit(data.users.find(u=>u.id===editBtn.dataset.edit));const btn=ev.target.closest('[data-toggle],[data-reset]');if(!btn)return;const u=data.users.find(u=>u.id===(btn.dataset.toggle||btn.dataset.reset)),reset=!!btn.dataset.reset;openModal({title:reset?'Réinitialiser cet accès ?':u.active===false?'Réactiver ce compte ?':'Désactiver ce compte ?',text:`${u.name} — ${u.email}. ${reset?'Un nouveau mot de passe remplacera l’ancien.':'Les sessions existantes seront invalidées.'}`,danger:true,onConfirm:async({close,root:overlay})=>{const confirm=overlay.querySelector('[data-action="confirm"]');confirm.disabled=true;try{const code=reset?await resetAccess(u.id):setActive(u.id,u.active===false);close();render(root,{section});if(code)codeModal(code);else toast({type:'success',title:'Statut mis à jour'});}catch(err){error(err);}finally{confirm.disabled=false;}}});};
  }else if(section==='roles'){
- body.innerHTML=`<p>Les rôles ont des droits prédéfinis. Leur attribution et leur rattachement se modifient dans l’onglet Utilisateurs.</p><div class="admin-role-grid">${Object.entries(ROLE_LABELS).map(([id,label])=>`<article class="card admin-panel"><span class="badge badge-accent">${data.users.filter(u=>u.role===id).length} compte(s)</span><h2>${e(label)}</h2><p>${missions[id]}</p><small>${id==='OIC_ADMIN'?'Administration des comptes et paramètres autorisée.':'Administration des comptes et paramètres non autorisée.'}</small></article>`).join('')}</div>`;
+ body.innerHTML=`<p>Les rôles ont des droits prédéfinis. Leur attribution et leur rattachement se modifient dans l’onglet Utilisateurs.</p><div class="admin-role-grid">${Object.entries(ROLE_LABELS).map(([id,label])=>`<article class="card admin-panel"><span class="badge badge-accent">${data.users.filter(u=>u.role===id).length} ${plural(data.users.filter(u=>u.role===id).length, 'compte', 'comptes')}</span><h2>${e(label)}</h2><p>${missions[id]}</p><small>${id==='OIC_ADMIN'?'Administration des comptes et paramètres autorisée.':'Administration des comptes et paramètres non autorisée.'}</small></article>`).join('')}</div>`;
  }else if(section==='settings'){
  const s=settings();body.innerHTML=`<div class="settings-layout"><form id="settings-form" class="admin-form settings-form">
   <section class="card settings-section"><div class="settings-head"><span class="settings-icon" style="background:var(--navy-soft);color:var(--navy-2)">${icon('shield',{size:18})}</span><div><h2>Identité de la plateforme</h2><p>Ce que voient les utilisateurs dans l’en-tête, les documents et les messages.</p></div></div>

@@ -4,7 +4,7 @@ import { getCurrentUser } from '../core/auth.js';
 import { can } from '../core/permissions.js';
 import { navigate } from '../core/router.js';
 import { openModal } from '../core/ui.js';
-import { formatDate, formatDateTime } from '../core/utils.js';
+import { formatDate, formatDateTime, plural } from '../core/utils.js';
 import * as S from '../services/field-reports.service.js';
 import { antennaLabel } from '../services/support-common.service.js';
 import { esc, badge, kpis, pageHeader, options, tableCard, wireTable, cell2, identity, timeline, card, field, selectCtl, inputCtl, textareaCtl, attempt, notFound } from './support-ui.js';
@@ -50,7 +50,7 @@ function renderList(container) {
       priorityBadge,
       (r) => esc(r.antennaName),
       statusBadge,
-      (r) => `${formatDate(r.updatedAt || r.createdAt)}<small>${r.messages.length} message(s)</small>`,
+      (r) => `${formatDate(r.updatedAt || r.createdAt)}<small>${r.messages.length} ${plural(r.messages.length, 'message', 'messages')}</small>`,
     ],
     filters: { '#f-status': (r, v) => r.status === v, '#f-category': (r, v) => r.category === v, '#f-antenna': (r, v) => r.antennaName === v },
     haystack: (r) => [r.reference, r.title, r.description, r.antennaName, r.createdBy?.name].join(' '),
@@ -86,7 +86,7 @@ function renderDetail(container, id) {
       <div class="sup-main">
         ${card('Besoin ou difficulté', `<p class="preserve-lines">${esc(report.description)}</p>`)}
         ${report.decision ? card('Décision du pilotage', identity([['Décision', `<strong>${esc(S.REPORT_DECISIONS[report.decision.code])}</strong>`], ['Motif', `<span class="preserve-lines">${esc(report.decision.text)}</span>`], ['Rendue par', `${esc(report.decision.by?.name || '')} · ${formatDateTime(report.decision.at)}`]])) : ''}
-        ${card('Échanges', `${timeline(report.messages.map((m) => ({ title: m.side === 'PILOTAGE' ? `Pilotage · ${m.by}` : `${report.antennaName} · ${m.by}`, at: m.at, note: m.text, done: m.side === 'PILOTAGE' })), 'Aucun message pour le moment.')}${allowed.reply ? `<form id="reply-form" class="d4-reply">${field('reply-text', manage ? 'Répondre à l’antenne' : 'Ajouter une précision', textareaCtl('reply-text', manage ? 'Votre réponse ou une question à l’antenne' : 'Une précision pour le pilotage'))}<div class="row gap-2"><button type="submit" class="btn btn-primary">${icon('send', { size: 15 })} Envoyer</button></div></form>` : ''}`, `<span class="text-muted">${report.messages.length} message(s)</span>`)}
+        ${card('Échanges', `${timeline(report.messages.map((m) => ({ title: m.side === 'PILOTAGE' ? `Pilotage · ${m.by}` : `${report.antennaName} · ${m.by}`, at: m.at, note: m.text, done: m.side === 'PILOTAGE' })), 'Aucun message pour le moment.')}${allowed.reply ? `<form id="reply-form" class="d4-reply">${field('reply-text', manage ? 'Répondre à l’antenne' : 'Ajouter une précision', textareaCtl('reply-text', manage ? 'Votre réponse ou une question à l’antenne' : 'Une précision pour le pilotage'))}<div class="row gap-2"><button type="submit" class="btn btn-primary">${icon('send', { size: 15 })} Envoyer</button></div></form>` : ''}`, `<span class="text-muted">${report.messages.length} ${plural(report.messages.length, 'message', 'messages')}</span>`)}
       </div>
       <div class="sup-side">
         ${card('Suivi', identity([['État', statusBadge(report)], ['Catégorie', esc(S.REPORT_CATEGORIES[report.category])], ['Priorité', priorityBadge(report)], ['Antenne', esc(report.antennaName)], ['Transmise par', esc(report.createdBy?.name || '—')], ['Clôture', report.closedAt ? formatDateTime(report.closedAt) : '']]))}

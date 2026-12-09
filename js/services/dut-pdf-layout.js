@@ -1,5 +1,6 @@
 import { printState, COPIES } from './dut-print.service.js';
 import { computeFacturationTotals, computeMarchandiseTotals } from './dut.service.js';
+import { plural } from '../core/utils.js';
 const N=[12,45,74], G=[90,99,115], BORDER=[191,202,214], LIGHT=[241,245,249];
 const text = value => String(value ?? '').replace(/[\u202f\u00a0]/g,' ').replace(/[–—]/g,'-').replace(/[’]/g,"'").replace(/→/g,'>');
 const number = value => text(new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(Number(value)||0));
@@ -75,7 +76,7 @@ export function buildDutPdf(jsPDF, payload, hash, { logo, emblem, qr } = {}) {
   function cargoRow(m,y){const vals=[m.designation?`${m.designation} / ${m.nature}`:m.nature,m.emballage,number(m.quantite),number(m.poidsTonnes),number(m.volumeM3),`${number(m.valeur)} ${m.devise||'FCFA'}`];const rows=vals.map((v,i)=>lines(v,widths[i]-4,7));const h=Math.max(...rows.map(r=>r.length))*3+3;rows.forEach((r,i)=>put(r,columns[i]+2,y+4,7,false,N,{lineHeightFactor:1.15}));doc.setDrawColor(...BORDER);doc.line(11,y+h,199,y+h);return h;}
   cargoHead(214);let cy=221;let overflow=[];
   for(const m of d.marchandises||[]){const size=Math.max(lines(m.designation?`${m.designation} / ${m.nature}`:m.nature,56,7).length,lines(m.emballage,33,7).length,lines(`${number(m.valeur)} ${m.devise||'FCFA'}`,21,7).length)*3+3;if(cy+size>242||overflow.length) overflow.push(m);else cy+=cargoRow(m,cy);}
-  if(overflow.length) put(`${overflow.length} ligne(s) supplémentaire(s) : voir annexe marchandises.`,13,cy+4,6.5,true,G);
+  if(overflow.length) put(`${overflow.length} ${plural(overflow.length, 'ligne supplémentaire', 'lignes supplémentaires')} : voir annexe marchandises.`,13,cy+4,6.5,true,G);
   const totals=computeMarchandiseTotals(d.marchandises);
   const values={};for(const m of d.marchandises||[])values[m.devise||'FCFA']=(values[m.devise||'FCFA']||0)+(Number(m.valeur)||0);
   const valuesText=Object.entries(values).map(([currency,value])=>number(value)+' '+currency).join(' / ');

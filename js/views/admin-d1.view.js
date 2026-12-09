@@ -1,5 +1,6 @@
 // Lot d1 : onglets ajoutés à l'administration existante — habilitations, groupements, messages envoyés.
 import { icon } from '../core/icons.js';
+import { plural } from '../core/utils.js';
 import { toast } from '../core/ui.js';
 import { habilitationMatrix, setPermission, resetHabilitations, listGroupements, groupementsCsv, GROUP_TYPES, permissionLabel } from '../services/habilitations.service.js';
 import { messageJournal, CHANNELS, MESSAGE_KINDS } from '../services/messaging.service.js';
@@ -43,7 +44,7 @@ function groupements(body) {
       <select class="select" id="g-type" aria-label="Filtrer par type"><option value="">Tous les types</option>${Object.entries(GROUP_TYPES).map(([k, l]) => `<option value="${k}" ${k === gFilter.type ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
       <select class="select" id="g-status" aria-label="Filtrer par état"><option value="">Tous les états</option>${Object.entries(ORG_STATUS_LABELS).map(([k, l]) => `<option value="${k}" ${k === gFilter.status ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
       <button class="btn btn-secondary" id="g-export">${icon('download', { size: 15 })} Exporter (CSV)</button></div>
-    <p class="text-muted">${rows.length} groupement(s) sur ${all.length}.</p>
+    <p class="text-muted">${rows.length} ${plural(rows.length, 'groupement', 'groupements')} sur ${all.length}.</p>
     <div class="table-wrap"><table class="data-table"><thead><tr><th>Groupement</th><th>Type</th><th>RCCM</th><th>Contact</th><th class="num">Comptes</th><th>Depuis</th><th>État</th></tr></thead><tbody>
     ${rows.map((r) => `<tr><td><a href="${esc(r.link)}"><strong>${esc(r.name)}</strong></a><br><small>${esc(r.city)}</small></td><td>${esc(r.typeLabel)}</td><td>${esc(r.rccm || '—')}</td><td>${esc(r.email || '—')}</td><td class="num">${r.comptes}</td><td>${r.since ? formatDate(r.since) : '—'}</td><td>${orgBadge(r.status)}</td></tr>`).join('') || '<tr><td colspan="7">Aucun groupement.</td></tr>'}
     </tbody></table></div></section>`;
@@ -63,7 +64,7 @@ function messages(body) {
     <div class="admin-toolbar"><input class="input" id="m-query" placeholder="Rechercher un destinataire ou un objet" value="${esc(mFilter.query)}" aria-label="Rechercher un message">
       <select class="select" id="m-channel" aria-label="Canal"><option value="">Tous les canaux</option>${Object.entries(CHANNELS).map(([k, l]) => `<option value="${k}" ${k === mFilter.channel ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
       <select class="select" id="m-kind" aria-label="Nature"><option value="">Toutes les natures</option>${Object.entries(MESSAGE_KINDS).map(([k, l]) => `<option value="${k}" ${k === mFilter.kind ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
-    <p class="text-muted">${rows.length} message(s).</p>
+    <p class="text-muted">${rows.length} ${plural(rows.length, 'message', 'messages')}.</p>
     <div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Canal</th><th>Destinataire</th><th>Objet et contenu</th><th>Origine</th></tr></thead><tbody>
     ${rows.map((m) => `<tr><td>${formatDateTime(m.createdAt)}</td><td><span class="badge ${m.channel === 'SMS' ? 'badge-navy' : 'badge-neutral'}">${esc(m.channelLabel)}</span></td><td>${esc(m.to)}</td><td><strong>${esc(m.subject)}</strong><br><small>${esc(m.kindLabel)} — ${esc((m.channel === 'SMS' ? m.body : m.body.split('\n').slice(1).join(' ')).slice(0, 220))}</small></td><td>${esc(m.origin)}<br><small>${esc(m.sentBy)}</small></td></tr>`).join('') || '<tr><td colspan="5">Aucun message.</td></tr>'}
     </tbody></table></div></section>`;

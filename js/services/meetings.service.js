@@ -1,6 +1,7 @@
 // Lot d5 : réunions de pilotage, comptes rendus et décisions suivies (responsable, échéance, état).
 // Les convocations sont simulées : aucun courriel n'est envoyé dans le POC.
 import { AUDIT_ACTIONS } from '../core/constants.js';
+import { plural } from '../core/utils.js';
 import { meetingsRepo } from '../repositories/pilotage.repository.js';
 import { actor, who, journal, journalOf, today, isIsoDate, text, nextReference, uuid, nowIso } from './pilotage-core.service.js';
 import { destinataires, notifier } from './notifications.service.js'; // Intégration : messagerie unique du lot d1
@@ -53,10 +54,10 @@ export function convene(id) {
   if (m.status !== 'PLANIFIEE') throw new Error('Seule une réunion planifiée peut être convoquée.');
   const next = { ...m, convocations: [...(m.convocations || []), { at: nowIso(), by: user.name, count: m.participants.length }] };
   meetingsRepo.upsert(next);
-  journal(AUDIT_ACTIONS.MEETING_CONVENED, { entity: 'REUNION', entityId: id, reference: m.reference, note: `${m.participants.length} participant(s) — message simulé, aucun envoi réel` });
+  journal(AUDIT_ACTIONS.MEETING_CONVENED, { entity: 'REUNION', entityId: id, reference: m.reference, note: `${m.participants.length} ${plural(m.participants.length, 'participant', 'participants')} — message simulé, aucun envoi réel` });
   // Messagerie unique (lot d1) : les participants qui ont un compte reçoivent la convocation (simulée).
   const named = (u) => m.participants.some((p) => p.toLowerCase().includes(String(u.name || '').toLowerCase()));
-  notifier(destinataires({}).filter((u) => u.name && named(u)), { objet: `Convocation : ${m.title}`, corps: `Vous êtes convoqué(e) à la réunion « ${m.title} » le ${m.date.replace('T', ' à ')}, lieu : ${m.place}.\nOrdre du jour : ${m.agenda}`, origine: 'Réunions', lien: null, entite: id });
+  notifier(destinataires({}).filter((u) => u.name && named(u)), { objet: `Convocation : ${m.title}`, corps: `Votre présence est requise à la réunion « ${m.title} » le ${m.date.replace('T', ' à ')}, lieu : ${m.place}.\nOrdre du jour : ${m.agenda}`, origine: 'Réunions', lien: null, entite: id });
   return decorate(next);
 }
 

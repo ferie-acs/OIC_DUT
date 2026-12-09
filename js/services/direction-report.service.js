@@ -1,5 +1,6 @@
 // Lot d5 : rapport périodique de suivi des antennes au format PDF (jsPDF déjà embarqué pour le DUT).
 // Mêmes teintes et même typographie que le PDF officiel du DUT (dut-pdf-layout.js).
+import { plural } from '../core/utils.js';
 const N = [12, 45, 74], G = [90, 99, 115], BORDER = [191, 202, 214], LIGHT = [241, 245, 249];
 const text = (v) => String(v ?? '').replace(/[  ]/g, ' ').replace(/[–—]/g, '-').replace(/[’]/g, "'").replace(/→/g, '>');
 const number = (v, d = 0) => (v == null || v === '' ? '-' : text(new Intl.NumberFormat('fr-FR', { maximumFractionDigits: d }).format(Number(v) || 0)));
@@ -30,7 +31,7 @@ export function buildReportPdf(jsPDF, report) {
     put(`${number(report.national[ind.key], 1)}${ind.unit ? ` ${ind.unit}` : ''}`, x + 2, y + 13, 11, true);
   });
   y += 24;
-  put(`Classement des antennes (${report.actives} active(s) sur ${report.rows.length})`, 12, y, 10, true);
+  put(`Classement des antennes (${report.actives} ${plural(report.actives, 'active', 'actives')} sur ${report.rows.length})`, 12, y, 10, true);
   y += 3;
   const att = new Map(report.objectifs.map((o) => [o.antennaId, o]));
   const head = ['Rang', 'Antenne', ...report.indicators.map((i) => `${i.label}${i.unit ? ` (${i.unit})` : ''}`), 'Évol. validés', 'Objectifs'];
@@ -50,7 +51,7 @@ export function buildReportPdf(jsPDF, report) {
     doc.setDrawColor(...BORDER); doc.setLineWidth(0.1); doc.line(12, y + 2.2, W - 12, y + 2.2);
     y += 6.5;
   });
-  if (inactive) { put(`${inactive} antenne(s) sans DUT sur la période ne sont pas détaillées (voir l’export CSV).`, 12, y + 2, 7.5, false, G); y += 8; }
+  if (inactive) { put(`${inactive} ${plural(inactive, 'antenne sans DUT sur la période n’est pas détaillée', 'antennes sans DUT sur la période ne sont pas détaillées')} (voir l’export CSV).`, 12, y + 2, 7.5, false, G); y += 8; }
   y += 4;
   if (y > 175) { doc.addPage(); header(); y = 30; }
   put('Points d’attention', 12, y, 10, true); y += 6;

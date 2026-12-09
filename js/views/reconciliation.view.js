@@ -1,6 +1,6 @@
 // Lot d2 : rapprochement des numéros achetés, des DUT édités, des préimprimés et des paiements.
 import { icon } from '../core/icons.js';
-import { escapeHtml as esc, formatDate, formatDateTime } from '../core/utils.js';
+import { escapeHtml as esc, formatDate, formatDateTime, plural } from '../core/utils.js';
 import { getCurrentUser } from '../core/auth.js';
 import { can } from '../core/permissions.js';
 import { promptAction, toast } from '../core/ui.js';
@@ -34,9 +34,9 @@ export function render(container) {
     container.querySelector('#rc-body').innerHTML = `
       <p class="st-period">${esc(data.partner.name)} · du <strong>${formatDate(state.from)}</strong> au <strong>${formatDate(state.to)}</strong></p>
       <div class="kpi-grid sup-kpis">
-        ${kpi('Numéros achetés', n(t.achetes), `${n(t.plages)} plage(s) sur la période`, 'navy', 'layers')}
+        ${kpi('Numéros achetés', n(t.achetes), `${n(t.plages)} ${plural(t.plages, 'plage', 'plages')} sur la période`, 'navy', 'layers')}
         ${kpi('DUT édités', n(t.dutEdites), 'numérotés sur la période', 'blue', 'file')}
-        ${kpi('Préimprimés consommés', n(t.preimprimes), `${n(t.dutImprimes)} DUT imprimé(s)`, 'violet', 'receipt')}
+        ${kpi('Préimprimés consommés', n(t.preimprimes), `${n(t.dutImprimes)} DUT ${plural(t.dutImprimes, 'imprimé', 'imprimés')}`, 'violet', 'receipt')}
         ${kpi('Montant dû', fcfa(t.du), 'achats de la période (TTC)', 'amber', 'coins')}
         ${kpi('Paiements validés', fcfa(t.valide), `${fcfa(t.encaisse)} encaissés`, t.valide >= t.du ? 'green' : 'rose', 'checkCircle')}
       </div>

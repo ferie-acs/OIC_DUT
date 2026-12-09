@@ -10,7 +10,7 @@
 import { getCurrentUser } from '../core/auth.js';
 import { can } from '../core/permissions.js';
 import { AUDIT_ACTIONS } from '../core/constants.js';
-import { uuid, nowIso } from '../core/utils.js';
+import { uuid, nowIso, plural } from '../core/utils.js';
 import { getAllOperations, saveOperations, addOperation } from '../repositories/operations.repository.js';
 import { getAllAllocations, saveAllocations } from '../repositories/range-stock.repository.js';
 import { findAntennaById, getAllAntennas } from '../repositories/antennas.repository.js';
@@ -259,7 +259,7 @@ export function transferRange({ antennaId, transporterId, start, quantity, recei
   payments.createForOperation(op, { collected: isAgent ? { method: 'GUICHET', receiptNo: receipt } : null, by: user });
   auditService.log(AUDIT_ACTIONS.RANGE_TRANSFERRED, { newValue: op.code, note: `${op.code} · ${antenna.name} → ${transporter.name} (transporteur) · ${numberLabel(op.year, first)} à ${numberLabel(op.year, last)} (${qty})${isAgent ? ' · en attente de validation OIC' : ' · validé d’office'}` });
   // Messagerie unique (lot d1) : vente à valider par l'OIC, ou références aussitôt disponibles pour le transporteur.
-  if (isAgent) aviser({ permission: 'ranges.validate' }, { objet: `Vente de plage ${op.code} à valider`, corps: `L’antenne ${antenna.name} a vendu ${qty} référence(s) à ${transporter.name} (reçu ${receipt}). La vente attend votre validation.`, origine: 'Plages de numéros', lien: '#/oic/plages/transferts', entite: op.id });
+  if (isAgent) aviser({ permission: 'ranges.validate' }, { objet: `Vente de plage ${op.code} à valider`, corps: `L’antenne ${antenna.name} a vendu ${qty} ${plural(qty, 'référence', 'références')} à ${transporter.name} (reçu ${receipt}). La vente attend votre validation.`, origine: 'Plages de numéros', lien: '#/oic/plages/transferts', entite: op.id });
   else notifyTransporter(op);
   return op;
 }
@@ -278,14 +278,14 @@ export function decideTransfer(id, accepted, reason = '') {
   if (!accepted) payments.cancelForOperation(op.id, `Transfert refusé : ${motive}`);
   auditService.log(AUDIT_ACTIONS.RANGE_TRANSFER_DECIDED, { newValue: op.code, note: `${op.code} · ${accepted ? 'validé' : `refusé : ${motive}`}` });
   // Messagerie unique (lot d1) : l'agent qui a saisi la vente est informé de la décision ; le transporteur, de ses références.
-  aviser({ ids: [op.requestedById] }, { objet: `Vente de plage ${op.code} ${accepted ? 'validée' : 'refusée'}`, corps: accepted ? `La vente de ${op.quantity} référence(s) à ${op.transporterName} a été validée par ${user.name}.` : `La vente de ${op.quantity} référence(s) à ${op.transporterName} a été refusée : ${motive}. Les numéros sont rendus au stock de l’antenne.`, origine: 'Plages de numéros', lien: '#/antenna/stock', entite: op.id });
+  aviser({ ids: [op.requestedById] }, { objet: `Vente de plage ${op.code} ${accepted ? 'validée' : 'refusée'}`, corps: accepted ? `La vente de ${op.quantity} ${plural(op.quantity, 'référence', 'références')} à ${op.transporterName} a été validée par ${user.name}.` : `La vente de ${op.quantity} ${plural(op.quantity, 'référence', 'références')} à ${op.transporterName} a été refusée : ${motive}. Les numéros sont rendus au stock de l’antenne.`, origine: 'Plages de numéros', lien: '#/antenna/stock', entite: op.id });
   if (accepted) notifyTransporter(op);
   return op;
 }
 
 /** Le transporteur est prévenu que ses références achetées sont utilisables (écran « Mes références »). */
 function notifyTransporter(op) {
-  aviser({ roles: ['TRANSPORTEUR'], transporterId: op.transporterId }, { objet: `${op.quantity} référence(s) DUT disponibles`, corps: `Votre achat ${op.code} est validé : les références ${numberLabel(op.year, op.rangeStart)} à ${numberLabel(op.year, op.rangeEnd)} sont disponibles pour régler vos DUT.`, origine: 'Plages de numéros', lien: '#/transporteur/references', entite: op.id });
+  aviser({ roles: ['TRANSPORTEUR'], transporterId: op.transporterId }, { objet: `${op.quantity} ${plural(op.quantity, 'référence DUT disponible', 'références DUT disponibles')}`, corps: `Votre achat ${op.code} est validé : les références ${numberLabel(op.year, op.rangeStart)} à ${numberLabel(op.year, op.rangeEnd)} sont disponibles pour régler vos DUT.`, origine: 'Plages de numéros', lien: '#/transporteur/references', entite: op.id });
 }
 
 // ------------------------------------------------------------- Reprendre
@@ -312,7 +312,7 @@ export function revokeRange(id, reason) {
   if (op.partnerId) duts.forEach((d) => { if (d.operationId === op.id && !d.dutNumber && !d.payment) { d.operationId = nextActive?.id || null; detached += 1; } });
   if (detached) saveDuts(duts);
   payments.adjustForRevocation(op);
-  auditService.log(AUDIT_ACTIONS.RANGE_REVOKED, { newValue: op.code, note: `${op.code} · ${holderOf(op).name} · ${remaining} numéro(s) ${backToAntenna ? `rendus au stock de ${alloc.antennaName}` : 'retirés'} · ${motive}${detached ? ` · ${detached} dossier(s) en attente rattaché(s) à une autre plage` : ''}` });
+  auditService.log(AUDIT_ACTIONS.RANGE_REVOKED, { newValue: op.code, note: `${op.code} · ${holderOf(op).name} · ${remaining} ${plural(remaining, 'numéro', 'numéros')} ${backToAntenna ? `${plural(remaining, 'rendu', 'rendus')} au stock de ${alloc.antennaName}` : plural(remaining, 'retiré', 'retirés')} · ${motive}${detached ? ` · ${detached} ${plural(detached, 'dossier en attente rattaché', 'dossiers en attente rattachés')} à une autre plage` : ''}` });
   return op;
 }
 
@@ -329,7 +329,7 @@ export function revokeAllocation(id, reason) {
   const retired = count(allocationIntervals(alloc, ops));
   Object.assign(alloc, { status: 'REVOKED', revokedAt: nowIso(), revokedBy: user.name, revokeReason: motive, retiredQuantity: retired });
   saveAllocations(list);
-  auditService.log(AUDIT_ACTIONS.RANGE_REVOKED, { newValue: alloc.code, note: `${alloc.code} · stock de ${alloc.antennaName} repris · ${retired} numéro(s) retirés · ${motive}` });
+  auditService.log(AUDIT_ACTIONS.RANGE_REVOKED, { newValue: alloc.code, note: `${alloc.code} · stock de ${alloc.antennaName} repris · ${retired} ${plural(retired, 'numéro retiré', 'numéros retirés')} · ${motive}` });
   return alloc;
 }
 

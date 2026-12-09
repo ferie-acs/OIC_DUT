@@ -1,5 +1,5 @@
 import { icon } from '../core/icons.js';
-import { escapeHtml, formatDate, formatNumber } from '../core/utils.js';
+import { escapeHtml, formatDate, formatNumber, plural } from '../core/utils.js';
 import { navigate } from '../core/router.js';
 import { getCurrentUser } from '../core/auth.js';
 import { DUT_STATUS_LABELS } from '../core/constants.js';
@@ -94,16 +94,16 @@ function renderSynthesis(section, periodKind) {
   section.innerHTML = `
     ${sectionHeading('Synthèse de l’antenne', `${s.antenna.name} · ${s.period.label} · agents, objectifs, stock, incidents, équipements et remontées`, s.period.kind)}
     ${tiles([
-      tile('DUT validés par l’antenne', num(t.valides), `${num(t.agents)} agent(s) · ${num(t.saisis)} saisi(s) au guichet`, 'green'),
+      tile('DUT validés par l’antenne', num(t.valides), `${num(t.agents)} ${plural(t.agents, 'agent', 'agents')} · ${num(t.saisis)} ${plural(t.saisis, 'saisi', 'saisis')} au guichet`, 'green'),
       tile('Délai de validation', hours(t.delaiMedianH), 'médiane, de la soumission à la validation', 'amber'),
-      tile('Atteinte des objectifs', pct(o.taux), `${num(o.atteints)} atteint(s) sur ${num(o.objectifs)}`, 'blue'),
+      tile('Atteinte des objectifs', pct(o.taux), `${num(o.atteints)} ${plural(o.atteints, 'atteint', 'atteints')} sur ${num(o.objectifs)}`, 'blue'),
       tile('Numéros disponibles', st ? num(st.disponible) : '—', st ? `${num(st.enAttente)} en attente de validation` : '', 'violet'),
       tile('Incidents ouverts', num(s.incidents.ouverts), `${num(s.incidents.enRetard)} en retard`, s.incidents.enRetard ? 'rose' : 'navy'),
-      tile('Équipements en panne', num(s.equipements.enPanne), `${num(s.remontees.enCours)} remontée(s) en cours`, s.equipements.enPanne ? 'amber' : 'teal'),
+      tile('Équipements en panne', num(s.equipements.enPanne), `${num(s.remontees.enCours)} ${plural(s.remontees.enCours, 'remontée', 'remontées')} en cours`, s.equipements.enPanne ? 'amber' : 'teal'),
     ])}
     <div class="ops-grid">
-      ${opsCard('Performance des agents', agentsTable, { subtitle: 'DUT saisis au guichet, validés et rejetés sur la période', aside: badge(`${num(t.rejetes)} rejet(s)`, t.rejetes ? 'warning' : 'neutral') })}
-      ${opsCard('Objectifs de l’antenne', `${objectives}${footnote(`${num(o.actionsOuvertes)} action(s) corrective(s) en cours, dont ${num(o.actionsEnRetard)} en retard · <a href="#/antenna/actions">Voir les actions</a>`)}`, { aside: `<a href="#/antenna/objectifs">Saisir un résultat</a>` })}
+      ${opsCard('Performance des agents', agentsTable, { subtitle: 'DUT saisis au guichet, validés et rejetés sur la période', aside: badge(`${num(t.rejetes)} ${plural(t.rejetes, 'rejet', 'rejets')}`, t.rejetes ? 'warning' : 'neutral') })}
+      ${opsCard('Objectifs de l’antenne', `${objectives}${footnote(`${num(o.actionsOuvertes)} ${plural(o.actionsOuvertes, 'action corrective', 'actions correctives')} en cours, dont ${num(o.actionsEnRetard)} en retard · <a href="#/antenna/actions">Voir les actions</a>`)}`, { aside: `<a href="#/antenna/objectifs">Saisir un résultat</a>` })}
       ${opsCard('Incidents ouverts', linkList(s.incidents.liste.map((i) => ({ href: `/incidents/${i.id}`, icon: i.overdue ? 'alertTriangle' : 'alertCircle', title: `${i.reference} · ${i.title}`, badge: i.overdue ? badge('Délai dépassé', 'error') : badge(i.statusLabel, 'neutral'), detail: `Gravité ${i.severity.toLowerCase()} · ${i.antennaName}` })), 'Aucun incident ouvert pour l’antenne.'), { aside: `<a href="#/incidents">Tous les incidents</a>` })}
       ${opsCard('Stock de numéros', st ? `${summaryLines([['Disponibles', num(st.disponible)], ['Ventes à valider par l’OIC', num(st.enAttente)], ['Vendus aux transporteurs', num(st.vendus)], ['Ventes de la période (TTC)', fcfa(st.ventes.ttc)], ['Encaissements à valider', num(st.ventes.aValider)]])}${footnote(st.firstAvailable ? `Prochain numéro disponible : DUT-CI-${st.year}-${String(st.firstAvailable).padStart(6, '0')}` : 'Aucun numéro disponible : demandez un approvisionnement à l’OIC.')}` : `<p class="priority-empty">${icon('info')} Stock non consultable.</p>`, { aside: `<a href="#/antenna/stock">Vendre une plage</a>` })}
       ${opsCard('Équipements en panne', linkList(s.equipements.liste.map((e) => ({ href: `/equipements/${e.id}`, icon: 'wrench', title: `${e.reference} · ${e.label}`, badge: badge(e.statusLabel, 'warning'), detail: e.type })), 'Aucun équipement en panne.'), { aside: `<a href="#/equipements">Inventaire</a>` })}
