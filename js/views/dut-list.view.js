@@ -86,7 +86,7 @@ function renderTable(container, user) {
 
   table.innerHTML = `
     <thead><tr>
-      <th scope="col">Date</th><th scope="col">Code</th><th scope="col">Transporteur</th>
+      <th scope="col">Date</th><th scope="col" data-primary>Code</th><th scope="col">Transporteur</th>
       <th scope="col">Expéditeur</th><th scope="col">Destinataire</th><th scope="col">Véhicule</th>
       <th scope="col">État</th><th scope="col" class="text-right">Actions</th>
     </tr></thead>

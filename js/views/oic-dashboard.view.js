@@ -64,7 +64,7 @@ export function render(container) {
     </div>
     <div class="card" style="padding:22px 6px 6px;margin-top:var(--s3)">
       <div class="table-wrap"><table class="data-table">
-        <thead><tr><th scope="col">Date</th><th scope="col">DUT</th><th scope="col">Agent</th><th scope="col">Résultat</th></tr></thead>
+        <thead><tr><th scope="col">Date</th><th scope="col" data-primary>DUT</th><th scope="col">Agent</th><th scope="col">Résultat</th></tr></thead>
         <tbody>
           ${s.security.derniers.length === 0 ? `<tr><td class="table-empty" colspan="4">${icon('inbox', { size: 28 })}<div>Aucun contrôle enregistré</div></td></tr>` : s.security.derniers.map((c) => `
             <tr>

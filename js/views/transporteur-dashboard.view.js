@@ -63,7 +63,7 @@ export function render(container) {
     table.innerHTML = `<tr><td class="table-empty">${icon('inbox', { size: 32 })}<div>Aucun DUT pour ce transporteur</div></td></tr>`;
   } else {
     table.innerHTML = `
-      <thead><tr><th scope="col">Date</th><th scope="col">Code</th><th scope="col">Véhicule</th><th scope="col">Origine → Destination</th><th scope="col">État</th><th scope="col">Suivi</th><th scope="col">Actions</th></tr></thead>
+      <thead><tr><th scope="col">Date</th><th scope="col" data-primary>Code</th><th scope="col">Véhicule</th><th scope="col">Origine → Destination</th><th scope="col">État</th><th scope="col">Suivi</th><th scope="col">Actions</th></tr></thead>
       <tbody>
         ${duts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map((d) => `
           <tr data-id="${d.id}">

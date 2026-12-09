@@ -46,7 +46,7 @@ export function render(container) {
           </div>
         <div class="field">
           <label for="c-tel">Téléphone du déposant</label>
-          <input class="input" id="c-tel" maxlength="40" autocomplete="off">
+          <input class="input" id="c-tel" maxlength="40" autocomplete="off" inputmode="tel">
         </div>
         <p class="hint" id="c-hint"></p>
         <p class="ta-error" role="alert" id="c-error"></p>
@@ -99,7 +99,7 @@ export function render(container) {
     return;
   }
   table.innerHTML = `
-    <thead><tr><th scope="col">Date</th><th scope="col">Usager</th><th scope="col">Saisi par</th><th scope="col">État</th><th scope="col" class="text-right">Actions</th></tr></thead>
+    <thead><tr><th scope="col">Date</th><th scope="col" data-primary>Usager</th><th scope="col">Saisi par</th><th scope="col">État</th><th scope="col" class="text-right">Actions</th></tr></thead>
     <tbody>${drafts.map((d) => `
       <tr data-id="${escapeHtml(d.id)}">
         <td>${formatDate(d.createdAt)}</td>

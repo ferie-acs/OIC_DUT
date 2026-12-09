@@ -13,6 +13,7 @@ import { registerServiceWorker, mountInstallButton } from './core/pwa.js';
 import { watchCards } from './core/card-icons.js';
 import './core/searchable-select.js'; // Lot d0 : recherche intégrée à toutes les listes de choix (observateur global)
 import './core/date-field.js'; // Lot 4 : dates et heures affichées en français (jj/mm/aaaa), valeur native ISO inchangée
+import './core/responsive.js'; // Responsivité : tableaux en fiches, onglet actif visible, grilles sans case vide (sous 1280 px)
 
 import * as loginView from './views/login.view.js?v=oic-blue';
 import * as partnerDashboardView from './views/partner-dashboard.view.js?v=shell-b2f';

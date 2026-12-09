@@ -211,7 +211,7 @@ export function renderFleet(root) {
     </section>
     <section class="card sup-table-card">
       <div class="sup-table-head"><div><h2>Mes déclarations</h2><p>Suivi des demandes transmises à l’OIC.</p></div></div>
-      <div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Véhicule</th><th>Nature</th><th>État</th><th>Décision</th><th></th></tr></thead><tbody>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th data-primary>Véhicule</th><th>Nature</th><th>État</th><th>Décision</th><th></th></tr></thead><tbody>
       ${fleet.declarations.length ? fleet.declarations.map((d) => `<tr><td>${formatDate(d.createdAt)}</td><td>${plate(d.data.immatriculation)}</td><td>${esc(KIND_LABELS[d.kind])}</td><td><span class="badge ${declTone[d.status]}">${esc(DECL_STATUS_LABELS[d.status])}</span></td><td>${d.decidedBy ? `${esc(d.decidedBy)}${d.decisionMotif ? `<br><small>${esc(d.decisionMotif)}</small>` : ''}` : '—'}</td><td>${d.status === 'EN_ATTENTE' ? `<button class="btn btn-ghost btn-sm" data-cancel="${esc(d.id)}">Annuler</button>` : ''}</td></tr>`).join('') : '<tr><td class="table-empty" colspan="6">Aucune déclaration.</td></tr>'}
       </tbody></table></div>
     </section>`;

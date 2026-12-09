@@ -52,7 +52,7 @@ export function render(container) {
     table.innerHTML = `<tr><td class="table-empty">${icon('inbox', { size: 32 })}<div>Aucun DUT en attente</div></td></tr>`;
   } else {
     table.innerHTML = `
-      <thead><tr><th scope="col">Soumis le</th><th scope="col">Partenaire</th><th scope="col">Transporteur</th><th scope="col">Véhicule</th><th scope="col">État</th><th></th></tr></thead>
+      <thead><tr><th scope="col">Soumis le</th><th scope="col" data-primary>Partenaire</th><th scope="col">Transporteur</th><th scope="col">Véhicule</th><th scope="col">État</th><th></th></tr></thead>
       <tbody>
         ${stats.pending.map((d) => `
           <tr data-id="${d.id}">
