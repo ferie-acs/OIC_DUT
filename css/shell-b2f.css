@@ -249,3 +249,22 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 .plate.plate-sm::before{width:9px}
 .plate.plate-sm::after{width:20px;height:58%;font-size:8.5px;letter-spacing:0}
 .plate.plate-sm+small,.plate.plate-sm+span{margin-left:8px}
+
+/* ===== Lot 4 : champs de date et d'heure en français (js/core/date-field.js) =====
+   Le champ natif reste dans la même cellule, invisible et inerte : il garde la valeur ISO et sert
+   d'ancrage au message de validation et au sélecteur du système. Le champ texte visible reprend
+   ses classes (.input, .plan-pill-select) : bordures, typographie et focus de chaque contexte. */
+.df{display:grid;position:relative;min-width:0;width:100%}
+.df>.df-native{grid-area:1/1;opacity:0;pointer-events:none;min-width:0;width:100%;height:100%}
+.df>.df-text{grid-area:1/1;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.df>.df-text.input{padding-right:42px}
+.df>.df-text.plan-pill-select{padding-right:28px;cursor:text}
+.df>.df-picker{grid-area:1/1;justify-self:end;align-self:center;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:6px;padding:0;border:0;border-radius:8px;background:none;color:var(--text-muted);cursor:pointer}
+.df>.df-picker[hidden]{display:none}
+.df>.df-picker:hover{color:var(--navy-2);background:var(--navy-soft)}
+.df>.df-picker:disabled{cursor:not-allowed;opacity:.5;background:none}
+.plan-pill .df>.df-picker{width:24px;height:24px;margin-right:-4px;color:var(--navy-2)}
+.df>.df-text[aria-invalid="true"]{border-color:var(--error)}
+.plan-pill:has(.df-text[aria-invalid="true"]){border-color:var(--error)}
+/* Le champ visible dans une pilule n'est pas un bouton : le pointeur de texte suffit. */
+.plan-pill:has(.df){cursor:text}
