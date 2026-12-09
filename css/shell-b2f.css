@@ -302,3 +302,23 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
    en texte normal au-dessus du titre. */
 .page-heading>.page-context,.page-header .page-context{display:block;margin:0 0 6px;font-size:13px;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--text-secondary)}
 .context-label{display:block;margin-bottom:4px;font-size:13px;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--text-secondary)}
+
+/* ===== Lot 2 · Hiérarchie — états dans les tableaux et les listes =====
+   L'état normal (validé, terminé, clos, prévu, en édition…) se lit en texte sobre précédé d'un point de couleur ;
+   la pastille pleine reste réservée à ce qui demande une attention (rejeté, suspendu, retiré, en retard, critique).
+   Sens des couleurs inchangé : vert validé, bleu terminé, ambre à surveiller, gris neutre.
+   La classe .is-quiet range un état ambre parmi les états normaux quand la vue le décide (ex. gravité « Majeure »). */
+:is(td,.priority-link) .badge:is(.badge-success,.badge-neutral,.badge-info,.badge-navy,.status-VALIDE,.status-TERMINE,.status-EN_EDITION,[class*="stage-"],.is-quiet){
+  --dot:var(--text-muted);
+  gap:7px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+  font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text);
+}
+:is(td,.priority-link) .badge:is(.badge-success,.status-VALIDE,.stage-DELIVERED){--dot:var(--success)}
+:is(td,.priority-link) .badge:is(.badge-navy,.status-TERMINE,.stage-LOADED,.stage-DEPARTED,.stage-ARRIVED){--dot:var(--navy-2)}
+:is(td,.priority-link) .badge.is-quiet.badge-warning{--dot:var(--warning)}
+:is(td,.priority-link) .badge:is(.badge-success,.badge-neutral,.badge-info,.badge-navy,.status-VALIDE,.status-TERMINE,.status-EN_EDITION,[class*="stage-"],.is-quiet)>.badge-dot{width:7px;height:7px;background:var(--dot)}
+:is(td,.priority-link) .badge:is(.badge-success,.badge-neutral,.badge-info,.badge-navy,.status-VALIDE,.status-TERMINE,.status-EN_EDITION,[class*="stage-"],.is-quiet):not(:has(>.badge-dot))::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--dot)}
+/* Compteurs décoratifs d'en-tête de carte ou de graphique : du texte, sans pastille. */
+.chart-total,.card-header>.badge:is(.badge-navy,.badge-neutral,.badge-info){padding:0;border-radius:0;background:none;box-shadow:none;color:var(--text-secondary);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none}
+.chart-total strong{color:var(--text)}
+.card-header>.badge:is(.badge-navy,.badge-neutral,.badge-info)>.badge-dot{display:none}

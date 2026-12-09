@@ -11,7 +11,8 @@ import { esc, badge, kpis, pageHeader, options, tableCard, wireTable, cell2, ide
 const STATUS_BADGE = { DECLARE: 'badge-info', QUALIFIE: 'badge-navy', ATTRIBUE: 'badge-navy', EN_TRAITEMENT: 'badge-warning', RESOLU: 'badge-accent', CLOS: 'badge-success' };
 const SEVERITY_BADGE = { CRITIQUE: 'badge-error', MAJEURE: 'badge-warning', MINEURE: 'badge-neutral' };
 const statusBadge = (i) => badge(STATUS_BADGE[i.status], S.INCIDENT_STATUS[i.status]);
-const severityBadge = (i) => badge(SEVERITY_BADGE[i.severity], S.INCIDENT_SEVERITIES[i.severity].label, false);
+// Gravité : seule « Critique » garde la pastille pleine dans un tableau ; « Majeure » se lit en texte à point ambre.
+const severityBadge = (i) => badge(`${SEVERITY_BADGE[i.severity]}${i.severity === 'MAJEURE' ? ' is-quiet' : ''}`, S.INCIDENT_SEVERITIES[i.severity].label, false);
 const ACTIVE = ['DECLARE', 'QUALIFIE', 'ATTRIBUE', 'EN_TRAITEMENT', 'RESOLU'];
 
 function deadlineCell(i) {
