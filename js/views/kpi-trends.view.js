@@ -27,8 +27,8 @@ export function decorateKpis(container, user) {
     const label = card.querySelector('.kpi-label').textContent.trim().toLowerCase();
     const status = label.includes('validés') || label.includes('validées') ? ['VALIDE'] : label.includes('rejet') ? ['REJETE'] : label.includes('suspend') ? ['SUSPENDU'] : label.includes('retir') ? ['RETIRE'] : label.includes('édition') ? ['EN_EDITION'] : label.includes('à traiter') ? ['EN_EDITION','TERMINE','REJETE'] : label.includes('à valider') || label === 'en attente' ? ['TERMINE'] : null;
     const isDocuments = /document|dossier|dut|créés/.test(label) && !/numéro|contrôl/.test(label);
-    const scoped = status ? duts.filter(d=>status.includes(d.status)) : duts;
-    const monthly = status ? computeInsights(scoped,0).months : all;
+    const inState = status ? duts.filter(d=>status.includes(d.status)) : duts;
+    const monthly = status ? computeInsights(inState,0).months : all;
     // Chaque carte garde sa propre icône et sa propre couleur d'accent (pastille, courbe, pied).
     const tone = card.querySelector('.kpi-icon')?.style.color;
     if (tone) card.style.setProperty('--kpi-tone', tone);
@@ -36,7 +36,13 @@ export function decorateKpis(container, user) {
     const value = card.querySelector('.kpi-value');
     const row = document.createElement('div');row.className='kpi-number-row';value.before(row);row.append(value);
     // Variation calculée sur les créations réelles : 30 derniers jours contre les 30 précédents.
-    const tracked = Boolean(status) || isDocuments;
+    // La variation n'apparaît que si le chiffre de la carte est exactement ce nombre de DUT : une carte de
+    // tonnage, de contrôles ou « du jour » garde sa courbe, sans pourcentage qui ne serait pas le sien.
+    // Le compteur animé part de zéro : la valeur cible (data-countup) fait foi. Selon le tableau de bord,
+    // les DUT témoins (canary) sont comptés ou non : on retient le périmètre qui redonne le chiffre affiché.
+    const shown = (value.dataset.countup ?? value.textContent).replace(/[\s\u00a0\u202f]/g, '');
+    const scoped = [inState, inState.filter(d => !d.canary)].find(list => /^\d+$/.test(shown) && Number(shown) === list.length);
+    const tracked = (Boolean(status) || isDocuments) && Boolean(scoped);
     if (tracked) row.append(trendBadge(periodTrend(scoped, TREND_DAYS)));
     const caption = status ? 'Créations par état actuel · 6 mois' : 'Créations de DUT · 6 mois';
     const chart=document.createElement('div');chart.className='kpi-mini-chart';chart.title=caption;
