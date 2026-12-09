@@ -29,6 +29,8 @@ const MIN_STAGE_HEIGHT_RATIO = 0.4;
 const CONTROLS_GAP_PX = 16;
 /** Au-delà de ce décalage, on recale la piste de voix sur l'horloge. */
 const VOICE_RESYNC_MS = 300;
+// Instant affiché au repos en début de chapitre (titre déjà apparu).
+const POSTER_MS = 1200;
 
 /** Échelle à appliquer à la scène 1920×1080 pour qu'elle tienne sans jamais être agrandie. */
 export function computeStageScale(containerWidth, containerHeight) {
@@ -358,8 +360,12 @@ export async function render(container, params = {}) {
   const resumeAt = saved.lastChapterId === startId && saved.lastPositionMs < built.duration
     ? saved.lastPositionMs
     : 0;
+  // Au repos en début de chapitre, la scène serait vide (le titre n'est pas encore apparu) :
+  // on affiche une image d'attente, et la lecture repart bien de zéro.
+  const posterShown = resumeAt === 0;
   clock.seek(resumeAt);
   paint(resumeAt);
+  if (posterShown) built.seek(Math.min(POSTER_MS, built.duration));
   reflectPlaying();
 
   toggle.addEventListener('click', () => {
