@@ -4,10 +4,10 @@ import { formatNumber } from './utils.js';
 
 const FONT = { family: "'Instrument Sans', sans-serif", size: 11.5, weight: '500' };
 const TOOLTIP = { backgroundColor: '#0B3D6F', titleColor: '#BBD3EC', bodyColor: '#fff', padding: 10, cornerRadius: 8, displayColors: false, titleFont: { family: FONT.family, size: 11, weight: '600' }, bodyFont: { family: FONT.family, size: 12.5, weight: '600' } };
-// Palette de catégories : nuances du bleu OIC, un seul accent orange, un gris. Ni vert ni rouge, réservés au sens
+// Palette de catégories : nuances du bleu OIC et gris. Ni orange (action), ni vert ni rouge, réservés au sens
 // (validé, rejeté…) et passés explicitement par les vues qui représentent un statut.
 // Pas de bleu marine plein ici : il disparaît sur le fond du thème sombre.
-export const PALETTE = ['#3B7FC4', '#0E56A4', '#F17D0C', '#6FA0CE', '#7A8AA0', '#93B7DD', '#F59E0B', '#1F6FC0'];
+export const PALETTE = ['#3B7FC4', '#0E56A4', '#93B7DD', '#7A8AA0', '#6FA0CE', '#1F6FC0', '#BBD3EC', '#A9B4C2'];
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const anim = () => (reduced() ? false : { duration: 700, easing: 'easeOutQuart' });
 const fmt = (v, unit) => `${formatNumber(v, Number.isInteger(v) ? 0 : 1)}${unit ? ` ${unit}` : ''}`;
