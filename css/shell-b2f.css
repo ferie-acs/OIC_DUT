@@ -583,3 +583,10 @@ td>.plate.plate-sm+small{display:block;margin:4px 0 0}
    Dans le planning, la couleur du texte voisin (bleu du libellé, gris de l'annuaire, clair en thème sombre) gagnait
    sur la plaque : caractères gris ou blancs sur fond blanc, illisibles en sombre. La plaque reste l'objet réel. */
 .plate.plate,:root[data-theme="dark"] .plate.plate{color:#1D1D1B}
+
+/* ===== Responsivité : pastilles d'état longues dans les fiches =====
+   « En attente de validation », « Validation Direction générale » : une pastille sans retour à la ligne dépassait
+   de sa fiche à 360 et 390 px. Dans une fiche, elle peut passer sur deux lignes sans jamais dépasser. */
+@media(max-width:1279px){
+  .data-table.tc-stacked .badge{max-width:100%;white-space:normal;height:auto;text-align:left}
+}
