@@ -584,8 +584,8 @@ canvas{max-width:100%}
   #dut-actions.row .btn{flex:1 1 auto}
   .page-header{flex-direction:column;align-items:stretch;gap:12px}
   .page-header .btn,.page-header .row{align-self:stretch}
-  .btn-sm,.explainer-chapter,#save-action-filter,#reset-action-filter{min-height:38px}
-  .btn{min-height:40px}
+  .btn-sm,.explainer-chapter,#save-action-filter,#reset-action-filter{min-height:44px}
+  .btn{min-height:44px}
   .plan-header-actions{align-items:stretch;flex-direction:column}
   .plan-header-actions .badge{align-self:flex-start}
   .plan-map-list{max-height:none}

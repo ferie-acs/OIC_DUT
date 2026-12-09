@@ -344,3 +344,23 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 /* Cellules sans courbe : la hauteur minimale prévue pour la courbe disparaît, le bandeau reste compact. */
 .main-content .kpi-grid>.kpi-card:not(.kpi-trend-card){min-height:0;padding-bottom:18px}
 .main-content .ops-grid>.card:not(:has(.line-chart-wrap,.flow-summary,.table-wrap,table,canvas)){padding-left:0;padding-right:0;border-color:transparent;background:transparent;box-shadow:none}
+/* ===== Cibles minimales (lot 3) : 32 px sur ordinateur, 44 px sous 700 px.
+   Les tableaux denses gardent leur visuel : on agrandit la zone cliquable
+   (étiquette englobante ou pseudo-élément) plutôt que le contrôle lui-même. ===== */
+:is(.app-shell,body:has(.app-shell)>.modal-overlay) :is(.btn,a.btn){min-height:32px}
+.app-shell .icon-btn-ghost{min-width:32px;min-height:32px;align-items:center;justify-content:center}
+/* Matrice des habilitations : la case reste à 16 px, l'étiquette qui l'englobe devient la cible. */
+.d1-cell{min-width:32px;min-height:32px;justify-content:center}
+/* Tri des colonnes et repères de carte : zone de clic élargie sans changer la mise en page. */
+.sup-sort{position:relative}
+.sup-sort::after,.leaflet-marker-icon.ant-marker::after{content:"";position:absolute;inset:-8px}
+@media(max-width:700px){
+  :is(.app-shell,body:has(.app-shell)>.modal-overlay) :is(.btn,a.btn,.input,.select,select,.ss-trigger,
+    .plan-nav-btn,.plan-seg-btn,.tab-btn,.tab-count-btn,.ant-near,.explainer-chapter,
+    input:is([type=text],[type=email],[type=password],[type=tel],[type=date],[type=search],[type=number])){min-height:44px}
+  .app-shell .icon-btn-ghost{min-width:44px;min-height:44px}
+  .app-shell .link-action{min-height:44px}
+  .d1-cell{min-width:44px;min-height:44px}
+  .app-shell .leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}
+  .sup-sort::after,.leaflet-marker-icon.ant-marker::after{inset:-14px}
+}
