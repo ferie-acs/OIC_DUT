@@ -238,3 +238,9 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
 /* Lignes de liste (activité, priorités, centre d'actions) et raccourcis : illustration en volume, sans pastille. */
 .is-art:is(.activity-icon,.priority-icon,.ac-row-icon){flex:none;display:block;width:28px!important;height:28px!important;padding:0!important;background:none!important;border-radius:0!important}
 .shortcut-link.is-art>.card-art{width:20px;height:20px;flex:none}
+/* ===== Plaque d'immatriculation : gabarit ivoirien =====
+   Fond blanc, caractères noirs étroits, bandeau noir à gauche, cartouche « CI » à droite.
+   La plaque reste blanche en thème sombre : c'est la représentation d'un objet réel. */
+.dd-plate,:root[data-theme="dark"] .dd-plate{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 46px 4px 34px;border:1px solid #1A1A1A;border-radius:7px;background:#F7F7F5;color:#1D1D1B;font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-stretch:condensed;font-size:27px;font-weight:700;line-height:1;letter-spacing:1px;white-space:nowrap;overflow:hidden;box-shadow:0 1px 2px rgba(11,31,58,.18)}
+.dd-plate::before{content:"";position:absolute;inset:0 auto 0 0;width:24px;background:#1D1D1B}
+.dd-plate::after{content:"CI";position:absolute;top:0;right:0;width:36px;height:56%;display:grid;place-items:center;background:#1D1D1B;color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px;border-left:1px solid #1D1D1B}
