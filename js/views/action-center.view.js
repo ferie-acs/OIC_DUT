@@ -22,8 +22,8 @@ function rangeNotice(user) {
 }
 export function mountActionSummary(container, user) {
   const actions = getActions(user);
-  const node = document.createElement('section'); node.className = 'action-summary';
-  node.innerHTML = `<div><span class="overline">Votre journée</span><h3>${actions.length} action(s) à suivre</h3><p>${actions.filter(a => a.urgent).length} prioritaire(s) · ${actions.filter(a => a.category === 'INCIDENT').length} incident(s) ouvert(s)</p></div><a class="btn btn-primary" href="#/actions">Ouvrir le centre d’actions</a>`;
+  const node = document.createElement('section'); node.className = 'dash-welcome'; node.setAttribute('aria-label', 'Votre journée');
+  node.innerHTML = `<div class="dash-welcome-copy"><span class="overline">Votre journée</span><h2><span class="dash-welcome-count">${actions.length}</span> action(s) à suivre</h2><p>${actions.filter(a => a.urgent).length} prioritaire(s) · ${actions.filter(a => a.category === 'INCIDENT').length} incident(s) ouvert(s)</p><a class="btn btn-primary" href="#/actions">Ouvrir le centre d’actions ${icon('arrowRight', {size:16})}</a></div><img src="assets/images/dut-transport-illustration.png" alt="" width="1536" height="1024">`;
   const anchor = container.querySelector('.page-header-rule');
   if (anchor) anchor.after(node); else container.prepend(node);
 }
@@ -44,7 +44,7 @@ export function render(container) {
   ];
   container.innerHTML = `<div class="actions-page">
   <header class="ac-heading"><div><span class="overline">Pilotage / Suivi quotidien</span><h1>Centre d’actions</h1><p>Gardez une longueur d’avance sur vos opérations.</p></div><span class="ac-local">${icon('checkCircle', {size:15})} Enregistré sur cet appareil</span></header>
-  <section class="ac-hero"><div><span class="ac-eyebrow">VOTRE ACTIVITÉ, EN UN COUP D’ŒIL</span><h2>Chaque action fait avancer<br>votre transport.</h2><p><strong>${all.filter(a => a.urgent).length} action(s) prioritaire(s)</strong> à examiner dans votre espace.</p><a href="#action-queue" class="ac-hero-link" id="ac-see-priorities">Voir mes priorités ${icon('arrowRight', {size:17})}</a></div><img src="assets/images/dut-transport-illustration.png" alt="Camion, document de transport et itinéraire de livraison"></section>
+  <section class="ac-hero"><div><span class="ac-eyebrow">VOTRE ACTIVITÉ, EN UN COUP D’ŒIL</span><h2>Chaque action fait avancer<br>votre transport.</h2><p><strong>${all.filter(a => a.urgent).length} action(s) prioritaire(s)</strong> à examiner dans votre espace.</p><a href="#action-queue" class="ac-hero-link" id="ac-see-priorities">Voir mes priorités ${icon('arrowRight', {size:17})}</a></div><img src="assets/images/dut-transport-illustration.png" alt="Camion, document de transport et itinéraire de livraison" width="1536" height="1024"></section>
   <section class="ac-metrics" aria-label="Indicateurs de suivi">${metrics.map(([label,value,symbol,tone,note]) => `<article class="card ac-metric"><div class="ac-metric-top"><span>${label}</span><span class="ac-icon ${tone}">${icon(symbol,{size:21})}</span></div><strong>${value}</strong><small>${note}</small></article>`).join('')}</section>
   <div class="ac-columns"><section class="card ac-queue" id="action-queue"><div class="ac-section-heading"><div><h2>À traiter</h2><p>Vos prochaines actions, par ordre de priorité.</p></div><span class="ac-total">${all.length}</span></div>
   <div class="ac-category-tabs" role="group" aria-label="Catégories d’actions">${Object.entries(categories).map(([key,label]) => `<button type="button" data-category="${key}" aria-pressed="${key === filter}">${key === 'ALL' ? 'Tout' : label}<span>${key === 'ALL' ? all.length : all.filter(a => a.category === key).length}</span></button>`).join('')}</div>
