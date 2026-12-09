@@ -152,9 +152,12 @@ a.kpi-compare:hover{color:var(--navy);background:var(--surface-2)}
   .kpi-compare svg{display:none}
 }
 
+/* ===== Compteurs du planning : même pastille d'icône et même chiffre clé que les autres pages ===== */
+.plan-summary-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--tone-bg);color:var(--tone-fg)}
+.plan-summary>div strong,.plan-summary>div:nth-child(n) strong{color:var(--figure)}
+
 /* ===== Graphiques : valeurs en étiquettes HTML, jamais posées sur la courbe ===== */
-.line-chart-wrap{position:relative}
+.line-chart-wrap{position:relative;container-type:inline-size}
 .chart-labels{position:absolute;inset:4px 5px 0;pointer-events:none}
-.chart-labels span{position:absolute;transform:translate(-50%,calc(-100% - 9px));padding:1px 6px;border-radius:999px;background:var(--surface);font-size:12px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--text-secondary);white-space:nowrap}
-.chart-labels span.is-first{transform:translate(0,calc(-100% - 9px))}
-.chart-labels span.is-last{transform:translate(-100%,calc(-100% - 9px))}
+.chart-labels span{position:absolute;top:var(--label-top);transform:translate(-50%,calc(-100% - 8px));padding:1px 6px;border-radius:999px;background:var(--surface);font-size:12px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--text-secondary);white-space:nowrap}
+@container (min-width:560px){.chart-labels span{top:var(--label-top-wide)}}

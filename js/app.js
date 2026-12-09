@@ -1,6 +1,6 @@
 import { syncAntennaDirectory } from './services/antenna-directory.service.js';
 import * as adminView from './views/admin.view.js?v=settings2';
-import * as planningView from './views/planning.view.js?v=finder3';
+import * as planningView from './views/planning.view.js?v=finder4';
 import * as actionCenterView from './views/action-center.view.js?v=shell-b2f';
 import { decorateKpis } from './views/kpi-trends.view.js';
 import { registerRoute, startRouter, getCurrentPath, setNotFoundHandler, navigate } from './core/router.js';
