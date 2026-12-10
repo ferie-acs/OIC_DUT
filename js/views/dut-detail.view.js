@@ -19,6 +19,7 @@ import { transportActionsHtml, bindTransportActions, stageLabel, nextStage } fro
 import { lifecycleActionsHtml, bindLifecycleActions, lifecycleCardsHtml, openWithdrawModal, withdrawnAlertHtml, canWithdraw } from './dut-lifecycle.view.js';
 import { billingDetail } from '../services/dut-billing.service.js';
 import { plate } from '../core/plate.js';
+import { incidentReference, incidentTags } from './incident-ticket.js';
 
 const DONE_ACTIONS = ['DUT_VALIDATED', 'DUT_UNSUSPENDED'];
 const ACCOUNT_LABELS = { PROPRE: 'Compte propre', AUTRUI: 'Pour autrui', SOUS_TRAITANCE: 'Sous-traitance' };
@@ -386,10 +387,9 @@ function incidentsModalHtml(incidents) {
   if (!incidents.length) return emptyModal('Aucun incident ni réserve signalé.');
   return `<ul class="dd-modal-list">${incidents.map((i) => {
     const open = i.status === 'OPEN';
-    const badge = open ? (i.severity === 'URGENT' ? ['Urgent · ouvert', 'badge-error'] : ['Ouvert', 'badge-warning']) : ['Résolu', 'badge-success'];
     return `<li>
       <span class="dd-modal-icon${open ? ' is-alert' : ''}" aria-hidden="true">${icon(open ? 'alertTriangle' : 'checkCircle', { size: 16 })}</span>
-      <div><strong>${escapeHtml(i.type)} <span class="badge ${badge[1]}">${badge[0]}</span></strong>
+      <div><strong><span class="ticket-ref">${escapeHtml(incidentReference(i))}</span>${escapeHtml(i.type)} ${incidentTags(i)}</strong>
         <p class="preserve-lines">${escapeHtml(i.description)}</p>
         <small>Suivi : ${escapeHtml(i.assignee)} · ${formatDateTime(i.createdAt)} · ${escapeHtml(i.author || '')}</small>
         ${open ? '' : `<small>Résolution : ${escapeHtml(i.resolution || '')} · ${formatDateTime(i.resolvedAt)}</small>`}</div>

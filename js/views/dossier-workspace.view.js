@@ -1,6 +1,7 @@
 import { escapeHtml as esc, formatDateTime } from '../core/utils.js';
 import { toast, promptAction, confirmAction } from '../core/ui.js';
 import * as workspace from '../services/workspace.service.js';
+import { incidentTicket } from './incident-ticket.js';
 
 export const CHECKS = [['transport', 'Carte de transporteur / carte de transport'], ['registration', 'Carte grise du véhicule et de la remorque'], ['license', 'Permis de conduire'], ['cargo', 'Facture ou document décrivant le chargement']];
 const field = (label, html) => `<label class="field">${label}${html}</label>`;
@@ -36,7 +37,7 @@ function renderIncidents(tab, dut, record, refresh) {
   ${field('Responsable du suivi', '<input class="input" name="assignee" required maxlength="100" placeholder="Nom ou équipe en charge">')}
   ${field('Faits et réserves', '<textarea class="textarea" name="description" required maxlength="2000" rows="4" placeholder="Décrivez le problème constaté"></textarea>')}
   <button class="btn btn-primary" type="submit">Enregistrer l’incident</button></form></div>
-  <div class="stack gap-3">${record.incidents.length ? record.incidents.map(i => `<article class="card workspace-card"><div class="row-between"><h3>${esc(i.type)}</h3><span class="badge ${i.status === 'RESOLVED' ? 'badge-success' : i.severity === 'URGENT' ? 'badge-error' : 'badge-warning'}">${i.status === 'RESOLVED' ? 'Résolu' : i.severity === 'URGENT' ? 'Urgent · Ouvert' : 'Ouvert'}</span></div><p class="preserve-lines">${esc(i.description)}</p><p class="text-muted">Suivi : ${esc(i.assignee)}<br>${formatDateTime(i.createdAt)} · ${esc(i.author)}</p>${i.status === 'OPEN' ? `<button class="btn btn-secondary" data-resolve="${esc(i.id)}">Résoudre l’incident</button>` : `<div class="resolution"><strong>Résolution</strong><p>${esc(i.resolution)}</p><small>${formatDateTime(i.resolvedAt)} · ${esc(i.resolvedBy)}</small></div>`}</article>`).join('') : '<div class="card empty-state"><h3>Aucun incident</h3><p>Les incidents et réserves de ce dossier apparaîtront ici.</p></div>'}</div></div>`);
+  <div class="stack gap-3">${record.incidents.length ? record.incidents.map(i => incidentTicket(i, { canResolve: true })).join('') : '<div class="card empty-state"><h3>Aucun incident</h3><p>Les incidents et réserves de ce dossier apparaîtront ici.</p></div>'}</div></div>`);
   tab.querySelector('#incident-form').addEventListener('submit', e => { e.preventDefault(); run(() => workspace.addIncident(dut.id, Object.fromEntries(new FormData(e.target))), refresh); });
   tab.querySelectorAll('[data-resolve]').forEach(button => button.addEventListener('click', () => promptAction({ title: 'Résoudre l’incident', label: 'Solution apportée', confirmLabel: 'Enregistrer la résolution', onConfirm: resolution => run(() => workspace.resolveIncident(dut.id, button.dataset.resolve, resolution), refresh) })));
 }

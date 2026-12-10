@@ -594,3 +594,35 @@ td>.plate.plate-sm+small{display:block;margin:4px 0 0}
 @media(min-width:701px) and (max-width:1200px){
   .main-content :is(.ops-grid,.lc-two-cols,.d4-two,.st-two.d2-two){grid-template-columns:minmax(0,1fr)}
 }
+
+/* ---- Ticket d'incident (onglet « Incidents & réserves » du dossier, fenêtre de la fiche DUT) ----
+   L'effet ticket tient à la référence, aux champs étiquetés et au pied séparé : aucun liseré ni talon coloré. */
+.ticket{display:grid;gap:18px}
+.ticket-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.ticket-title{display:grid;gap:4px;min-width:0}
+.ticket .ticket-title h3{margin:0;overflow-wrap:anywhere}
+.ticket-ref{font-size:var(--fs-sm);font-weight:var(--fw-semibold);letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--text-muted)}
+.ticket-tags{display:flex;gap:8px;flex-wrap:wrap}
+.ticket-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:14px 16px;margin:0;padding:14px 16px;background:var(--surface-sunken);border-radius:var(--r-lg)}
+.ticket-fields div{min-width:0}
+.ticket-fields dt{font-size:var(--fs-sm);color:var(--text-muted);margin-bottom:3px}
+.ticket-fields dd{margin:0;font-weight:var(--fw-semibold);color:var(--text);overflow-wrap:anywhere}
+.ticket h4{margin:0 0 6px;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text-muted)}
+.ticket .ticket-body p,.ticket .ticket-resolution p{margin:0}
+.ticket-track{display:flex;align-items:center;gap:10px;list-style:none;margin:0;padding:0;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text-muted)}
+.ticket-track li{display:flex;align-items:center;gap:8px}
+.ticket-track li::before{content:"";width:10px;height:10px;border-radius:var(--r-pill);border:2px solid var(--border-strong,var(--border));flex:none}
+.ticket-track li.is-done{color:var(--text)}
+.ticket-track li.is-done::before{background:var(--success);border-color:var(--success)}
+.ticket-track li+li{flex:1;gap:10px}
+.ticket-track li+li::before{order:-1}
+.ticket-track li+li::after{content:"";order:-2;flex:0 1 72px;min-width:20px;border-top:2px dotted var(--border-strong,var(--border))}
+.ticket-track li+li.is-done::after{border-top:2px solid var(--success)}
+.ticket-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--border)}
+.ticket-wait{color:var(--text-muted);font-size:var(--fs-base)}
+.ticket-foot.ticket-resolution{display:block}
+.ticket-resolution small{display:block;margin-top:8px;color:var(--text-muted);font-size:var(--fs-sm)}
+.dd-modal-list .ticket-ref{font-weight:var(--fw-semibold)}
+@media(max-width:600px){
+  .ticket-foot .btn{width:100%}
+}
